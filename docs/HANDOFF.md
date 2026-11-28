@@ -6,6 +6,7 @@
 ## Current State
 
 - **Status:** Planning only. Docs are written (`README.md`, `docs/SPEC.md`); no code yet.
+- **Images:** the asset list (`docs/ASSETS.md`) and the prompts for the design agent (`docs/ASSET_PROMPTS.md`) are written. No images have been made yet.
 - **Build:** Not yet implemented. Planned: `npm install`, `npm run dev`, `npm run build` (Astro).
 
 ## Architecture Notes
@@ -20,7 +21,9 @@ src/content/notes/<area>/NN-<slug>.mdx
 src/components/               # Theorem, Proof, Solution (collapsible), AmcRef (AoPS link)
 src/layouts/Base.astro        # header, area navigation, footer with the MAA copyright note
 src/pages/index.astro, [area]/index.astro, [area]/[slug].astro
-public/images/<area>/
+public/images/<area>/         # figures used in the notes
+public/                       # favicon.svg, favicon.ico, apple-touch-icon.png, og-image.png
+src/assets/                   # brand, areas, icons, textures; optimized by astro:assets (see docs/ASSETS.md)
 .github/workflows/deploy.yml  # withastro/action → GitHub Pages
 ```
 
@@ -39,4 +42,5 @@ Verification:
 
 ## Known Issues / Gaps
 
+- The images in `docs/ASSETS.md` are still to be made, with a separate design agent. Only the logo mark and the UI icon set are needed to start building; the rest can come later.
 - No GitHub remote yet. The author creates the GitHub repo (named `CafeEpsilon`, to match the base path) and turns on Pages.
