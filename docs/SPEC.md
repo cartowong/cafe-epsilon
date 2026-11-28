@@ -1,10 +1,11 @@
-# MNO — Mathematical Notes for Olympiads — Application Specification
+# Café Epsilon — Application Specification
 
 ## Purpose
 
 A static website of learning notes for the AMC competitions and mathematical olympiads in general.
 
-- **Site header:** "MNO — Mathematical Notes for Olympiads"
+- **Site header:** "Café Epsilon", with the subtitle "Notes for AMC & Olympiads"
+- **Look and feel:** like studying in a café: warm, calm and uncluttered
 - **Areas:** Algebra, Combinatorics, Geometry, Number Theory. Only Number Theory has content at launch; the other three show "Coming soon".
 
 ## Content
@@ -57,4 +58,4 @@ Known competition problems in the source notes:
 ## Technology
 
 - **Site:** Astro static site with MDX content and KaTeX math (remark-math + rehype-katex).
-- **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`, with base path `/MathematicalNotesForOlympiads`.
+- **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`, with base path `/CafeEpsilon`.

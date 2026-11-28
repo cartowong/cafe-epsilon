@@ -1,4 +1,4 @@
-# MNO — Mathematical Notes for Olympiads — Handoff Document
+# Café Epsilon — Handoff Document
 
 **Date:** 2026-11-28
 **Branch:** `main`
@@ -39,4 +39,4 @@ Verification:
 
 ## Known Issues / Gaps
 
-- No GitHub remote yet. The author creates the GitHub repo and turns on Pages.
+- No GitHub remote yet. The author creates the GitHub repo (named `CafeEpsilon`, to match the base path) and turns on Pages.
