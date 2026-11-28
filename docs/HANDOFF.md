@@ -6,7 +6,12 @@
 ## Current State
 
 - **Status:** Planning only. Docs are written (`README.md`, `docs/SPEC.md`); no code yet.
-- **Images:** the asset list (`docs/ASSETS.md`) and the prompts for the design agent (`docs/ASSET_PROMPTS.md`) are written. No images have been made yet.
+- **Images:** the asset list is `docs/ASSETS.md`, and the image prompts are `docs/ASSET_PROMPTS.md`. Done so far:
+  - Logo mark (`src/assets/brand/logo-mark.svg` and `logo-mark-color.svg`)
+  - SVG favicon (`public/favicon.svg`)
+  - The 15 UI icons (`src/assets/icons/`)
+
+  All are hand-written SVGs in one style: 24×24, 1.5 px round strokes, `currentColor`.
 - **Build:** Not yet implemented. Planned: `npm install`, `npm run dev`, `npm run build` (Astro).
 
 ## Architecture Notes
@@ -42,5 +47,11 @@ Verification:
 
 ## Known Issues / Gaps
 
-- The images in `docs/ASSETS.md` are still to be made, with a separate design agent. Only the logo mark and the UI icon set are needed to start building; the rest can come later.
+- Still to make:
+  - **SVG, written by Claude:** the wordmark and the area icons.
+  - **PNG, made from the SVGs:** the favicon fallback (`favicon.ico`) and the app icons. They can be rendered with headless Chrome, since `rsvg-convert`, Inkscape and ImageMagick aren't installed.
+  - **Painted images:** the hero banners, area illustrations, social card and 404 image, all planned for the author's local Qwen-Image model.
+
+  None of these block starting the site.
+- In the hint and divider icons, the coffee bean needs a clearly S-shaped crease. With a straight crease it reads as ∅ (the empty set).
 - No GitHub remote yet. The author creates the GitHub repo (named `CafeEpsilon`, to match the base path) and turns on Pages.

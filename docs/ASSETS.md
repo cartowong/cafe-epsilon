@@ -73,6 +73,8 @@ Spec for all of them: **24×24 viewBox, 1.5 px stroke, round caps and joins, no 
 | Paper texture, light | 512×512, **seamless tile** | PNG master → WebP | Cream paper grain at very low contrast (about 3–5%). Under 50 KB. |
 | Paper texture, dark | 512×512, seamless | PNG → WebP | A dark roast tone with faint grain. |
 
+**Plan:** make these in code instead of with an image model. An SVG `feTurbulence` noise filter in CSS tiles with no seams, is about 1 KB, and changes colour for dark mode.
+
 Use it only on the page background, never behind the 70-character text column. That column is a flat colour, because heavy backgrounds behind math text make it harder to read.
 
 ## 6. Social sharing and small extras
