@@ -1,0 +1,60 @@
+# MNO — Mathematical Notes for Olympiads — Application Specification
+
+## Purpose
+
+A static website of learning notes for the AMC competitions and mathematical olympiads in general.
+
+- **Site header:** "MNO — Mathematical Notes for Olympiads"
+- **Areas:** Algebra, Combinatorics, Geometry, Number Theory. Only Number Theory has content at launch; the other three show "Coming soon".
+
+## Content
+
+### Number Theory topics (in order)
+
+| # | Topic | Source LaTeX note | URL |
+|---|-------|-------------------|-----|
+| 1 | Divisibility | `01_Divisibility/divisibility.tex` (+ figure `resources/linearDiophantine.svg`) | `/number-theory/divisibility/` |
+| 2 | Congruence | `02_Congruence/congruence.tex` | `/number-theory/congruence/` |
+| 3 | Fermat's Little Theorem | `03_Euler/euler.tex`, first part | `/number-theory/fermat-little-theorem/` |
+| 4 | Euler's Theorem | `03_Euler/euler.tex`, second part | `/number-theory/euler-theorem/` |
+
+The source notes live outside this repository, in the author's local LaTeX notes folder (`Olympiad/NumberTheory/AMC/`). The PDFs compiled from them are the reference for checking each converted page.
+
+**Splitting `euler.tex`:**
+- **Fermat's Little Theorem page:** Complete and Reduced Residue Systems, Multiplicative Order, Fermat's Little Theorem.
+- **Euler's Theorem page:** Euler's Phi Function, Euler's Theorem, Application: Repeating Decimals, Last Two Digits and the CRT, Power Towers.
+- **Practice problems and solutions:** each goes to the page whose material it uses.
+- **References that cross the split:** become links between the two pages.
+
+### Note content model
+
+- Theorem-like blocks: definition, proposition, theorem, lemma, corollary, example, exercise, algorithm. They share one counter per page, so numbering matches the PDFs.
+- Proofs end with ∎. Solutions are collapsible and closed by default.
+- `\label`/`\ref` cross-references become anchor links. References to another note become links to that page.
+- LaTeX macros (`\bbZ`, `\bbN`, `\divides`, `\vp`, `\lcm`, `\ord`, …) become KaTeX macros, defined in one shared place.
+
+### Copyright policy for competition problems
+
+AMC/AIME problem statements are © Mathematical Association of America and are **not reproduced**.
+
+- Each problem appears as a citation with the full contest name, e.g. "2022 AMC 10A, Problem 7". The citation links to the problem's AoPS wiki page, following the pattern `https://artofproblemsolving.com/wiki/index.php/2022_AMC_10A_Problems/Problem_7`.
+- A citation may have a one-line hint in the author's own words.
+- Solutions must not restate the problem setup in full.
+- Problems the author wrote are shown in full.
+- The site footer says: "AMC problems © Mathematical Association of America; linked, not reproduced."
+
+Known competition problems in the source notes:
+- **Divisibility:** 2025 AMC 10A #17 (exercise); 2001 AMC 10 #12 (example); 2022 AMC 10A #7 (example); 2023 AMC 10A #12, 2019 AMC 10A #11, 2005 AMC 12B #21, 2020 AMC 10A #15 (practice).
+- **Euler:** 2011 AMC 8 #22; 2008 AMC 10A #24 / AMC 12A #15; 1983 AIME #6 (practice).
+
+## Design
+
+- **Typography:** serif body text, a column about 70 characters wide, light and dark mode.
+- **Theorem-like blocks:** a coloured left border, with one colour for definitions, one for results, and a neutral shade for examples and exercises.
+- **Note pages:** a sticky table of contents built from the headings, and previous/next links between topics.
+- **Home page:** four area cards. **Area page:** the list of its topics.
+
+## Technology
+
+- **Site:** Astro static site with MDX content and KaTeX math (remark-math + rehype-katex).
+- **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`, with base path `/MathematicalNotesForOlympiads`.
