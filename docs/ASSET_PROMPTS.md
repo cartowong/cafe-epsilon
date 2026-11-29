@@ -117,7 +117,7 @@ Avoid: readable text, logos, people, hands, neon colours, hard shadows, photorea
 
 ### 2.4 Hero, mobile, dark (generate 1216×896, no crop; optional)
 
-Use MiniMax H3 at 1216×896, and attach two references: the light mobile image (2.3) for the composition, and the dark wide banner (2.2) for the lighting. Save it as `src/assets/brand/hero-mobile-dark.png`.
+Use MiniMax H3 at 1216×896, and attach two references: the light mobile image (2.3) for the composition, and the dark wide banner (2.2) for the lighting. If the tool has a reference-strength setting, keep it moderate: following the light image too closely gives a recoloured daytime scene with a blotchy wall. Save it as `src/assets/brand/hero-mobile-dark.png`.
 
 ```
 A calm illustration for the mobile version of a mathematics study website, for the site's dark mode. Aspect ratio about 4:3. Same composition as the attached light mobile image, and the same evening lighting and style as the attached dark wide banner.
@@ -125,6 +125,8 @@ A calm illustration for the mobile version of a mathematics study website, for t
 Scene: a close view of the same café table: a cup of coffee with a faint wisp of steam, the edge of an open notebook with faint pencil sketches of a circle and a few faint scribbles (no readable digits or letters), a pencil. The objects sit in the lower half of the image; the upper 45% is quiet, dark, soft, empty background.
 
 The time is evening: the room is dim, lit by a small warm lamp just off the upper right edge, which casts a soft golden pool of light on the cup and notebook. The rest of the scene falls into deep roasted browns.
+
+The wall in the upper half is a plain, smooth, flat dark brown with no texture, speckles, stains or glow. The lamplight falls only on the cup and notebook.
 
 Style: hand-drawn illustration with fine ink lines and soft gouache washes, muted and low in contrast. Palette: dark espresso #2A1F18 to #3A2A20 for most of the image, caramel #B07A4A and latte #D9BFA0 for the lamplight, with a faint cool sage #7A9A86 in the shadows. The upper 45% stays very dark and even, no lighter than #3A2A20.
 
