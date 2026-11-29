@@ -8,10 +8,11 @@
 - **Status:** Planning only. Docs are written (`README.md`, `docs/SPEC.md`); no code yet.
 - **Images:** the asset list is `docs/ASSETS.md`, and the image prompts are `docs/ASSET_PROMPTS.md`. Done so far:
   - Logo mark (`src/assets/brand/logo-mark.svg` and `logo-mark-color.svg`)
+  - Wordmark (`src/assets/brand/wordmark.svg` and `wordmark-dark.svg`): the colour mark, then "Café Epsilon" in EB Garamond Medium (SIL OFL), with the letters turned into outlined paths. The text baseline sits on the saucer line. viewBox ≈ 4.65:1.
   - SVG favicon (`public/favicon.svg`)
   - The 15 UI icons (`src/assets/icons/`)
 
-  All are hand-written SVGs in one style: 24×24, 1.5 px round strokes, `currentColor`.
+  The mark, favicon and icons are hand-written SVGs in one style: 24×24, 1.5 px round strokes, `currentColor`. The wordmark's letter outlines were generated from the font with fontTools and HarfBuzz, which handles the kerning.
 - **Build:** Not yet implemented. Planned: `npm install`, `npm run dev`, `npm run build` (Astro).
 
 ## Architecture Notes
@@ -48,7 +49,7 @@ Verification:
 ## Known Issues / Gaps
 
 - Still to make:
-  - **SVG, written by Claude:** the wordmark and the area icons.
+  - **SVG, written by Claude:** the area icons.
   - **PNG, made from the SVGs:** the favicon fallback (`favicon.ico`) and the app icons. They can be rendered with headless Chrome, since `rsvg-convert`, Inkscape and ImageMagick aren't installed.
   - **Painted images:** the hero banners, area illustrations, social card and 404 image, all planned for the author's local Qwen-Image model.
 
