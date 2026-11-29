@@ -25,9 +25,9 @@ Keep the set small. A café study site looks better with a few well-made images 
 
 | Asset | Size | Format | Notes |
 |---|---|---|---|
-| Hero banner, light | 3:1, at least 1792×597 (ideally 2400×800) | PNG master (or JPG for a photo) | Shown about 1200 px wide. 2400 px covers 2× screens fully; 1792 px (about 1.5×) is enough for this soft, muted scene, so no upscaling is needed. |
+| Hero banner, light | 2400×800 (3:1) | PNG master (or JPG for a photo) | Shown about 1200 px wide, so this covers 2× screens. Generated at 2432×832 (MiniMax H3) and centre-cropped. A smaller 3:1 master, down to about 1792×597, is also fine for this soft scene; don't upscale. |
 | Hero banner, dark | Same as light | PNG/JPG | The same scene at evening: lamp-lit, deeper browns. |
-| Mobile crop (optional) | 4:3, about 1200×900 | PNG/JPG | Only needed if the wide crop loses its subject on phones. Usually cut from the right side of the hero's 1792×896 generation (1195×896). |
+| Mobile crop (optional) | 4:3, about 1200×900 | PNG/JPG | Only needed if the wide crop loses its subject on phones. Usually cut from the right side of the hero (about 1067×800). |
 
 Brief: a café table seen from above or at a slight angle, with a cup, a notebook showing faint geometry or number scribbles, a pencil and soft window light. Leave a **calm, empty area on the left 40%** for the "Café Epsilon / Notes for AMC & Olympiads" title. Keep it low in contrast and slightly muted, so the title stays readable. Only the home page uses it; note pages keep a small text header.
 

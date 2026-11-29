@@ -71,7 +71,7 @@ Verification:
 
 - Still to make:
   - **SVG, written by Claude:** the area icons.
-  - **Painted images:** the hero banners, area illustrations, social card and 404 image, all planned for the author's local Qwen-Image model.
+  - **Painted images:** the hero banners (MiniMax H3 at 2432×832, centre-cropped to 2400×800), and the area illustrations, social card and 404 image (the author's local Qwen-Image model).
 
   None of these block starting the site.
 - In the hint and divider icons, the coffee bean needs a clearly S-shaped crease. With a straight crease it reads as ∅ (the empty set).
