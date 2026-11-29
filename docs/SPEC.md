@@ -31,7 +31,8 @@ The source notes live outside this repository, in the author's local LaTeX notes
 
 - Theorem-like blocks: definition, proposition, theorem, lemma, corollary, example, exercise, algorithm. They share one counter per page, so numbering matches the PDFs.
 - Proofs end with ∎. Solutions are collapsible and closed by default.
-- `\label`/`\ref` cross-references become anchor links. References to another note become links to that page.
+- `\label`/`\ref` cross-references become anchor links.
+- **Every reference to another note, section or chapter is a hyperlink.** This includes plain prose such as "See the divisibility notes" or "as in the section on linear Diophantine equations", not just `\ref`s. The link goes to the most specific target: the heading's anchor (`/number-theory/divisibility/#linear-diophantine-equations`) when a section is meant, the numbered block's anchor when a result is meant (e.g. "Proposition 3 of the divisibility notes"), and otherwise the page itself. A reference to a note that isn't on the site yet stays plain text until that note exists.
 - LaTeX macros (`\bbZ`, `\bbN`, `\divides`, `\vp`, `\lcm`, `\ord`, …) become KaTeX macros, defined in one shared place.
 
 ### Copyright policy for competition problems

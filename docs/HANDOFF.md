@@ -67,6 +67,7 @@ Verification:
 - The built HTML contains no `katex-error` classes and no leftover raw `\begin{` or `\ref{` text.
 - Every AoPS link returns HTTP 200.
 - Each page has been compared side by side with its PDF.
+- Every mention of another note, section or chapter is a working link (see SPEC, "Note content model"). Search each page for "see", "notes", "section" and "chapter" to catch prose references that aren't links.
 
 ## Known Issues / Gaps
 
@@ -79,6 +80,7 @@ Verification:
 - **Domain:** `cafeepsilon.org`, registered at Cloudflare Registrar (DNS on Cloudflare). `public/CNAME` tells GitHub Pages to use it, and `site` in `astro.config.mjs` is `https://cafeepsilon.org`.
 - **Astro 7's default Markdown processor ignores remark and rehype plugins.** `astro.config.mjs` therefore uses `unified()` from `@astrojs/markdown-remark`. Keep this in mind when upgrading Astro.
 - **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
+- **`<Ref>` only works within one page.** Linking to a result in another note (e.g. "Proposition 3 of the divisibility notes") needs either a cross-page form of `<Ref>` or a hand-written link with the number typed in. A cross-page `<Ref>` is better, because it fails the build if the target is renumbered or removed. Decide before converting the Congruence note, which is the first to refer back to another note.
 - **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
 - **Area blurbs** in `src/areas.ts` are placeholder wording.
 - **Not public yet (on hold until real notes exist):** the repo `github.com/cartowong/cafe-epsilon` is private, GitHub Pages is turned off, and the deploy workflow is disabled. Commits use `6070356+cartowong@users.noreply.github.com`. To go live:
