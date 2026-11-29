@@ -18,6 +18,7 @@
   - Hero banners (`src/assets/brand/hero-{light,dark}.png` at 2400×800, `hero-mobile-{light,dark}.png` at 1216×896), shown on the home page. The title is HTML, placed over each image's empty area. Each theme has its own `<picture>`, with a mobile `<source>` for screens up to 40rem. Both are lazy-loaded, so only the visible one is downloaded; this was checked in the browser.
 
   The mark, favicon and icons are hand-written SVGs in one style: 24×24, 1.5 px round strokes, `currentColor`. The wordmark's letter outlines were generated from the font with fontTools and HarfBuzz, which handles the kerning.
+- **Look:** the "Window Seat" design, chosen from three drafts: oat and linen, rounded panels, matcha (definitions) and honey (results). Fonts are Literata Variable (body, with optical sizes) and Nunito Variable (headings and interface), installed with `@fontsource-variable`. EB Garamond is no longer loaded; the wordmark doesn't need it, since its letters are outlines. All styling is in `src/styles/global.css`. The note column width is one variable, `--note-width` (50rem).
 - **Build:** `npm install`, `npm run dev` (shows drafts), `npm run build` (output in `dist/`, drafts left out), `npm run preview`. Astro 7.
 
 ## Writing a Note
@@ -95,6 +96,7 @@ Verification:
 - **Astro 7's default Markdown processor ignores remark and rehype plugins.** `astro.config.mjs` therefore uses `unified()` from `@astrojs/markdown-remark`. Keep this in mind when upgrading Astro.
 - **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
 - **Cross-note `<Ref>` in `npm run dev`:** a page doesn't re-render when the note it links to changes, so its numbers can be stale until the page is edited or the server restarts. Production builds are always correct. The index of notes is built by `src/plugins/note-index.mjs`, which numbers each file with the same code as the page itself.
+- **Punctuation after math can wrap onto its own line** (e.g. a lone "," or ".)" after inline KaTeX). A build step that keeps the math and its trailing punctuation together would fix it.
 - **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
 - **Area blurbs** in `src/areas.ts` are placeholder wording.
 - **Not public yet (on hold until real notes exist):** the repo `github.com/cartowong/cafe-epsilon` is private, GitHub Pages is turned off, and the deploy workflow is disabled. Commits use `6070356+cartowong@users.noreply.github.com`. To go live:

@@ -1,6 +1,7 @@
 ---
-import '@fontsource-variable/eb-garamond';
-import '@fontsource-variable/eb-garamond/wght-italic.css';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
+import '@fontsource-variable/nunito';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import Wordmark from '../assets/brand/wordmark.svg';
@@ -29,8 +30,8 @@ const currentArea = Astro.url.pathname.slice(url().length).split('/')[0];
     <link rel="icon" href={url('favicon.ico')} sizes="32x32" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="manifest" href={url('manifest.webmanifest')} />
-    <meta name="theme-color" content="#F6F0E4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#2A1E17" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EFE9DF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1E1C18" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       // Set the theme before first paint, so there is no flash of the wrong one.
       let theme;

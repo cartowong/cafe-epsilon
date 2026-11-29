@@ -51,8 +51,9 @@ Known competition problems in the source notes:
 
 ## Design
 
-- **Typography:** serif body text, a column about 70 characters wide, light and dark mode.
-- **Theorem-like blocks:** a coloured left border, with one colour for definitions, one for results, and a neutral shade for examples and exercises.
+- **Look ("Window Seat"):** a bright Nordic café: oat and linen background, white rounded panels, soft shadows, a floating pill-shaped header. Light and dark mode.
+- **Typography:** Literata (serif) for reading, Nunito (rounded sans) for headings and the interface. Note pages have a wide column, about 85 characters a line; other pages about 70.
+- **Theorem-like blocks:** tinted rounded panels with a coloured left edge: matcha for definitions, honey for results, and a neutral stone shade for examples and exercises.
 - **Note pages:** a sticky table of contents built from the headings, and previous/next links between topics.
 - **Home page:** four area cards. **Area page:** the list of its topics.
 
