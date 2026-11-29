@@ -7,3 +7,23 @@ The notes are grouped into four areas: Algebra, Combinatorics, Geometry and Numb
 Competition problems are cited and linked to the AoPS wiki, not reproduced (AMC problems © Mathematical Association of America).
 
 See `docs/SPEC.md` for the specification and `docs/HANDOFF.md` for the current state.
+
+## Running the site
+
+Needs Node.js 22.23.4 or later. Install the dependencies once:
+
+```sh
+npm install
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server at http://localhost:4321. Pages reload as you edit, and notes marked `draft: true` are shown. |
+| `npm run build` | Builds the static website into `dist/`. Drafts are left out. |
+| `npm run preview` | Serves the built `dist/` at http://localhost:4321, to check the site exactly as it will be deployed. Run `npm run build` first. |
+
+Stop the dev or preview server with Ctrl+C. Note the `run`: plain `npm build` is not one of these commands.
+
+## Deploying
+
+The site is deployed to GitHub Pages by `.github/workflows/deploy.yml`, which builds it and publishes `dist/` on every push to `main`. There is nothing to upload by hand. The workflow is currently disabled while the site is on hold; `docs/HANDOFF.md` lists the steps to go live.
