@@ -58,4 +58,4 @@ Known competition problems in the source notes:
 ## Technology
 
 - **Site:** Astro static site with MDX content and KaTeX math (remark-math + rehype-katex).
-- **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`, with base path `/CafeEpsilon`.
+- **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`, served at the custom domain `cafeepsilon.org` (root path, no base path).

@@ -35,7 +35,7 @@ MDX files need no imports. The components are:
 
 The sample at `src/content/notes/number-theory/00-sample.mdx` uses every component. Delete it once real notes exist.
 
-KaTeX macros are in `src/katex-macros.mjs`. Numbering and references are handled by `src/plugins/remark-theorems.mjs`. Every internal URL goes through `url()` in `src/url.ts`, so the `/CafeEpsilon` base path is always included.
+KaTeX macros are in `src/katex-macros.mjs`. Numbering and references are handled by `src/plugins/remark-theorems.mjs`. Every internal URL goes through `url()` in `src/url.ts`, so a base path would be included if one is ever set. The site is served at the root of `cafeepsilon.org`, so there is none now.
 
 ## Architecture Notes
 
@@ -60,7 +60,7 @@ Implementation order:
 2. Convert the notes by hand, one at a time, comparing each page with its PDF.
 3. Split `euler.tex` into the Fermat and Euler pages.
 4. Replace every AMC/AIME problem statement with an `AmcRef` citation.
-5. Add the deploy workflow.
+5. ~~Add the deploy workflow.~~ Done: `.github/workflows/deploy.yml`, deploying on every push to `main`.
 
 Verification:
 - `npm run build` finishes with no errors.
@@ -76,9 +76,9 @@ Verification:
 
   None of these block starting the site.
 - In the hint and divider icons, the coffee bean needs a clearly S-shaped crease. With a straight crease it reads as ∅ (the empty set).
-- `site` in `astro.config.mjs` is unset until the GitHub username is known. The social card needs it for absolute URLs.
+- **Domain:** `cafeepsilon.org`, registered at Cloudflare Registrar (DNS on Cloudflare). `public/CNAME` tells GitHub Pages to use it, and `site` in `astro.config.mjs` is `https://cafeepsilon.org`.
 - **Astro 7's default Markdown processor ignores remark and rehype plugins.** `astro.config.mjs` therefore uses `unified()` from `@astrojs/markdown-remark`. Keep this in mind when upgrading Astro.
 - **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
 - **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
 - **Area blurbs** in `src/areas.ts` are placeholder wording.
-- No GitHub remote yet. The author creates the GitHub repo (named `CafeEpsilon`, to match the base path) and turns on Pages.
+- No GitHub remote yet. The author creates the GitHub repo `CafeEpsilon`, sets Settings → Pages → Source to "GitHub Actions", adds the custom domain, and adds the GitHub Pages DNS records in Cloudflare (DNS only, grey cloud).

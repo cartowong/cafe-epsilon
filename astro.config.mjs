@@ -8,9 +8,8 @@ import { remarkTheorems } from './src/plugins/remark-theorems.mjs';
 import { katexMacros } from './src/katex-macros.mjs';
 
 export default defineConfig({
-  // `site` is left unset until the GitHub username is known
-  // (it will be https://<username>.github.io).
-  base: '/CafeEpsilon',
+  // Served from the custom domain (public/CNAME) at the root, so there is no base path.
+  site: 'https://cafeepsilon.org',
   trailingSlash: 'always',
   integrations: [mdx()],
   markdown: {
