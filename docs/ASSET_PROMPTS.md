@@ -9,7 +9,8 @@ Every prompt is self-contained and can be pasted on its own. The shared style is
 - **Make the reference image first.** Generate the light hero (prompt 2.1) and the Number Theory illustration (3.4) first. When you're happy with them, attach them as style references to every later prompt.
 - **Keep text out of raster images.** Image models often misspell words. The site adds titles in HTML; the social card is the only image with text, and its text is best added afterwards (see 6.1).
 - **SVG prompts are for an agent that writes SVG code.** If your tool only makes raster images, generate at 1024×1024 on a plain white background and vectorize the result.
-- **Export at the exact size.** If the tool can't produce a size, generate larger at the same aspect ratio and crop or resize.
+- **Export at the exact size.** If the tool can't produce a size, generate at the closest supported size that is at least as wide in aspect ratio, then crop. Put a line in the prompt saying which edges will be cropped. Don't upscale with an AI model: these scenes are meant to be soft, and the site doesn't need more than about 1.5× the display size.
+- **Qwen-Image (local):** it doesn't offer 2400×800. Generate the heroes at 1792×896 (2:1) and crop to 3:1 (1792×597); the 2.1 and 2.2 prompts are already written for this.
 
 ## Shared palette
 
@@ -65,10 +66,10 @@ Export as PNG:
 
 ## 2. Home page hero banner
 
-### 2.1 Hero, light (2400×800)
+### 2.1 Hero, light (3:1; generate 1792×896, crop to 1792×597)
 
 ```
-A wide, calm banner illustration for a mathematics study website called Café Epsilon. Aspect ratio 3:1, 2400×800 pixels.
+A wide, calm banner illustration for a mathematics study website called Café Epsilon. Wide composition, 1792×896 pixels. The image will be cropped to a 3:1 strip, so keep the cup, notebook and pencil in the middle horizontal band and put nothing important in the top and bottom sixth.
 
 Scene: a wooden café table in soft morning light from a window on the right. Seen from slightly above. On the right two-thirds of the image: a ceramic cup of latte on a saucer with a faint wisp of steam, an open notebook with faint pencil sketches of a circle, a triangle and a few small handwritten numbers (illegible, just suggestions of math), a pencil, and a couple of coffee beans. The left 40% of the image is quiet and nearly empty: soft table surface and gentle light only, so a title can sit there.
 
@@ -77,10 +78,10 @@ Style: hand-drawn illustration with fine ink lines and soft watercolour or gouac
 Avoid: any readable text or letters, logos, people, hands, neon colours, hard shadows, strong vignettes, busy patterns, photorealism, high saturation.
 ```
 
-### 2.2 Hero, dark (2400×800)
+### 2.2 Hero, dark (3:1; generate 1792×896, crop to 1792×597)
 
 ```
-A wide, calm banner illustration for a mathematics study website called Café Epsilon, for the site's dark mode. Aspect ratio 3:1, 2400×800 pixels.
+A wide, calm banner illustration for a mathematics study website called Café Epsilon, for the site's dark mode. Wide composition, 1792×896 pixels. The image will be cropped to a 3:1 strip, so keep the cup, notebook and pencil in the middle horizontal band and put nothing important in the top and bottom sixth.
 
 Same composition as the attached light version: a wooden café table seen from slightly above, with a cup of coffee and a faint wisp of steam, an open notebook with faint pencil sketches of a circle, a triangle and a few numbers (illegible), a pencil and a couple of coffee beans, all on the right two-thirds. The left 40% stays quiet and nearly empty for a title.
 
@@ -92,6 +93,8 @@ Avoid: any readable text, logos, people, hands, pure black, neon, hard shadows, 
 ```
 
 ### 2.3 Hero, mobile crop (1200×900, optional)
+
+Try a crop first: the right-hand 1195×896 of the 2.1 generation (before the 3:1 crop) is already 4:3 and holds the cup and notebook. Use this prompt only if that crop doesn't work, for example because there's no room for a title above the objects.
 
 ```
 A calm illustration for the mobile version of a mathematics study website called Café Epsilon. Aspect ratio 4:3, 1200×900 pixels. Match the style of the attached wide banner exactly.
