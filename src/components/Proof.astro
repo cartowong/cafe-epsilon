@@ -1,0 +1,10 @@
+---
+interface Props {
+  title?: string;
+}
+const { title = 'Proof' } = Astro.props;
+---
+<div class="proof">
+  <em class="proof-label">{title}.</em>
+  <slot />
+</div>

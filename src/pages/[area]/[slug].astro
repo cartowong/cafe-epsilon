@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Theorem from '../../components/Theorem.astro';
+import Proof from '../../components/Proof.astro';
+import Solution from '../../components/Solution.astro';
+import AmcRef from '../../components/AmcRef.astro';
+import TocIcon from '../../assets/icons/toc.svg';
+import ArrowLeft from '../../assets/icons/arrow-left.svg';
+import ArrowRight from '../../assets/icons/arrow-right.svg';
+import { areas } from '../../areas';
+import { getNotes, noteSlug, type Note } from '../../notes';
+import { url } from '../../url';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const area of areas) {
+    const notes = await getNotes(area.slug);
+    notes.forEach((note, i) => {
+      paths.push({
+        params: { area: area.slug, slug: noteSlug(note) },
+        props: { note, prev: notes[i - 1], next: notes[i + 1] },
+      });
+    });
+  }
+  return paths;
+}
+
+interface Props {
+  note: Note;
+  prev?: Note;
+  next?: Note;
+}
+const { note, prev, next } = Astro.props;
+const { Content, headings } = await render(note);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const href = (n: Note) => url(`${n.data.area}/${noteSlug(n)}/`);
+---
+<Base title={note.data.title} description={note.data.summary}>
+  <div class="note-layout">
+    <article class="column">
+      <h1>{note.data.title}</h1>
+      {toc.length > 0 && (
+        <details class="toc toc-mobile">
+          <summary><TocIcon class="icon" aria-hidden="true" />Contents</summary>
+          <ul>{toc.map((h) => <li class={`depth-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </details>
+      )}
+      <Content components={{ Theorem, Proof, Solution, AmcRef }} />
+      <nav class="pager" aria-label="Topics">
+        {prev && <a class="prev" href={href(prev)}><ArrowLeft class="icon" aria-hidden="true" />{prev.data.title}</a>}
+        {next && <a class="next" href={href(next)}>{next.data.title}<ArrowRight class="icon" aria-hidden="true" /></a>}
+      </nav>
+    </article>
+    {toc.length > 0 && (
+      <nav class="toc toc-side" aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ul>{toc.map((h) => <li class={`depth-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+</Base>

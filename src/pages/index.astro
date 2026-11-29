@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { areas } from '../areas';
+import { getNotes } from '../notes';
+import { url } from '../url';
+
+const cards = await Promise.all(areas.map(async (a) => ({ ...a, open: (await getNotes(a.slug)).length > 0 })));
+---
+<Base>
+  <div class="column">
+    <h1>Café Epsilon</h1>
+    <p class="subtitle">Notes for AMC &amp; Olympiads</p>
+    <ul class="cards">
+      {cards.map((a) => (
+        <li>
+          {a.open ? (
+            <a class="card" href={url(`${a.slug}/`)}>
+              <h2>{a.name}</h2>
+              <p>{a.blurb}</p>
+            </a>
+          ) : (
+            <div class="card soon">
+              <h2>{a.name}</h2>
+              <p>{a.blurb}</p>
+              <span class="soon-label">Coming soon</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

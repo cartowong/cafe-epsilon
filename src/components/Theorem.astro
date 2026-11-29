@@ -1,0 +1,36 @@
+---
+import DefinitionIcon from '../assets/icons/definition.svg';
+import TheoremIcon from '../assets/icons/theorem.svg';
+import LemmaIcon from '../assets/icons/lemma.svg';
+import ExampleIcon from '../assets/icons/example.svg';
+import ExerciseIcon from '../assets/icons/exercise.svg';
+import AlgorithmIcon from '../assets/icons/algorithm.svg';
+
+// `number` and `id` are injected by src/plugins/remark-theorems.mjs.
+interface Props {
+  kind: 'definition' | 'proposition' | 'theorem' | 'lemma' | 'corollary' | 'example' | 'exercise' | 'algorithm';
+  number: string;
+  id?: string;
+  title?: string;
+}
+const { kind, number, id, title } = Astro.props;
+
+const kinds = {
+  definition: { name: 'Definition', Icon: DefinitionIcon, group: 'definition' },
+  proposition: { name: 'Proposition', Icon: TheoremIcon, group: 'result' },
+  theorem: { name: 'Theorem', Icon: TheoremIcon, group: 'result' },
+  lemma: { name: 'Lemma', Icon: LemmaIcon, group: 'result' },
+  corollary: { name: 'Corollary', Icon: LemmaIcon, group: 'result' },
+  example: { name: 'Example', Icon: ExampleIcon, group: 'neutral' },
+  exercise: { name: 'Exercise', Icon: ExerciseIcon, group: 'neutral' },
+  algorithm: { name: 'Algorithm', Icon: AlgorithmIcon, group: 'neutral' },
+};
+const { name, Icon, group } = kinds[kind];
+---
+<section class:list={['theorem', group]} id={id}>
+  <p class="theorem-heading">
+    <Icon class="icon" aria-hidden="true" />
+    <strong>{name} {number}{title && ` (${title})`}.</strong>
+  </p>
+  <slot />
+</section>

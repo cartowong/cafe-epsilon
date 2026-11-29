@@ -1,0 +1,19 @@
+---
+import ExternalIcon from '../assets/icons/external-link.svg';
+import HintIcon from '../assets/icons/hint.svg';
+
+// Cites a competition problem by linking to its AoPS wiki page; the statement
+// itself is © MAA and is never reproduced.
+interface Props {
+  year: number;
+  contest: string; // "AMC 10A", "AMC 12B", "AMC 8", "AIME", "AIME I", "AMC 10" (2000–2001)
+  problem: number;
+  hint?: string;
+}
+const { year, contest, problem, hint } = Astro.props;
+const href = `https://artofproblemsolving.com/wiki/index.php/${`${year} ${contest} Problems/Problem ${problem}`.replaceAll(' ', '_')}`;
+---
+<span class="amc-ref">
+  <a href={href} target="_blank" rel="noopener">{year} {contest}, Problem {problem}<ExternalIcon class="icon" aria-hidden="true" /></a>
+  {hint && <span class="amc-hint"><HintIcon class="icon" aria-hidden="true" /> {hint}</span>}
+</span>

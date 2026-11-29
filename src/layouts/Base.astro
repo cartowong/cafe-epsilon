@@ -1,0 +1,76 @@
+---
+import '@fontsource-variable/eb-garamond';
+import '@fontsource-variable/eb-garamond/wght-italic.css';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import Wordmark from '../assets/brand/wordmark.svg';
+import WordmarkDark from '../assets/brand/wordmark-dark.svg';
+import SunIcon from '../assets/icons/sun.svg';
+import MoonIcon from '../assets/icons/moon.svg';
+import { areas } from '../areas';
+import { url } from '../url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = 'Notes for AMC & Olympiads' } = Astro.props;
+const fullTitle = title ? `${title} · Café Epsilon` : 'Café Epsilon';
+const currentArea = Astro.url.pathname.slice(url().length).split('/')[0];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('favicon.ico')} sizes="32x32" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="manifest" href={url('manifest.webmanifest')} />
+    <meta name="theme-color" content="#F6F0E4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2A1E17" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Set the theme before first paint, so there is no flash of the wrong one.
+      let theme;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme =
+        theme === 'light' || theme === 'dark' ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href={url()} aria-label="Café Epsilon, home">
+        <Wordmark class="wordmark-light" aria-hidden="true" />
+        <WordmarkDark class="wordmark-dark" aria-hidden="true" />
+      </a>
+      <nav class="area-nav" aria-label="Areas">
+        {areas.map((a) => (
+          <a href={url(`${a.slug}/`)} aria-current={a.slug === currentArea ? 'page' : undefined}>{a.name}</a>
+        ))}
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <MoonIcon class="icon moon" aria-hidden="true" />
+        <SunIcon class="icon sun" aria-hidden="true" />
+      </button>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      AMC problems © Mathematical Association of America; linked, not reproduced.
+    </footer>
+    <script is:inline>
+      const toggle = document.querySelector('.theme-toggle');
+      const sync = () => toggle.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
+      sync();
+      toggle.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem('theme', theme); } catch {}
+        sync();
+      });
+    </script>
+  </body>
+</html>

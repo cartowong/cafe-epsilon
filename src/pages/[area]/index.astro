@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { areas } from '../../areas';
+import { getNotes, noteSlug } from '../../notes';
+import { url } from '../../url';
+
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { area: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props;
+const notes = await getNotes(area.slug);
+---
+<Base title={area.name} description={area.blurb}>
+  <div class="column">
+    <h1>{area.name}</h1>
+    <p class="subtitle">{area.blurb}</p>
+    {notes.length === 0 ? (
+      <p><em>Coming soon.</em></p>
+    ) : (
+      <ol class="topics">
+        {notes.map((n) => (
+          <li>
+            <a href={url(`${area.slug}/${noteSlug(n)}/`)}>{n.data.title}</a>
+            <p>{n.data.summary}</p>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</Base>

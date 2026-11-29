@@ -1,0 +1,12 @@
+---
+import ChevronIcon from '../assets/icons/chevron-down.svg';
+
+interface Props {
+  title?: string;
+}
+const { title = 'Solution' } = Astro.props;
+---
+<details class="solution">
+  <summary><ChevronIcon class="icon chevron" aria-hidden="true" />{title}</summary>
+  <div class="solution-body"><slot /></div>
+</details>

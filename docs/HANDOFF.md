@@ -5,7 +5,7 @@
 
 ## Current State
 
-- **Status:** Planning only. Docs are written (`README.md`, `docs/SPEC.md`); no code yet.
+- **Status:** The Astro site is scaffolded: the layout, the components, light and dark mode, and the theorem numbering and cross-reference plugin. No real notes are converted yet. The only note is a draft sample, so in a production build every area, Number Theory included, shows "Coming soon".
 - **Images:** the asset list is `docs/ASSETS.md`, and the image prompts are `docs/ASSET_PROMPTS.md`. Done so far:
   - Logo mark (`src/assets/brand/logo-mark.svg` and `logo-mark-color.svg`)
   - Wordmark (`src/assets/brand/wordmark.svg` and `wordmark-dark.svg`): the colour mark, then "Café Epsilon" in EB Garamond Medium (SIL OFL), with the letters turned into outlined paths. The text baseline sits on the saucer line. viewBox ≈ 4.65:1.
@@ -17,7 +17,24 @@
   - The 15 UI icons (`src/assets/icons/`)
 
   The mark, favicon and icons are hand-written SVGs in one style: 24×24, 1.5 px round strokes, `currentColor`. The wordmark's letter outlines were generated from the font with fontTools and HarfBuzz, which handles the kerning.
-- **Build:** Not yet implemented. Planned: `npm install`, `npm run dev`, `npm run build` (Astro).
+- **Build:** `npm install`, `npm run dev` (shows drafts), `npm run build` (output in `dist/`, drafts left out), `npm run preview`. Astro 7.
+
+## Writing a Note
+
+The file goes at `src/content/notes/<area>/NN-<slug>.mdx`; the URL is `/<area>/<slug>/`. The frontmatter has `title`, `area`, `order` and `summary`, plus two optional fields:
+- `firstNumber` (default 1): where the shared theorem counter starts. Use it on the Euler page so its numbers match the PDF.
+- `draft: true`: the note shows only in `npm run dev`.
+
+MDX files need no imports. The components are:
+- `<Theorem kind="proposition" label="prop:closed" title="Name">…</Theorem>`. The kinds are definition, proposition, theorem, lemma, corollary, example, exercise and algorithm. All share one counter, in source order.
+- `<Ref to="prop:closed" />` renders "Proposition 3" as a link. `<Ref to="ex:flt1" bare />` renders just "3", for the solution lists. An unknown, duplicate or colliding label fails the build.
+- `<Proof>` (or `<Proof title="Proof sketch">`), which ends with ∎.
+- `<Solution>`, which is collapsible and closed by default.
+- `<AmcRef year={2022} contest="AMC 10A" problem={7} hint="…" />`, which links to the problem on the AoPS wiki.
+
+The sample at `src/content/notes/number-theory/00-sample.mdx` uses every component. Delete it once real notes exist.
+
+KaTeX macros are in `src/katex-macros.mjs`. Numbering and references are handled by `src/plugins/remark-theorems.mjs`. Every internal URL goes through `url()` in `src/url.ts`, so the `/CafeEpsilon` base path is always included.
 
 ## Architecture Notes
 
@@ -38,7 +55,7 @@ src/assets/                   # brand, areas, icons, textures; optimized by astr
 ```
 
 Implementation order:
-1. Scaffold Astro and the components.
+1. ~~Scaffold Astro and the components.~~ Done.
 2. Convert the notes by hand, one at a time, comparing each page with its PDF.
 3. Split `euler.tex` into the Fermat and Euler pages.
 4. Replace every AMC/AIME problem statement with an `AmcRef` citation.
@@ -58,4 +75,9 @@ Verification:
 
   None of these block starting the site.
 - In the hint and divider icons, the coffee bean needs a clearly S-shaped crease. With a straight crease it reads as ∅ (the empty set).
+- `site` in `astro.config.mjs` is unset until the GitHub username is known. The social card needs it for absolute URLs.
+- **Astro 7's default Markdown processor ignores remark and rehype plugins.** `astro.config.mjs` therefore uses `unified()` from `@astrojs/markdown-remark`. Keep this in mind when upgrading Astro.
+- **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
+- **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
+- **Area blurbs** in `src/areas.ts` are placeholder wording.
 - No GitHub remote yet. The author creates the GitHub repo (named `CafeEpsilon`, to match the base path) and turns on Pages.
