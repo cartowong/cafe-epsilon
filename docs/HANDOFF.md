@@ -28,14 +28,21 @@ The file goes at `src/content/notes/<area>/NN-<slug>.mdx`; the URL is `/<area>/<
 
 MDX files need no imports. The components are:
 - `<Theorem kind="proposition" label="prop:closed" title="Name">…</Theorem>`. The kinds are definition, proposition, theorem, lemma, corollary, example, exercise and algorithm. All share one counter, in source order.
-- `<Ref to="prop:closed" />` renders "Proposition 3" as a link. `<Ref to="ex:flt1" bare />` renders just "3", for the solution lists. An unknown, duplicate or colliding label fails the build.
+- `<Ref to="prop:closed" />` renders "Proposition 3" as a link. `<Ref to="ex:flt1" bare />` renders just "3", for the solution lists. `<Ref section="computing-divisors" />` links to a heading and renders its text; the section is the heading's id (lower case, spaces → hyphens, punctuation dropped). An unknown, duplicate or colliding label fails the build.
+- **Links to another note** use `<Ref note="…">`, which takes `"divisibility"` for a note in the same area, or `"number-theory/divisibility"` for any note:
+  - `<Ref note="divisibility" />` links to the page and renders its title.
+  - `<Ref note="divisibility" to="prop:closed" />` renders "Proposition 3" with the number from that page. `bare` works too.
+  - `<Ref note="divisibility" section="linear-diophantine-equations" />` links to the heading.
+  - Children replace the link text: `See <Ref note="divisibility">the divisibility notes</Ref>.`
+
+  The build fails on an unknown note, label or section, and when a published page links to a draft. Headings with math in them can't be linked by `section`, because their ids come from the rendered KaTeX.
 - `<Proof>` (or `<Proof title="Proof sketch">`), which ends with ∎.
 - `<Solution>`, which is collapsible and closed by default.
 - `<AmcRef year={2022} contest="AMC 10A" problem={7} hint="…" />`, which links to the problem on the AoPS wiki.
 
 The sample at `src/content/notes/number-theory/00-sample.mdx` uses every component. Delete it once real notes exist.
 
-KaTeX macros are in `src/katex-macros.mjs`. Numbering and references are handled by `src/plugins/remark-theorems.mjs`. Every internal URL goes through `url()` in `src/url.ts`, so a base path would be included if one is ever set. The site is served at the root of `cafeepsilon.org`, so there is none now.
+KaTeX macros are in `src/katex-macros.mjs`. Numbering and references are handled by `src/plugins/remark-theorems.mjs` (with `note-index.mjs` for links between notes). Every internal URL goes through `url()` in `src/url.ts`, so a base path would be included if one is ever set. The site is served at the root of `cafeepsilon.org`, so there is none now.
 
 ## Architecture Notes
 
@@ -80,7 +87,7 @@ Verification:
 - **Domain:** `cafeepsilon.org`, registered at Cloudflare Registrar (DNS on Cloudflare). `public/CNAME` tells GitHub Pages to use it, and `site` in `astro.config.mjs` is `https://cafeepsilon.org`.
 - **Astro 7's default Markdown processor ignores remark and rehype plugins.** `astro.config.mjs` therefore uses `unified()` from `@astrojs/markdown-remark`. Keep this in mind when upgrading Astro.
 - **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
-- **`<Ref>` only works within one page.** Linking to a result in another note (e.g. "Proposition 3 of the divisibility notes") needs either a cross-page form of `<Ref>` or a hand-written link with the number typed in. A cross-page `<Ref>` is better, because it fails the build if the target is renumbered or removed. Decide before converting the Congruence note, which is the first to refer back to another note.
+- **Cross-note `<Ref>` in `npm run dev`:** a page doesn't re-render when the note it links to changes, so its numbers can be stale until the page is edited or the server restarts. Production builds are always correct. The index of notes is built by `src/plugins/note-index.mjs`, which numbers each file with the same code as the page itself.
 - **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
 - **Area blurbs** in `src/areas.ts` are placeholder wording.
 - **Not public yet (on hold until real notes exist):** the repo `github.com/cartowong/cafe-epsilon` is private, GitHub Pages is turned off, and the deploy workflow is disabled. Commits use `6070356+cartowong@users.noreply.github.com`. To go live:
