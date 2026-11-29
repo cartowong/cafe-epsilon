@@ -47,6 +47,7 @@ AMC/AIME problem statements are © Mathematical Association of America and are *
 
 Known competition problems in the source notes:
 - **Divisibility:** 2025 AMC 10A #17 (exercise); 2001 AMC 10 #12 (example); 2022 AMC 10A #7 (example); 2023 AMC 10A #12, 2019 AMC 10A #11, 2005 AMC 12B #21, 2020 AMC 10A #15 (practice).
+- **Congruence:** 2017 AMC 10B #23 / AMC 12B #19 (practice problem 4).
 - **Euler:** 2011 AMC 8 #22; 2008 AMC 10A #24 / AMC 12A #15; 1983 AIME #6 (practice).
 
 ## Design

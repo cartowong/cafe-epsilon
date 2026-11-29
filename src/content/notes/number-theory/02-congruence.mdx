@@ -1,0 +1,459 @@
+---
+title: Congruence
+area: number-theory
+order: 2
+summary: Congruences and their arithmetic, divisibility tests, binary conversion, multiplicative inverses, linear congruences and the Chinese Remainder Theorem.
+---
+
+This note continues the <Ref note="divisibility">Divisibility note</Ref>. As before, all variables are integers unless otherwise specified, and the modulus $m$ is always a positive integer.
+
+## Definitions and Basic Properties
+
+<Theorem kind="definition" label="def:congruence" title="Congruence">
+Let $a, b \in \bbZ$ and $m \in \bbN$. We say $a$ is *congruent* to $b$ *modulo* $m$ and write $a \equiv b \pmod{m}$ if $m \divides (b - a)$, in other words, $b - a = mk$ for some $k \in \bbZ$. The integer $m$ is called the *modulus*. If $m \nmid (b - a)$, we write $a \not\equiv b \pmod{m}$.
+
+Symbolically,
+
+$$
+a \equiv b \pmod{m} \;\Leftrightarrow\; (\exists k \in \bbZ)(b - a = mk).
+$$
+</Theorem>
+
+For example, $17 \equiv 2 \pmod{5}$ because $2 - 17 = -15 = 5 \times (-3)$, and $-1 \equiv 9 \pmod{10}$ because $9 - (-1) = 10$.
+
+Recall the division algorithm: for every $n \in \bbZ$ there are unique integers $q$ and $r$ such that $n = qm + r$ and $0 \leq r < m$. We call $r$ the *remainder* of $n$ modulo $m$ and write $r = n \bmod m$. Since $r - n = -qm$, we have $n \equiv r \pmod{m}$; that is, every integer is congruent to exactly one of $0, 1, \ldots, m - 1$. Moreover,
+
+$$
+a \equiv b \pmod{m} \;\Leftrightarrow\; a \bmod m = b \bmod m,
+$$
+
+so two integers are congruent modulo $m$ precisely when they leave the same remainder upon division by $m$.
+
+**Basic Properties.**
+
+<div class="alpha-list">
+
+1. *(Reflexivity)* $a \equiv a \pmod{m}$.\
+   (Proof: $a - a = 0 = m \times 0$.)
+2. *(Symmetry)* If $a \equiv b \pmod{m}$, then $b \equiv a \pmod{m}$.\
+   (Proof: If $b - a = mk$, then $a - b = m(-k)$.)
+3. *(Transitivity)* If $a \equiv b \pmod{m}$ and $b \equiv c \pmod{m}$, then $a \equiv c \pmod{m}$.\
+   (Proof: Write $b - a = mk_1$ and $c - b = mk_2$. Then $c - a = (c - b) + (b - a) = m(k_1 + k_2)$.)
+4. *(Addition and Subtraction)* If $a_1 \equiv a_2 \pmod{m}$ and $b_1 \equiv b_2 \pmod{m}$, then $a_1 \pm b_1 \equiv a_2 \pm b_2 \pmod{m}$.\
+   (Proof: $(a_2 \pm b_2) - (a_1 \pm b_1) = (a_2 - a_1) \pm (b_2 - b_1)$, and $m$ divides both terms.)
+5. *(Multiplication)* If $a_1 \equiv a_2 \pmod{m}$ and $b_1 \equiv b_2 \pmod{m}$, then $a_1 b_1 \equiv a_2 b_2 \pmod{m}$.\
+   (Proof: $a_2 b_2 - a_1 b_1 = a_2 (b_2 - b_1) + b_1 (a_2 - a_1)$, and $m$ divides both terms.)
+6. *(Powers)* If $a \equiv b \pmod{m}$, then $a^k \equiv b^k \pmod{m}$ for every non-negative integer $k$.\
+   (Proof: Apply (e) repeatedly, i.e., by induction on $k$.)
+
+</div>
+
+In other words, one can add, subtract, or multiply two congruences with the same modulus, exactly as with ordinary equations. When computing modulo $m$, we may therefore replace any number by anything congruent to it, typically its remainder, at any stage of a calculation.
+
+**Remark.** Division is *not* allowed in general. For instance, $2 \times 3 \equiv 2 \times 8 \pmod{10}$, but $3 \not\equiv 8 \pmod{10}$. One cannot cancel the factor $2$ because $\gcd(2, 10) \neq 1$.
+
+<Theorem kind="example" label="ex:power">
+Find the remainder when $2^{100}$ is divided by $7$.
+</Theorem>
+
+<Solution>
+Since $2^3 = 8 \equiv 1 \pmod{7}$, property (f) gives $2^{99} = \left(2^3\right)^{33} \equiv 1^{33} = 1 \pmod{7}$. By property (e), $2^{100} = 2 \times 2^{99} \equiv 2 \times 1 = 2 \pmod{7}$. The remainder is $2$.
+</Solution>
+
+## Divisibility Criteria
+
+In this section, we use the basic properties of congruence to explain the divisibility criteria for $2$, $3$, $4$, $5$, $9$, and $11$. Throughout, a positive integer $n$ is written in terms of its decimal digits $a_0, a_1, \ldots, a_k \in \{0, 1, \ldots, 9\}$ as
+
+$$
+n = \sum_{i=0}^{k} a_i \times 10^i = a_k \times 10^k + \cdots + a_1 \times 10 + a_0.
+$$
+
+**Divisibility by 2.** Write $n = 10a + b$, where $b = a_0$ is the units digit. Since $10 \equiv 0 \pmod{2}$, we have $10a + b \equiv b \pmod{2}$. Hence the divisibility of $n$ by $2$ depends only on the units digit.
+
+**Divisibility by 3.** Since $10 \equiv 1 \pmod{3}$, we have $10^i \equiv 1 \pmod{3}$ for every non-negative integer $i$. It follows that
+
+$$
+\sum_{i=0}^{k} a_i \times 10^i \equiv \sum_{i=0}^{k} a_i \pmod{3}.
+$$
+
+That is, $n$ is congruent to its digit sum modulo $3$.
+
+**Divisibility by 4.** Write $n = 100a + b$, where $b = 10a_1 + a_0$ is the number formed by the last two digits. Since $100 = 4 \times 25 \equiv 0 \pmod{4}$, we have $100a + b \equiv b \pmod{4}$. Hence the divisibility of $n$ by $4$ depends only on the last two digits.
+
+**Divisibility by 5.** Write $n = 10a + b$, where $b = a_0$ is the units digit. Since $10 \equiv 0 \pmod{5}$, we have $10a + b \equiv b \pmod{5}$. Hence the divisibility of $n$ by $5$ depends only on the units digit.
+
+**Divisibility by 9.** Since $10 \equiv 1 \pmod{9}$, we have $10^i \equiv 1 \pmod{9}$ for every non-negative integer $i$. It follows that
+
+$$
+\sum_{i=0}^{k} a_i \times 10^i \equiv \sum_{i=0}^{k} a_i \pmod{9}.
+$$
+
+That is, $n$ is congruent to its digit sum modulo $9$.
+
+**Divisibility by 11.** Since $10 \equiv -1 \pmod{11}$, we have $10^i \equiv (-1)^i \pmod{11}$ for every non-negative integer $i$. It follows that
+
+$$
+\sum_{i=0}^{k} a_i \times 10^i \equiv \sum_{i=0}^{k} (-1)^i a_i = a_0 - a_1 + a_2 - \cdots \pmod{11}.
+$$
+
+That is, $n$ is congruent modulo $11$ to its alternating digit sum, starting with a plus sign at the units digit.
+
+The congruences above not only give us a way to determine whether a positive integer $n$ is divisible by $m = 2$, $3$, $4$, $5$, $9$, or $11$; they also tell us how to find the remainder $n \bmod m$ efficiently.
+
+<Theorem kind="example" label="ex:remainders">
+Let $n = 8{,}675{,}309$. Its digit sum is $8 + 6 + 7 + 5 + 3 + 0 + 9 = 38$, so $n \equiv 38 \equiv 2 \pmod{9}$ and $n \equiv 38 \equiv 2 \pmod{3}$. Its alternating digit sum, starting from the units digit, is $9 - 0 + 3 - 5 + 7 - 6 + 8 = 16$, so $n \equiv 16 \equiv 5 \pmod{11}$. Its last two digits form $09 \equiv 1 \pmod{4}$, so $n \equiv 1 \pmod{4}$.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:findrem">
+Without performing long division, find the remainder when
+
+<div class="alpha-list">
+
+1. $1{,}234{,}567$ is divided by $9$;
+2. $918{,}082$ is divided by $11$;
+3. $2^{50} \times 10^{50} + 7$ is divided by $4$.
+
+</div>
+
+*Hint:* For (c), first find the last two digits of the number.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:missingdigit">
+Find the digit $d$ such that the four-digit number $\overline{3d48}$ is divisible by $36$.
+
+*Hint:* Since $36 = 4 \times 9$ and $\gcd(4, 9) = 1$, a number is divisible by $36$ if and only if it is divisible by both $4$ and $9$ (see <Ref note="divisibility" to="prop:coprimediv" /> of the Divisibility note).
+</Theorem>
+
+<Theorem kind="exercise" label="ex:reverse">
+Let $N = \overline{abc}$ be a three-digit number and let $N' = \overline{cba}$ be the number obtained by reversing its digits. Prove that $99 \divides (N - N')$.
+
+*Hint:* Show that $N \equiv N' \pmod{9}$ and $N \equiv N' \pmod{11}$, then use $\gcd(9, 11) = 1$.
+</Theorem>
+
+<Solution title="Answers">
+**<Ref to="ex:findrem" bare />.** (a) The digit sum is $28 \equiv 1 \pmod{9}$, so the remainder is $1$. (b) The alternating digit sum is $2 - 8 + 0 - 8 + 1 - 9 = -22 \equiv 0 \pmod{11}$, so the remainder is $0$. (c) $2^{50} \times 10^{50}$ is a multiple of $100$, so the number ends in $07$; since $7 \equiv 3 \pmod{4}$, the remainder is $3$.
+
+**<Ref to="ex:missingdigit" bare />.** The last two digits $48 = 4 \times 12$, so the number is always divisible by $4$. For divisibility by $9$, we need $3 + d + 4 + 8 = 15 + d \equiv 0 \pmod{9}$, so $d = 3$. Indeed, $3348 = 36 \times 93$.
+
+**<Ref to="ex:reverse" bare />.** Both $N$ and $N'$ have digit sum $a + b + c$, so $N \equiv N' \pmod{9}$. The alternating digit sums are $c - b + a$ and $a - b + c$, which are equal, so $N \equiv N' \pmod{11}$. Since $9 \divides (N - N')$, $11 \divides (N - N')$, and $\gcd(9, 11) = 1$, we conclude $99 \divides (N - N')$. (Directly: $N - N' = 99(a - c)$.)
+</Solution>
+
+## Conversion from Decimal to Binary Representation
+
+Every non-negative integer $n$ has a unique binary (base $2$) representation of the form
+
+$$
+n = a_k \times 2^k + a_{k-1} \times 2^{k-1} + \cdots + a_1 \times 2 + a_0,
+$$
+
+where $a_i \in \{0, 1\}$ for each $i = 0, 1, \ldots, k$. We write $n = (a_k a_{k-1} \cdots a_1 a_0)_2$.
+
+Every term except $a_0$ is a multiple of $2$, so from the basic properties of congruence, $n \equiv a_0 \pmod{2}$. Since $a_0 \in \{0, 1\}$, this means $a_0 = n \bmod 2$. Moreover,
+
+$$
+n_1 := \frac{n - a_0}{2}
+$$
+
+is an integer, and its binary representation is
+
+$$
+n_1 = a_k \times 2^{k-1} + a_{k-1} \times 2^{k-2} + \cdots + a_2 \times 2 + a_1.
+$$
+
+So one can find the next binary digit $a_1 = n_1 \bmod 2$. Repeating this process gives us the values of $a_0, a_1, \ldots, a_k$.
+
+<Theorem kind="algorithm" label="alg:binary" title="Decimal to Binary">
+Given a non-negative integer $n$, set $n_0 = n$. For $i = 0, 1, 2, \ldots$, define
+
+$$
+a_i = n_i \bmod 2, \qquad n_{i+1} = \frac{n_i - a_i}{2}.
+$$
+
+Stop when $n_{i+1} = 0$. Then $n = (a_k a_{k-1} \cdots a_1 a_0)_2$, where $k$ is the last index computed.
+</Theorem>
+
+<Theorem kind="example" label="ex:binary37">
+We convert $37$ to binary.
+
+| $i$ | $n_i$ | $a_i = n_i \bmod 2$ |
+| :-: | :-: | :-: |
+| 0 | 37 | 1 |
+| 1 | 18 | 0 |
+| 2 | 9 | 1 |
+| 3 | 4 | 0 |
+| 4 | 2 | 0 |
+| 5 | 1 | 1 |
+| 6 | 0 |   |
+
+Reading the digits from bottom to top, $37 = (100101)_2$. Check: $2^5 + 2^2 + 2^0 = 32 + 4 + 1 = 37$.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:binary">
+Convert $100$ and $255$ to binary.
+</Theorem>
+
+<Solution title="Answer">
+$100 = (1100100)_2$ and $255 = (11111111)_2$.
+</Solution>
+
+## Cancellation Law and Multiplicative Inverse
+
+We remarked earlier that division is not allowed in general. The following proposition says exactly when a common factor may be cancelled.
+
+<Theorem kind="proposition" label="prop:cancel" title="Cancellation Law">
+If $ka \equiv kb \pmod{m}$ and $\gcd(k, m) = 1$, then $a \equiv b \pmod{m}$.
+</Theorem>
+
+<Proof>
+By assumption, $m \divides (kb - ka) = k(b - a)$. Since $\gcd(m, k) = 1$, Euclid's Lemma (<Ref note="divisibility" to="prop:euclid" /> of the Divisibility note) gives $m \divides (b - a)$, i.e., $a \equiv b \pmod{m}$.
+</Proof>
+
+For example, $3 \times 7 \equiv 3 \times 2 \pmod{5}$ since $21 - 6 = 15$, and as $\gcd(3, 5) = 1$ we may cancel the $3$ to get $7 \equiv 2 \pmod{5}$. In the earlier remark, $2 \times 3 \equiv 2 \times 8 \pmod{10}$, the factor $2$ cannot be cancelled because $\gcd(2, 10) = 2 \neq 1$.
+
+<Theorem kind="definition" label="def:inverse" title="Multiplicative Inverse">
+Let $a \in \bbZ$ and $m \in \bbN$. A *multiplicative inverse* of $a$ modulo $m$ is an integer $x$ such that $ax \equiv 1 \pmod{m}$. When it exists, it is unique modulo $m$ (see <Ref to="prop:inverse" />), and we denote it by $a^{-1}$.
+</Theorem>
+
+For example, $3^{-1} \equiv 2 \pmod{5}$ since $3 \times 2 = 6 \equiv 1 \pmod{5}$.
+
+**Remark.** Do not confuse this with the reciprocal $a^{-1} = \frac{1}{a}$. The notations are the same, but in the context of congruence, $a^{-1}$ denotes an *integer*, determined modulo $m$.
+
+<Theorem kind="proposition" label="prop:inverse" title="Existence of Multiplicative Inverse">
+The multiplicative inverse of $a$ modulo $m$ exists if and only if $\gcd(a, m) = 1$. In that case, it is unique modulo $m$.
+</Theorem>
+
+<Proof>
+Suppose $\gcd(a, m) = 1$. Then there exist integers $x$ and $y$ such that $ax + my = 1$ (see <Ref note="divisibility" to="prop:lincomb" /> of the Divisibility note). Reducing modulo $m$ gives $ax \equiv 1 \pmod{m}$; in other words, $x$ is a multiplicative inverse of $a$ modulo $m$.
+
+Conversely, suppose $ax \equiv 1 \pmod{m}$, say $1 - ax = my$. Then $ax + my = 1$, so every common divisor of $a$ and $m$ divides $1$, hence $\gcd(a, m) = 1$.
+
+For uniqueness, if $ax \equiv 1 \equiv ax' \pmod{m}$, then the Cancellation Law (<Ref to="prop:cancel" />, with $k = a$) gives $x \equiv x' \pmod{m}$.
+</Proof>
+
+In practice, $a^{-1}$ is found either by trial for small $m$ (try $x = 1, 2, \ldots, m - 1$) or by the <Ref note="divisibility" to="alg:exteuclid">Extended Euclidean Algorithm</Ref> from the Divisibility note, which produces $x$ and $y$ with $ax + my = 1$ directly.
+
+<Theorem kind="exercise" label="ex:inverse">
+For each of the following, determine whether the multiplicative inverse exists. If it does, find it.
+
+<div class="alpha-list">
+
+1. $4^{-1} \pmod{9}$;
+2. $6^{-1} \pmod{15}$;
+3. $7^{-1} \pmod{26}$;
+4. $10^{-1} \pmod{35}$;
+5. $11^{-1} \pmod{30}$;
+6. $17^{-1} \pmod{60}$.
+
+</div>
+
+*Hint:* First compute the gcd. For (f), use the Extended Euclidean Algorithm.
+</Theorem>
+
+<Solution title="Answers">
+<div class="alpha-list">
+
+1. $\gcd(4, 9) = 1$, and $4 \times 7 = 28 \equiv 1 \pmod{9}$, so $4^{-1} \equiv 7 \pmod{9}$.
+2. $\gcd(6, 15) = 3 \neq 1$, so no inverse exists.
+3. $\gcd(7, 26) = 1$, and $7 \times 15 = 105 \equiv 1 \pmod{26}$, so $7^{-1} \equiv 15 \pmod{26}$.
+4. $\gcd(10, 35) = 5 \neq 1$, so no inverse exists.
+5. $\gcd(11, 30) = 1$, and $11 \times 11 = 121 \equiv 1 \pmod{30}$, so $11^{-1} \equiv 11 \pmod{30}$.
+6. The Euclidean Algorithm gives $60 = 3 \times 17 + 9$, $17 = 1 \times 9 + 8$, $9 = 1 \times 8 + 1$. Working backwards,
+
+   $$
+   1 = 9 - 8 = 9 - (17 - 9) = 2 \times 9 - 17 = 2 \times (60 - 3 \times 17) - 17 = 2 \times 60 - 7 \times 17,
+   $$
+
+   so $17^{-1} \equiv -7 \equiv 53 \pmod{60}$. Check: $17 \times 53 = 901 = 15 \times 60 + 1$.
+
+</div>
+</Solution>
+
+With multiplicative inverses, we can now solve linear congruences by “dividing” by $a$.
+
+<Theorem kind="proposition" label="prop:linear">
+Let $a, b \in \bbZ$ and $m \in \bbN$ with $\gcd(a, m) = 1$. Then the congruence
+
+$$
+ax \equiv b \pmod{m}
+$$
+
+has a solution in $x$, and the solution is unique modulo $m$; namely, $x \equiv a^{-1} b \pmod{m}$.
+</Theorem>
+
+<Proof>
+By <Ref to="prop:inverse" />, $a^{-1}$ exists. If $x \equiv a^{-1} b \pmod{m}$, then $ax \equiv a a^{-1} b \equiv b \pmod{m}$, so $x$ is a solution. Conversely, if $ax \equiv b \pmod{m}$, multiplying both sides by $a^{-1}$ gives $x \equiv a^{-1} a x \equiv a^{-1} b \pmod{m}$.
+</Proof>
+
+**Remark.** If $g = \gcd(a, m) > 1$, the congruence $ax \equiv b \pmod{m}$ is equivalent to the equation $ax + my = b$, which has integer solutions if and only if $g \divides b$ (see <Ref note="divisibility" to="prop:lincomb" /> of the Divisibility note). For instance, $2x \equiv 3 \pmod{6}$ has no solution, while $2x \equiv 4 \pmod{6}$ has the two solutions $x \equiv 2$ and $x \equiv 5 \pmod{6}$, so the solution is no longer unique modulo $m$.
+
+<Theorem kind="example" label="ex:linear">
+Solve $15x \equiv 23 \pmod{17}$.
+</Theorem>
+
+<Solution>
+Since $17$ is prime and $17 \nmid 15$, we have $\gcd(15, 17) = 1$, so $15^{-1}$ exists. We find it using the Extended Euclidean Algorithm:
+
+$$
+\begin{aligned}
+    17 &= 1 \times 15 + 2, \\
+    15 &= 7 \times 2 + 1.
+\end{aligned}
+$$
+
+Working backwards,
+
+$$
+1 = 15 - 7 \times 2 = 15 - 7 \times (17 - 15) = 8 \times 15 - 7 \times 17,
+$$
+
+so $15 \times 8 \equiv 1 \pmod{17}$, i.e., $15^{-1} \equiv 8 \pmod{17}$. Multiplying both sides of the congruence by $8$,
+
+$$
+x \equiv 8 \times 23 = 184 = 10 \times 17 + 14 \equiv 14 \pmod{17}.
+$$
+
+Check: $15 \times 14 = 210 = 23 + 187 = 23 + 11 \times 17$. Therefore the solutions are exactly the integers $x \equiv 14 \pmod{17}$.
+</Solution>
+
+## Chinese Remainder Theorem
+
+Let us begin with a simple observation. Any integer $n$ modulo $m = 10$ has $10$ possible remainders $0, 1, \ldots, 9$. For each of these values, let us compute $n \bmod 2$ and $n \bmod 5$.
+
+| $n \bmod 10$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| $n \bmod 2$ | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 |
+| $n \bmod 5$ | 0 | 1 | 2 | 3 | 4 | 0 | 1 | 2 | 3 | 4 |
+
+From the table, we see that each of the $2 \times 5 = 10$ possible pairs $(n \bmod 2,\, n \bmod 5)$ appears exactly once. Hence the values of $n \bmod 2$ and $n \bmod 5$ uniquely determine the value of $n \bmod 10$. In other words, if you know the remainder of $n$ modulo $2$ and the remainder of $n$ modulo $5$, then you also know the remainder of $n$ modulo $10$.
+
+Now, let us consider a similar table below.
+
+| $n \bmod 12$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| $n \bmod 2$ | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 |
+| $n \bmod 6$ | 0 | 1 | 2 | 3 | 4 | 5 | 0 | 1 | 2 | 3 | 4 | 5 |
+
+This time, $n \bmod 2$ and $n \bmod 6$ do *not* determine the value of $n \bmod 12$. For example, $n = 1$ and $n = 7$ give the same pair $(1, 1)$. Meanwhile, half of the $2 \times 6 = 12$ possible pairs, such as $(0, 1)$, never appear at all: since $2 \divides 6$, the remainder modulo $6$ already determines the remainder modulo $2$. The difference between the two tables is that $\gcd(2, 5) = 1$, while $\gcd(2, 6) = 2 \neq 1$.
+
+<Theorem kind="theorem" label="thm:crt" title="Chinese Remainder Theorem">
+Suppose $m_1, m_2, \ldots, m_k$ are pairwise coprime, i.e., $\gcd(m_i, m_j) = 1$ for $i \neq j$. Then for any integers $a_1, a_2, \ldots, a_k$, the following system of congruences has a unique solution modulo $m = m_1 m_2 \cdots m_k$.
+
+$$
+\begin{aligned}
+    x &\equiv a_1 \pmod{m_1}, \\
+    x &\equiv a_2 \pmod{m_2}, \\
+      &\;\;\vdots \\
+    x &\equiv a_k \pmod{m_k}.
+\end{aligned}
+$$
+</Theorem>
+
+<Proof title="Proof sketch">
+*Uniqueness.* Suppose $x$ and $y$ are both solutions. Then $x \equiv y \pmod{m_i}$, i.e., $m_i \divides (x - y)$, for every $i$. Since the $m_i$ are pairwise coprime, repeated application of <Ref note="divisibility" to="prop:coprimediv" /> of the Divisibility note (if $a \divides n$, $b \divides n$, and $\gcd(a, b) = 1$, then $ab \divides n$) gives $m \divides (x - y)$, i.e., $x \equiv y \pmod{m}$.
+
+*Existence.* Consider the $m$ remainders $0, 1, \ldots, m - 1$, and send each one to its tuple of remainders $(x \bmod m_1, \ldots, x \bmod m_k)$, as in the first table above. By uniqueness, no two of them give the same tuple. But there are exactly $m_1 m_2 \cdots m_k = m$ possible tuples, so every tuple, in particular $(a_1 \bmod m_1, \ldots, a_k \bmod m_k)$, appears exactly once.
+</Proof>
+
+<Theorem kind="example" label="ex:sunzi" title="Sunzi Suanjing">
+Find all integers $x$ such that
+
+$$
+\begin{aligned}
+    x &\equiv 2 \pmod{3}, \\
+    x &\equiv 3 \pmod{5}, \\
+    x &\equiv 2 \pmod{7}.
+\end{aligned}
+$$
+</Theorem>
+
+<Solution>
+The moduli $3$, $5$, $7$ are pairwise coprime, so by the Chinese Remainder Theorem there is exactly one solution modulo $105$. The first and third congruences say $3 \divides (x - 2)$ and $7 \divides (x - 2)$, so $21 \divides (x - 2)$, i.e., $x \equiv 2 \pmod{21}$. We list the candidates below $105$ and check them modulo $5$:
+
+| $x$ | 2 | 23 | 44 | 65 | 86 |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| $x \bmod 5$ | 2 | 3 | 4 | 0 | 1 |
+
+Only $x = 23$ works. Therefore the solutions are exactly the integers $x \equiv 23 \pmod{105}$.
+</Solution>
+
+**Remark.** Listing candidates is usually the fastest method on the AMC. For larger moduli, the <Ref note="divisibility" to="alg:exteuclid">Extended Euclidean Algorithm</Ref> from the Divisibility note gives a systematic method: for instance, to solve $x \equiv a_1 \pmod{m_1}$ and $x \equiv a_2 \pmod{m_2}$, find $u, v$ with $m_1 u + m_2 v = 1$; then $x = a_2 m_1 u + a_1 m_2 v$ is a solution.
+
+<Theorem kind="exercise" label="ex:crt1">
+Find the smallest positive integer $n$ that leaves a remainder of $1$ when divided by $3$, a remainder of $2$ when divided by $4$, and a remainder of $3$ when divided by $5$.
+
+*Hint:* Notice that $n + 2$ is divisible by $3$, $4$, and $5$.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:crt2">
+Show that the system
+
+$$
+x \equiv 1 \pmod{4}, \qquad x \equiv 2 \pmod{6}
+$$
+
+has no solution. Why does this not contradict the Chinese Remainder Theorem?
+
+*Hint:* Consider $x \bmod 2$.
+</Theorem>
+
+<Solution title="Answers">
+**<Ref to="ex:crt1" bare />.** Since $n \equiv -2 \pmod{3}$, $n \equiv -2 \pmod{4}$, and $n \equiv -2 \pmod{5}$, and $3$, $4$, $5$ are pairwise coprime, we get $n \equiv -2 \pmod{60}$. The smallest positive such $n$ is $58$.
+
+**<Ref to="ex:crt2" bare />.** The first congruence forces $x$ to be odd, while the second forces $x$ to be even. There is no contradiction because $\gcd(4, 6) = 2 \neq 1$, so the theorem does not apply.
+</Solution>
+
+## Practice Problems
+
+1. What is the remainder when $1! + 2! + 3! + \cdots + 100!$ is divided by $12$?
+
+   $$
+   \textup{(A)}\ 0 \qquad \textup{(B)}\ 3 \qquad \textup{(C)}\ 6 \qquad \textup{(D)}\ 9 \qquad \textup{(E)}\ 11
+   $$
+
+2. What is the units digit of $7^{2026}$?
+
+   $$
+   \textup{(A)}\ 1 \qquad \textup{(B)}\ 3 \qquad \textup{(C)}\ 5 \qquad \textup{(D)}\ 7 \qquad \textup{(E)}\ 9
+   $$
+
+3. What are the last two digits of $3^{100}$?
+
+   $$
+   \textup{(A)}\ 01 \qquad \textup{(B)}\ 21 \qquad \textup{(C)}\ 43 \qquad \textup{(D)}\ 49 \qquad \textup{(E)}\ 81
+   $$
+
+4. <AmcRef year={2017} contest="AMC 10B" problem={23} />
+
+5. A school has between $100$ and $200$ students. When they line up in rows of $4$, one student is left over; in rows of $5$, two are left over; and in rows of $7$, three are left over. How many students are there?
+
+   $$
+   \textup{(A)}\ 117 \qquad \textup{(B)}\ 137 \qquad \textup{(C)}\ 157 \qquad \textup{(D)}\ 177 \qquad \textup{(E)}\ 197
+   $$
+
+### Solutions
+
+<Solution title="Problem 1">
+**(D) 9.** For $k \geq 4$, $k!$ contains the factors $3$ and $4$, so $k! \equiv 0 \pmod{12}$. Hence the sum is congruent to $1! + 2! + 3! = 9 \pmod{12}$.
+</Solution>
+
+<Solution title="Problem 2">
+**(E) 9.** We work modulo $10$. Since $7^2 = 49 \equiv -1 \pmod{10}$, we get $7^{2026} = \left(7^2\right)^{1013} \equiv (-1)^{1013} = -1 \equiv 9 \pmod{10}$.
+</Solution>
+
+<Solution title="Problem 3">
+**(A) 01.** We work modulo $100$. Since $3^5 = 243 \equiv 43 \pmod{100}$, we get $3^{10} \equiv 43^2 = 1849 \equiv 49 \pmod{100}$ and $3^{20} \equiv 49^2 = 2401 \equiv 1 \pmod{100}$. Therefore $3^{100} = \left(3^{20}\right)^5 \equiv 1 \pmod{100}$.
+</Solution>
+
+<Solution title="Problem 4">
+**(C) 9.** Since $45 = 5 \times 9$ and $\gcd(5, 9) = 1$, we find $N \bmod 5$ and $N \bmod 9$. The units digit of $N$ is $4$, so $N \equiv 4 \pmod{5}$. Modulo $9$, a number is congruent to its digit sum, and the digit sum of $N$ is the sum of the digit sums of the numbers written down. Since each of these is congruent to the number itself modulo $9$,
+
+$$
+N \equiv 1 + 2 + \cdots + 44 = \frac{44 \times 45}{2} = 990 \equiv 0 \pmod{9}.
+$$
+
+The multiples of $9$ below $45$ are $0, 9, 18, 27, 36$, and only $9 \equiv 4 \pmod{5}$. By the Chinese Remainder Theorem, $N \equiv 9 \pmod{45}$.
+</Solution>
+
+<Solution title="Problem 5">
+**(C) 157.** Let $n$ be the number of students, so $n \equiv 1 \pmod{4}$, $n \equiv 2 \pmod{5}$, and $n \equiv 3 \pmod{7}$. The numbers $\equiv 3 \pmod{7}$ that are also $\equiv 2 \pmod{5}$ are $17, 52, 87, \ldots$, i.e., $n \equiv 17 \pmod{35}$. Among $17, 52, 87, 122, 157$, the only one $\equiv 1 \pmod{4}$ is $157$. By the Chinese Remainder Theorem, the solution is unique modulo $140$, so $157$ is the only answer between $100$ and $200$.
+</Solution>
