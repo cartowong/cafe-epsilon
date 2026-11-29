@@ -6,6 +6,7 @@ import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { remarkTheorems } from './src/plugins/remark-theorems.mjs';
+import { rehypeMathPunctuation } from './src/plugins/rehype-math-punctuation.mjs';
 import { katexMacros } from './src/katex-macros.mjs';
 
 // No base path: the site is served at the root of its domain. remarkTheorems needs it for cross-note links.
@@ -23,7 +24,8 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [remarkMath, [remarkTheorems, { notesDir, base }]],
       // KaTeX's error rendering is left on, so bad math shows up as `katex-error` in the HTML.
-      rehypePlugins: [[rehypeKatex, { macros: katexMacros }]],
+      // rehypeMathPunctuation keeps inline math and its punctuation on one line; it must run after KaTeX.
+      rehypePlugins: [[rehypeKatex, { macros: katexMacros }], rehypeMathPunctuation],
     }),
   },
 });

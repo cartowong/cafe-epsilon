@@ -98,6 +98,25 @@ h2[id], h3[id] { scroll-margin-top: 6rem; }
 .icon { width: 1.1em; height: 1.1em; vertical-align: -0.18em; flex: none; }
 
 .katex { color: inherit; font-size: 1.08em; }
+/* Punctuation touching inline math is moved into the formula so a line never starts with it
+   (src/plugins/rehype-math-punctuation.mjs). .math-punct is the visible copy, set back in the body
+   font at the body size; .math-punct-sr is the copy screen readers and copy-paste get. */
+.math-join { white-space: nowrap; }
+.math-punct {
+  font-family: 'Literata Variable', Georgia, serif;
+  font-size: calc(1em / 1.08); /* undoes .katex's 1.08em */
+  font-style: normal;
+  font-weight: normal;
+  user-select: none;
+}
+.math-punct-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
 
 /* Header: a soft floating bar */

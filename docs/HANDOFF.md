@@ -49,7 +49,7 @@ Conventions from the Divisibility conversion:
 - **"Answers"/"Solution." paragraphs** after an exercise or example go in `<Solution>`. Each practice problem gets its own `<Solution title="Problem N">`.
 - **AMC problems:** the Theorem block holds only the `<AmcRef>`, plus a hint in my own words when the PDF has one. The hint doesn't repeat the problem's numbers.
 
-KaTeX macros are in `src/katex-macros.mjs`. Numbering and references are handled by `src/plugins/remark-theorems.mjs` (with `note-index.mjs` for links between notes). Every internal URL goes through `url()` in `src/url.ts`, so a base path would be included if one is ever set. The site is served at the root of `cafeepsilon.org`, so there is none now.
+KaTeX macros are in `src/katex-macros.mjs`. `src/plugins/rehype-math-punctuation.mjs` runs after KaTeX and keeps inline math together with the punctuation touching it, so a line never starts with a stray "," or ".)". It moves that punctuation inside the formula's HTML (Chrome breaks after KaTeX's inline-block boxes whatever `white-space` says), with a hidden copy for screen readers. Numbering and references are handled by `src/plugins/remark-theorems.mjs` (with `note-index.mjs` for links between notes). Every internal URL goes through `url()` in `src/url.ts`, so a base path would be included if one is ever set. The site is served at the root of `cafeepsilon.org`, so there is none now.
 
 ## Architecture Notes
 
@@ -96,7 +96,6 @@ Verification:
 - **Astro 7's default Markdown processor ignores remark and rehype plugins.** `astro.config.mjs` therefore uses `unified()` from `@astrojs/markdown-remark`. Keep this in mind when upgrading Astro.
 - **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
 - **Cross-note `<Ref>` in `npm run dev`:** a page doesn't re-render when the note it links to changes, so its numbers can be stale until the page is edited or the server restarts. Production builds are always correct. The index of notes is built by `src/plugins/note-index.mjs`, which numbers each file with the same code as the page itself.
-- **Punctuation after math can wrap onto its own line** (e.g. a lone "," or ".)" after inline KaTeX). A build step that keeps the math and its trailing punctuation together would fix it.
 - **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
 - **Area blurbs** in `src/areas.ts` are placeholder wording.
 - **Not public yet (on hold until real notes exist):** the repo `github.com/cartowong/cafe-epsilon` is private, GitHub Pages is turned off, and the deploy workflow is disabled. Commits use `6070356+cartowong@users.noreply.github.com`. To go live:
