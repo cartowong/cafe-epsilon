@@ -15,6 +15,7 @@
     - `apple-touch-icon.png` (180×180), `icon-192.png` and `icon-512.png`: cream background, 12% padding, no alpha
     - `icon-512-maskable.png`: the mark fits inside the central 60% circle
   - The 15 UI icons (`src/assets/icons/`)
+  - Hero banners (`src/assets/brand/hero-{light,dark}.png` at 2400×800, `hero-mobile-{light,dark}.png` at 1216×896), shown on the home page. The title is HTML, placed over each image's empty area. Each theme has its own `<picture>`, with a mobile `<source>` for screens up to 40rem. Both are lazy-loaded, so only the visible one is downloaded; this was checked in the browser.
 
   The mark, favicon and icons are hand-written SVGs in one style: 24×24, 1.5 px round strokes, `currentColor`. The wordmark's letter outlines were generated from the font with fontTools and HarfBuzz, which handles the kerning.
 - **Build:** `npm install`, `npm run dev` (shows drafts), `npm run build` (output in `dist/`, drafts left out), `npm run preview`. Astro 7.
@@ -71,7 +72,7 @@ Verification:
 
 - Still to make:
   - **SVG, written by Claude:** the area icons.
-  - **Painted images:** the hero banners (MiniMax H3 at 2432×832, centre-cropped to 2400×800), and the area illustrations, social card and 404 image (the author's local Qwen-Image model).
+  - **Painted images:** the area illustrations, social card and 404 image. The social card can reuse a crop of the hero.
 
   None of these block starting the site.
 - In the hint and divider icons, the coffee bean needs a clearly S-shaped crease. With a straight crease it reads as ∅ (the empty set).

@@ -1,15 +1,40 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { areas } from '../areas';
 import { getNotes } from '../notes';
 import { url } from '../url';
+import heroLight from '../assets/brand/hero-light.png';
+import heroDark from '../assets/brand/hero-dark.png';
+import heroMobileLight from '../assets/brand/hero-mobile-light.png';
+import heroMobileDark from '../assets/brand/hero-mobile-dark.png';
 
 const cards = await Promise.all(areas.map(async (a) => ({ ...a, open: (await getNotes(a.slug)).length > 0 })));
+
+// The theme is a data-theme attribute set by script, not prefers-color-scheme, so each theme gets its own
+// <picture> and CSS shows one. Both are lazy, which keeps browsers from fetching the hidden one.
+const hero = async (theme: string, wide: ImageMetadata, narrow: ImageMetadata) => ({
+  theme,
+  wide: await getImage({ src: wide, widths: [800, 1200, 1600, 2400], format: 'webp' }),
+  narrow: await getImage({ src: narrow, widths: [600, 900, 1216], format: 'webp' }),
+});
+const heroes = await Promise.all([hero('light', heroLight, heroMobileLight), hero('dark', heroDark, heroMobileDark)]);
 ---
 <Base>
+  <section class="hero">
+    {heroes.map((h) => (
+      <picture class={`hero-art hero-${h.theme}`}>
+        <source media="(max-width: 40rem)" srcset={h.narrow.srcSet.attribute} sizes="100vw" width="1216" height="896" />
+        <img src={h.wide.src} srcset={h.wide.srcSet.attribute} sizes="(max-width: 70rem) 100vw, 70rem"
+          width="2400" height="800" alt="" loading="lazy" decoding="async" />
+      </picture>
+    ))}
+    <div class="hero-text">
+      <h1>Café Epsilon</h1>
+      <p class="subtitle">Notes for AMC &amp; Olympiads</p>
+    </div>
+  </section>
   <div class="column">
-    <h1>Café Epsilon</h1>
-    <p class="subtitle">Notes for AMC &amp; Olympiads</p>
     <ul class="cards">
       {cards.map((a) => (
         <li>
