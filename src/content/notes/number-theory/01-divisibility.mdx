@@ -1,0 +1,586 @@
+---
+title: Divisibility
+area: number-theory
+order: 1
+summary: Divisors, GCD and LCM, linear Diophantine equations, the Euclidean algorithm, primes and the p-adic valuation.
+---
+
+import { url as siteUrl } from '../../../url';
+
+## Notation
+
+Unless otherwise specified, all variables in these notes are integers.
+
+- The set of integers is denoted by $\bbZ = \{\ldots, -2, -1, 0, 1, 2, \ldots\}$.
+- The set of positive integers, also known as the natural numbers, is denoted by $\bbN = \{1, 2, 3, \ldots\}$.
+
+## Divisibility
+
+<Theorem kind="definition" label="def:divides" title="Divisibility">
+We say $d$ *divides* $n$ and write $d \divides n$ if $n = dk$ for some $k \in \bbZ$. We also say $d$ is a *divisor* of $n$, or $n$ is a *multiple* of $d$.
+
+Symbolically,
+
+$$
+d \divides n \;\Leftrightarrow\; (\exists k \in \bbZ)(n = dk).
+$$
+</Theorem>
+
+**Basic Properties.**
+
+<div class="alpha-list">
+
+1. $1 \divides n$, $n \divides n$, and $n \divides 0$ for every integer $n$.\
+   (Proof: $n = 1 \times n$, $n = n \times 1$, and $0 = n \times 0$.)
+2. *(Transitivity)* If $a \divides b$ and $b \divides c$, then $a \divides c$.\
+   (Proof: Write $b = ak$ and $c = bm$. Then $c = a(km)$.)
+3. *(Linearity)* If $d \divides a$ and $d \divides b$, then $d \divides (ax + by)$ for all $x, y \in \bbZ$.\
+   (Proof: Write $a = dk_1$ and $b = dk_2$. Then $ax + by = d(k_1 x + k_2 y)$.)
+4. If $a \divides b$ and $b \neq 0$, then $\lvert a \rvert \leq \lvert b \rvert$.\
+   (Proof: Write $b = ak$ with $k \neq 0$, so $\lvert k \rvert \geq 1$. Then $\lvert b \rvert = \lvert a \rvert \cdot \lvert k \rvert \geq \lvert a \rvert$.)
+5. If $a \divides b$ and $b \divides a$, then $a = \pm b$.\
+   (Proof: If either is zero, both are zero. Otherwise, by (d), $\lvert a \rvert \leq \lvert b \rvert$ and $\lvert b \rvert \leq \lvert a \rvert$, so $\lvert a \rvert = \lvert b \rvert$.)
+
+</div>
+
+## Greatest Common Divisor
+
+<Theorem kind="definition" label="def:gcd" title="GCD and LCM">
+Suppose $(a, b) \neq (0, 0)$. The *greatest common divisor* (GCD) of $a$ and $b$ is the largest integer $g$ such that $g \divides a$ and $g \divides b$. Symbolically,
+
+$$
+\gcd(a, b) = \max\left\{ g \in \bbZ \colon g \divides a \text{ and } g \divides b \right\}.
+$$
+
+By convention, we define $\gcd(0, 0) = 0$ for a reason that will be clear soon. If $\gcd(a, b) = 1$, we say that $a$ and $b$ are *relatively prime* (or *coprime*).
+
+Suppose $a$ and $b$ are not both zero. The *least common multiple* (LCM) of $a$ and $b$ is the smallest positive integer $m$ such that $a \divides m$ and $b \divides m$. Symbolically,
+
+$$
+\lcm(a, b) = \min\left\{ m \in \bbN \colon a \divides m \text{ and } b \divides m \right\}.
+$$
+
+By convention, we define $\lcm(a, 0) = \lcm(0, a) = 0$ for all $a \in \bbZ$.
+</Theorem>
+
+Given $a, b \in \bbZ$, a *linear combination* of $a$ and $b$ is any integer of the form $ax + by$ for some $x, y \in \bbZ$. The set of all linear combinations of $a$ and $b$ is
+
+$$
+a\bbZ + b\bbZ = \left\{ ax + by \colon x, y \in \bbZ \right\}.
+$$
+
+<Theorem kind="exercise" label="ex:lincomb610">
+Prove that $6\bbZ + 10\bbZ = 2\bbZ$. In other words, the set of all linear combinations of $6$ and $10$ is precisely the set of all multiples of $2$.
+
+*Hint:* Show two inclusions separately. For $6\bbZ + 10\bbZ \subseteq 2\bbZ$, note that $6x + 10y = 2(3x + 5y)$ is always even. For $2\bbZ \subseteq 6\bbZ + 10\bbZ$, find specific integers $x$ and $y$ such that $6x + 10y = 2$; then every multiple of $2$ is a multiple of this linear combination.
+</Theorem>
+
+Recall that we defined $\gcd(0, 0) = 0$. The following proposition holds true even in the special case $a = b = 0$.
+
+<Theorem kind="proposition" label="prop:lincomb">
+For any $a, b \in \bbZ$,
+
+$$
+a\bbZ + b\bbZ = g\bbZ,
+$$
+
+where $g = \gcd(a, b)$.
+</Theorem>
+
+<Theorem kind="corollary" label="cor:divgcd">
+If $d \divides a$ and $d \divides b$, then $d \divides \gcd(a, b)$.
+</Theorem>
+
+<Proof>
+Let $g = \gcd(a, b)$. By linearity, $d$ divides every element of $a\bbZ + b\bbZ = g\bbZ$. In particular, $d \divides g$.
+</Proof>
+
+An important application of <Ref to="prop:lincomb" />: the equation $ax + by = c$ has integer solutions if and only if $\gcd(a, b) \divides c$, because the left-hand side ranges over all elements of $a\bbZ + b\bbZ = \gcd(a,b)\,\bbZ$.
+
+<Theorem kind="exercise" label="ex:intsol">
+Which of the following equations have integer solutions in $x$ and $y$?
+
+<div class="alpha-list">
+
+1. $6x + 10y = 2$
+2. $17x - 43y = 1$
+3. $9x + 30y = 45$
+
+</div>
+</Theorem>
+
+<Solution title="Answers">
+<div class="alpha-list">
+
+1. $\gcd(6, 10) = 2$ and $2 \divides 2$. **Yes.** (For instance, $x = 2$, $y = -1$.)
+2. $\gcd(17, 43) = 1$ and $1 \divides 1$. **Yes.** (For instance, $x = -5$, $y = -2$.)
+3. $\gcd(9, 30) = 3$ and $3 \divides 45$. **Yes.** (For instance, $x = 5$, $y = 0$.)
+
+</div>
+
+**Remark.** What if part (c) asked for $9x + 30y = 44$ instead? Since $\gcd(9, 30) = 3$ and $3 \nmid 44$, there would be no integer solutions.
+</Solution>
+
+Once we know that $ax + by = n$ has one integer solution, the next proposition describes all of them.
+
+<Theorem kind="proposition" label="prop:gensol">
+Let $a, b, n \in \bbZ$ with $(a, b) \neq (0, 0)$. Suppose $(x_0, y_0)$ is an integer solution to the equation
+
+$$
+ax + by = n.
+$$
+
+Then the general integer solution is given by
+
+$$
+\left\{
+\begin{aligned}
+    x &= x_0 + \frac{bk}{g} \\
+    y &= y_0 - \frac{ak}{g}
+\end{aligned}
+\right.
+$$
+
+where $k \in \bbZ$ and $g = \gcd(a, b)$.
+</Theorem>
+
+<Proof>
+Write $a' = a/g$ and $b' = b/g$. Every pair in the family is a solution, because
+
+$$
+a(x_0 + b'k) + b(y_0 - a'k) = n + \frac{abk}{g} - \frac{abk}{g} = n.
+$$
+
+Conversely, let $(x, y)$ be any solution. If $b = 0$, then $a \neq 0$ and $g = \left| a \right|$, so the equation forces $x = x_0$ while $y$ is arbitrary; this is exactly the family above, since $a' = \pm 1$. So assume $b \neq 0$. Subtracting $ax_0 + by_0 = n$ from $ax + by = n$ and dividing by $g$ gives
+
+$$
+a'(x - x_0) = b'(y_0 - y).
+$$
+
+By <Ref to="prop:lincomb" />, $g = au + bv$ for some integers $u, v$; dividing by $g$ shows $1$ is a linear combination of $a'$ and $b'$, so $\gcd(a', b') = 1$. Since $b' \divides a'(x - x_0)$, Euclid's Lemma (<Ref to="prop:euclid" /> below) gives $b' \divides (x - x_0)$. Write $x - x_0 = b'k$. Substituting back, $a'b'k = b'(y_0 - y)$, and cancelling $b' \neq 0$ gives $y = y_0 - a'k$.
+</Proof>
+
+<Theorem kind="corollary" label="cor:latticeseg">
+Let $a, b \in \bbN$. The number of lattice points on the line segment connecting $(0, 0)$ and $(a, b)$, including both endpoints, is $\gcd(a, b) + 1$.
+</Theorem>
+
+<Proof>
+Write $g = \gcd(a, b)$. The equation of the line joining $(0, 0)$ and $(a, b)$ is $bx - ay = 0$. By <Ref to="prop:gensol" /> with the solution $(x_0, y_0) = (0, 0)$, and replacing $k$ by $-k$, the general integer solution is
+
+$$
+\left\{
+\begin{aligned}
+    x &= \frac{a}{g}\, k \\
+    y &= \frac{b}{g}\, k
+\end{aligned}
+\right.
+$$
+
+where $k \in \bbZ$. The lattice points on the line segment are given by $k = 0, 1, \ldots, g$.
+</Proof>
+
+<Theorem kind="example" label="ex:gensol">
+One solution of $2x + 3y = 1$ is $(x_0, y_0) = (2, -1)$. Since $\gcd(2, 3) = 1$, <Ref to="prop:gensol" /> gives the general integer solution
+
+$$
+\left\{
+\begin{aligned}
+    x &= 2 + 3k \\
+    y &= -1 - 2k
+\end{aligned}
+\right.
+$$
+
+where $k \in \bbZ$. Geometrically, the integer solutions are the lattice points on the line $2x + 3y = 1$, and consecutive ones differ by the vector $(3, -2)$. The same spacing holds for every line $2x + 3y = n$.
+
+<figure class="figure">
+  <img src={siteUrl('images/number-theory/linear-diophantine.svg')} alt="A square grid with two parallel lines of slope −2/3. The lattice points on each line are marked, spaced 3 units apart horizontally and 2 units apart vertically." width="1200" height="800" loading="lazy" />
+  <figcaption>Lattice points on $2x + 3y = 1$ (lower line) and $2x + 3y = 12$ (upper line).</figcaption>
+</figure>
+</Theorem>
+
+<Theorem kind="proposition" label="prop:mcnugget" title="Chicken McNugget Theorem">
+Let $a, b \in \bbN$ with $\gcd(a, b) = 1$. Consider the set
+
+$$
+S = \left\{ ax + by \colon x, y \in \bbZ \text{ and } x, y \geq 0 \right\}.
+$$
+
+The largest integer which is not in $S$ is $ab - a - b$.
+</Theorem>
+
+This result is also known as the Frobenius coin problem for two coins, or Sylvester's theorem.
+
+<Proof>
+First, $ab - a - b \notin S$. Suppose instead $ax + by = ab - a - b$ with $x, y \geq 0$. Then $a(x + 1) + b(y + 1) = ab$, so $a \divides b(y + 1)$, and Euclid's Lemma gives $a \divides (y + 1)$. Since $y + 1 > 0$, we get $y + 1 \geq a$. Similarly $x + 1 \geq b$. But then $a(x + 1) + b(y + 1) \geq 2ab > ab$, a contradiction.
+
+Next, every integer $n > ab - a - b$ is in $S$. Since $\gcd(a, b) = 1$, the equation $ax + by = n$ has integer solutions, and by <Ref to="prop:gensol" /> the values of $y$ run through $y_0 - ak$ for all $k \in \bbZ$. Choose $k$ so that $0 \leq y \leq a - 1$. Then
+
+$$
+ax = n - by \geq n - b(a - 1) > (ab - a - b) - ab + b = -a,
+$$
+
+so $x > -1$, that is, $x \geq 0$. Hence $n \in S$.
+</Proof>
+
+## Euclidean Algorithm
+
+Although $\gcd(a, b)$ can be read off easily from the prime factorizations of $a$ and $b$, finding those factorizations in the first place is typically far more expensive than computing the GCD directly. The Euclidean algorithm provides a very efficient method for finding $\gcd(a, b)$. For simplicity, we focus on the case of two distinct positive integers.
+
+<Theorem kind="algorithm" label="alg:euclid" title="Euclidean Algorithm">
+Given positive integers $a > b > 0$, define $r_0 = a$, $r_1 = b$, and for $k \geq 2$, define the quotient $q_{k-1}$ and remainder $r_k$ by
+
+$$
+r_{k-2} = q_{k-1}\, r_{k-1} + r_k, \qquad 0 \leq r_k < r_{k-1}.
+$$
+
+The positive remainders form a strictly decreasing sequence $r_0 > r_1 > \cdots > r_n > 0$. The process terminates when $r_{n+1} = 0$ for some $n$. The last nonzero remainder $r_n$ is $\gcd(a, b)$.
+</Theorem>
+
+<Proof title="Proof sketch">
+At each step, $r_{k-2} = q_{k-1}\, r_{k-1} + r_k$ shows that any common divisor of $r_{k-1}$ and $r_k$ also divides $r_{k-2}$ (by linearity), and any common divisor of $r_{k-2}$ and $r_{k-1}$ also divides $r_k = r_{k-2} - q_{k-1}\, r_{k-1}$ (again by linearity). Therefore $\gcd(r_{k-2}, r_{k-1}) = \gcd(r_{k-1}, r_k)$ at every step. Chaining these equalities gives
+
+$$
+\gcd(a, b) = \gcd(r_0, r_1) = \cdots = \gcd(r_n, 0) = r_n.
+$$
+</Proof>
+
+<Theorem kind="example" label="ex:euclid">
+We find $\gcd(510, 374)$ using the Euclidean algorithm.
+
+| $k$ | $r_k$ | $q_k$ |
+| :-: | :-: | :-: |
+| 0 | 510 |   |
+| 1 | 374 | 1 |
+| 2 | 136 | 2 |
+| 3 | 102 | 1 |
+| 4 | 34 | 3 |
+| 5 | 0 |   |
+
+The last nonzero remainder is $r_4 = 34$. Therefore, $\gcd(510, 374) = 34$.
+</Theorem>
+
+The Euclidean algorithm can be extended to find integers $x$ and $y$ such that $ax + by = \gcd(a, b)$.
+
+<Theorem kind="algorithm" label="alg:exteuclid" title="Extended Euclidean Algorithm">
+Using the notation of <Ref to="alg:euclid" />, define two additional sequences with initial conditions $x_0 = 1$, $y_0 = 0$, $x_1 = 0$, $y_1 = 1$, and for $k \geq 2$,
+
+$$
+x_k = x_{k-2} - q_{k-1}\, x_{k-1}, \qquad y_k = y_{k-2} - q_{k-1}\, y_{k-1}.
+$$
+
+All three sequences $r_k$, $x_k$, $y_k$ satisfy the same recurrence $z_k = z_{k-2} - q_{k-1}\, z_{k-1}$, but with different initial conditions. This common structure ensures that the relation
+
+$$
+a\, x_k + b\, y_k = r_k
+$$
+
+holds for every $k$, which can be verified by induction. In particular, at termination where $r_n = \gcd(a, b)$, we obtain $a\, x_n + b\, y_n = \gcd(a, b)$.
+</Theorem>
+
+<Theorem kind="example" label="ex:exteuclid">
+We extend the previous computation to find integers $x$ and $y$ such that $510x + 374y = 34$.
+
+| $k$ | $r_k$ | $q_k$ | $x_k$ | $y_k$ |
+| :-: | :-: | :-: | :-: | :-: |
+| 0 | 510 |   | 1 | 0 |
+| 1 | 374 | 1 | 0 | 1 |
+| 2 | 136 | 2 | 1 | $-1$ |
+| 3 | 102 | 1 | $-2$ | 3 |
+| 4 | 34 | 3 | 3 | $-4$ |
+| 5 | 0 |   |   |   |
+
+The equation $510x + 374y = 34$ has a solution $(x, y) = (3, -4)$.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:exteuclid_practice">
+Use the Extended Euclidean Algorithm to find a solution to $17x - 43y = 1$ from <Ref to="ex:intsol" />(b).
+
+*Hint:* Rewrite the equation as $43(-y) + 17x = 1$ and apply the algorithm with $a = 43$ and $b = 17$.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:amc2025euclid">
+<AmcRef year={2025} contest="AMC 10A" problem={17} />
+
+*Hint:* If dividing $A$ by $N$ leaves a remainder of $r$, then $N \divides (A - r)$. Apply this to both conditions. By linearity, $N$ divides every linear combination of the two differences, so $N$ divides their GCD $g$, which the Euclidean algorithm finds quickly. Then $N$ must be one of the divisors of $g$, and it must be larger than the remainders. Which divisor of $g$ satisfies this?
+</Theorem>
+
+## Euclid's Lemma and Prime Numbers
+
+<Theorem kind="proposition" label="prop:euclid" title="Euclid's Lemma">
+If $a \divides bc$ and $\gcd(a, b) = 1$, then $a \divides c$.
+</Theorem>
+
+<Proof>
+Since $\gcd(a, b) = 1$, <Ref to="prop:lincomb" /> guarantees integers $x, y \in \bbZ$ such that
+
+$$
+ax + by = 1.
+$$
+
+Multiplying both sides by $c$:
+
+$$
+acx + bcy = c.
+$$
+
+Now $a \divides ac$ (trivially) and $a \divides bc$ (by hypothesis). By linearity, $a \divides (acx + bcy) = c$.
+</Proof>
+
+<Theorem kind="definition" label="def:prime" title="Prime and Composite Numbers">
+An integer $p > 1$ is a *prime number* if its only positive divisors are $1$ and $p$ itself. An integer $n > 1$ is a *composite number* if it is not prime, i.e., $n = ab$ for some integers $1 < a, b < n$.
+</Theorem>
+
+**Remark.** The integer $1$ is neither prime nor composite. In the terminology of ring theory, $1$ is a *unit* element (it has a multiplicative inverse in $\bbZ$).
+
+Recall that $a$ and $b$ are relatively prime when $\gcd(a, b) = 1$. This is equivalent to saying that $a$ and $b$ share no common prime divisor.
+
+<Theorem kind="exercise" label="ex:primecomposite">
+Are the following numbers prime or composite?
+
+<div class="alpha-list">
+
+1. $2^{99} - 1$
+
+   *Hint:* Note that $99 = 9 \times 11$ is not prime. Use the factorization $x^k - 1 = (x - 1)(x^{k-1} + x^{k-2} + \cdots + 1)$ with $x = 2^9$ and $k = 11$.
+
+2. $2^{99} + 1$
+
+   *Hint:* Note that $99$ is odd. When $k$ is odd, $x^k + 1 = (x + 1)(x^{k-1} - x^{k-2} + \cdots - x + 1)$. Apply this with $x = 2$ and $k = 99$.
+
+3. $97^4 + 4$
+
+   *Hint:* Use the Sophie Germain identity: $a^4 + 4b^4 = (a^2 + 2b^2 + 2ab)(a^2 + 2b^2 - 2ab)$. Set $a = 97$ and $b = 1$.
+
+</div>
+</Theorem>
+
+<Theorem kind="exercise" label="ex:mersennefermat">
+Suppose $n$ is a positive integer.
+
+<div class="alpha-list">
+
+1. Prove that if $2^n - 1$ is prime, then $n$ must be a prime.
+
+   *Hint:* If $n = ab$ with $a, b > 1$, then $2^n - 1 = (2^a)^b - 1$. Use the factorization $x^b - 1 = (x - 1)(x^{b-1} + \cdots + 1)$ with $x = 2^a$ to find a nontrivial divisor.
+
+2. Prove that if $2^n + 1$ is prime, then $n$ must be a power of $2$.
+
+   *Hint:* If $n$ has an odd factor $k > 1$, write $n = km$. Then $2^n + 1 = (2^m)^k + 1$. Use the factorization $x^k + 1 = (x + 1)(x^{k-1} - x^{k-2} + \cdots + 1)$ with $x = 2^m$ to find a nontrivial divisor.
+
+</div>
+</Theorem>
+
+<Theorem kind="proposition" label="prop:primegcd">
+If $p$ is a prime number, then for any $a \in \bbZ$, either $p \divides a$ or $\gcd(a, p) = 1$.
+</Theorem>
+
+<Proof>
+Let $g = \gcd(a, p)$. Since $g$ is a positive divisor of $p$ and $p$ is prime, we have $g = 1$ or $g = p$. If $g = p$, then $p \divides a$. Otherwise $g = 1$, meaning $\gcd(a, p) = 1$.
+</Proof>
+
+<Theorem kind="proposition" label="prop:primediv">
+If $p$ is a prime number and $p \divides ab$, then $p \divides a$ or $p \divides b$.
+</Theorem>
+
+<Proof>
+Suppose $p \nmid a$. By <Ref to="prop:primegcd" />, $\gcd(a, p) = 1$. Since $p \divides ab$, Euclid's Lemma gives $p \divides b$.
+</Proof>
+
+<Theorem kind="proposition" label="prop:coprimediv">
+If $a \divides n$, $b \divides n$, and $\gcd(a, b) = 1$, then $ab \divides n$.
+</Theorem>
+
+<Proof>
+Since $a \divides n$, write $n = ak$. Then $b \divides ak$ and $\gcd(a, b) = 1$, so Euclid's Lemma gives $b \divides k$. Write $k = bm$. Then $n = ak = a(bm) = (ab)m$, hence $ab \divides n$.
+</Proof>
+
+<Theorem kind="example" label="ex:coprime">
+Since $\gcd(3, 5) = 1$, the preceding proposition tells us: if $3 \divides n$ and $5 \divides n$, then $15 \divides n$.
+
+The coprimality condition $\gcd(a, b) = 1$ is essential. For instance, $4 \divides 12$ and $6 \divides 12$, but $24 \nmid 12$. Here $\gcd(4, 6) = 2 \neq 1$, so the proposition does not apply.
+</Theorem>
+
+<Theorem kind="example" label="ex:amc2001">
+<AmcRef year={2001} contest="AMC 10" problem={12} />
+</Theorem>
+
+<Solution>
+Among any three consecutive integers, one is even and one is a multiple of $3$, so their product is always divisible by $6$. Since $7 \divides n$ and $\gcd(6, 7) = 1$, <Ref to="prop:coprimediv" /> gives $42 \divides n$. Therefore $n$ is necessarily divisible by every divisor of $42$: namely $1, 2, 3, 6, 7, 14, 21$, and $42$. This eliminates (A), (B), (C), and (E).
+
+The answer is **(D)**. To confirm, take $n = 5 \times 6 \times 7 = 210$: we have $7 \divides 210$ but $28 \nmid 210$.
+</Solution>
+
+<Theorem kind="example" label="ex:coprime2">
+Find the smallest positive integer $n$ such that $7 \divides (n + 2)$ and $11 \divides (n + 2)$.
+</Theorem>
+
+<Solution>
+Since $\gcd(7, 11) = 1$ and both $7$ and $11$ divide $n + 2$, <Ref to="prop:coprimediv" /> gives $77 \divides (n + 2)$. The smallest positive $n$ satisfies $n + 2 = 77$, giving $n = 75$.
+</Solution>
+
+<Theorem kind="proposition" label="prop:fta" title="Fundamental Theorem of Arithmetic">
+Every integer $n \geq 2$ can be written as a product of primes
+
+$$
+n = p_1 p_2 \cdots p_k,
+$$
+
+and this representation is unique up to the order of the factors.
+</Theorem>
+
+<Proof title="Proof sketch">
+*Existence.* By strong induction. If $n$ is prime, we are done. If $n$ is composite, write $n = ab$ with $1 < a, b < n$. By the inductive hypothesis, both $a$ and $b$ are products of primes, so $n = ab$ is as well.
+
+*Uniqueness.* Suppose $n = p_1 p_2 \cdots p_k = q_1 q_2 \cdots q_m$ are two prime factorizations. Since $p_1 \divides q_1 q_2 \cdots q_m$, repeated application of <Ref to="prop:primediv" /> gives $p_1 \divides q_j$ for some $j$. Since both are prime, $p_1 = q_j$. Cancel this common factor and repeat; the two factorizations must agree up to reordering.
+</Proof>
+
+## The 𝑝-adic Valuation
+
+<Theorem kind="definition" label="def:vp" title="𝑝-adic Valuation">
+Let $p$ be a prime number and let $n \neq 0$ be an integer. The *$p$-adic valuation* of $n$ is
+
+$$
+\vp(n) = \max\left\{ e \geq 0 \colon p^e \divides n \right\}.
+$$
+</Theorem>
+
+If $p \nmid n$, then $\vp(n) = 0$. If $p \divides n$ but $p^2 \nmid n$, then $\vp(n) = 1$. In general, $\vp(n)$ is the exponent of $p$ in the prime factorization of $\lvert n \rvert$.
+
+| $n$ | $\nu_2(n)$ | $\nu_3(n)$ | $\nu_5(n)$ |
+| :-: | :-: | :-: | :-: |
+| 10 | 1 | 0 | 1 |
+| 12 | 2 | 1 | 0 |
+| 180 | 2 | 2 | 1 |
+
+As a concrete illustration, suppose $a = p^3 q$ and $b = p^3 q^2 r$, where $p$, $q$, $r$ are distinct primes. To check whether $a \divides b$, compute the quotient:
+
+$$
+\frac{b}{a} = \frac{p^3 q^2 r}{p^3 q} = p^{3-3}\, q^{2-1}\, r^{1-0} = qr.
+$$
+
+Since the quotient is a positive integer, we conclude $a \divides b$.
+
+<Theorem kind="proposition" label="prop:vpmult">
+For any nonzero integers $a$ and $b$ and any prime $p$,
+
+$$
+\vp(ab) = \vp(a) + \vp(b).
+$$
+</Theorem>
+
+<Theorem kind="proposition" label="prop:vpdiv">
+For nonzero integers $a$ and $b$,
+
+$$
+a \divides b \;\Leftrightarrow\; \vp(a) \leq \vp(b) \text{ for every prime } p.
+$$
+</Theorem>
+
+<Theorem kind="corollary" label="cor:vpgcdlcm">
+For any nonzero integers $a$ and $b$ and any prime $p$,
+
+$$
+\vp(\gcd(a, b)) = \min\left\{ \vp(a),\, \vp(b) \right\}, \qquad \vp(\lcm(a, b)) = \max\left\{ \vp(a),\, \vp(b) \right\}.
+$$
+</Theorem>
+
+<Theorem kind="corollary" label="cor:gcdlcm">
+For any integers $a$ and $b$,
+
+$$
+\gcd(a, b) \cdot \lcm(a, b) = \lvert ab \rvert.
+$$
+</Theorem>
+
+<Proof title="Proof sketch">
+If $a = 0$ or $b = 0$, both sides are $0$. Otherwise, for every prime $p$,
+
+$$
+\vp(\gcd(a,b)) + \vp(\lcm(a,b)) = \min\bigl(\vp(a),\, \vp(b)\bigr) + \max\bigl(\vp(a),\, \vp(b)\bigr) = \vp(a) + \vp(b) = \vp(ab).
+$$
+</Proof>
+
+<Theorem kind="corollary" label="cor:divcount" title="Divisor Counting Formula">
+If $n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$ is the prime factorization of a positive integer $n$, then the number of positive divisors of $n$ is
+
+$$
+(a_1 + 1)(a_2 + 1) \cdots (a_k + 1).
+$$
+</Theorem>
+
+<Proof title="Proof sketch">
+A positive integer $d$ divides $n$ if and only if $0 \leq \nu_{p_i}(d) \leq a_i$ for each $i$. There are $a_i + 1$ independent choices for each exponent.
+</Proof>
+
+<Theorem kind="example" label="ex:divcount">
+The number $360 = 2^3 \cdot 3^2 \cdot 5$ has $(3+1)(2+1)(1+1) = 24$ positive divisors.
+</Theorem>
+
+<Theorem kind="proposition" label="prop:perfsq">
+A positive integer $n$ is a perfect square if and only if $\vp(n)$ is even for every prime $p$.
+</Theorem>
+
+<Proof title="Proof sketch">
+If $n = m^2$, then $\vp(n) = \vp(m^2) = 2\vp(m)$, which is even. Conversely, if every $\vp(n)$ is even, write $n = p_1^{2e_1} \cdots p_k^{2e_k} = \left(p_1^{e_1} \cdots p_k^{e_k}\right)^2$.
+</Proof>
+
+<Theorem kind="corollary" label="cor:psqdiv">
+If $p$ is prime and $p \divides n^2$, then $p^2 \divides n^2$.
+</Theorem>
+
+<Proof title="Proof sketch">
+Since $p \divides n^2$, we have $\vp(n^2) \geq 1$, hence $\vp(n) \geq 1$. Then $\vp(n^2) = 2\vp(n) \geq 2$, so $p^2 \divides n^2$.
+</Proof>
+
+<Theorem kind="example" label="ex:sq3">
+If $n^2$ is a multiple of $3$, then $n^2$ must be a multiple of $9$. Indeed, $3 \divides n^2$ gives $\nu_3(n) \geq 1$, so $\nu_3(n^2) = 2\nu_3(n) \geq 2$.
+</Theorem>
+
+We close with an example that ties together several ideas from this note.
+
+<Theorem kind="example" label="ex:closing">
+<AmcRef year={2022} contest="AMC 10A" problem={7} />
+</Theorem>
+
+<Solution>
+We use the fact that $\lcm(a, b)$ takes the maximum of each prime's valuation while $\gcd(a, b)$ takes the minimum (<Ref to="cor:vpgcdlcm" />). The relevant factorizations are $18 = 2 \cdot 3^2$, $180 = 2^2 \cdot 3^2 \cdot 5$, $45 = 3^2 \cdot 5$, and $15 = 3 \cdot 5$.
+
+From $\lcm(n, 18) = 180$:
+
+- $\max(\nu_2(n),\, 1) = 2$, so $\nu_2(n) = 2$.
+- $\max(\nu_3(n),\, 2) = 2$, so $\nu_3(n) \leq 2$.
+- $\max(\nu_5(n),\, 0) = 1$, so $\nu_5(n) = 1$.
+
+From $\gcd(n, 45) = 15$:
+
+- $\min(\nu_3(n),\, 2) = 1$, so $\nu_3(n) = 1$.
+- $\min(\nu_5(n),\, 1) = 1$, consistent with $\nu_5(n) = 1$.
+
+Therefore $n = 2^2 \cdot 3 \cdot 5 = 60$, and the sum of its digits is $6 + 0 = 6$. The answer is **(B)**.
+</Solution>
+
+## Practice Problems
+
+1. <AmcRef year={2023} contest="AMC 10A" problem={12} />
+2. <AmcRef year={2019} contest="AMC 10A" problem={11} />
+3. <AmcRef year={2005} contest="AMC 12B" problem={21} />
+4. <AmcRef year={2020} contest="AMC 10A" problem={15} />
+
+### Solutions
+
+<Solution title="Problem 1">
+**(B) 14.** A number is divisible by $5$ if and only if its last digit is $0$ or $5$. The last digit of the reversed number equals the hundreds digit of $N$. Since $N$ is a three-digit number, its hundreds digit cannot be $0$, so it must be $5$. Thus $N \in \{500, 501, \ldots, 599\}$ and $7 \divides N$. The multiples of $7$ in this range run from $504 = 7 \times 72$ to $595 = 7 \times 85$, giving $85 - 72 + 1 = 14$.
+</Solution>
+
+<Solution title="Problem 2">
+**(C) 37.** Since $2019 = 3 \times 673$ (both prime), we have $2019^9 = 3^9 \cdot 673^9$. A divisor $3^a \cdot 673^b$ (with $0 \leq a, b \leq 9$) is a perfect square when both exponents are even: $5 \times 5 = 25$ choices. It is a perfect cube when both are divisible by $3$: $4 \times 4 = 16$ choices. It is a perfect sixth power when both are divisible by $6$: $2 \times 2 = 4$ choices. By inclusion–exclusion, the count is $25 + 16 - 4 = 37$.
+</Solution>
+
+<Solution title="Problem 3">
+**(C) 2.** Write $n = 7^k \cdot m$ where $7 \nmid m$. The divisor count gives $(k+1) \cdot d(m) = 60$ and $(k+2) \cdot d(m) = 80$. Dividing: $\frac{k+2}{k+1} = \frac{80}{60} = \frac{4}{3}$, so $3k + 6 = 4k + 4$, hence $k = 2$.
+</Solution>
+
+<Solution title="Problem 4">
+**(E) 23.** We have $12! = 2^{10} \cdot 3^5 \cdot 5^2 \cdot 7 \cdot 11$, giving $(11)(6)(3)(2)(2) = 792$ total divisors. For a perfect square divisor, each prime's exponent must be even: $6$ choices for the exponent of $2$ (from $\{0,2,4,6,8,10\}$), $3$ for $3$ (from $\{0,2,4\}$), $2$ for $5$ (from $\{0,2\}$), and $1$ each for $7$ and $11$ (only $\{0\}$). This gives $6 \cdot 3 \cdot 2 \cdot 1 \cdot 1 = 36$ perfect square divisors. The probability is $\frac{36}{792} = \frac{1}{22}$, so $m + n = 1 + 22 = 23$.
+</Solution>

@@ -357,3 +357,39 @@ details[open] > summary .chevron { transform: rotate(180deg); }
   .theme-toggle { margin-left: auto; }
   .theorem { padding: 0.5rem 0.8rem; }
 }
+
+/* Note content: lettered lists, booktabs-style tables, figures */
+
+@counter-style paren-alpha {
+  system: extends lower-alpha;
+  prefix: '(';
+  suffix: ') ';
+}
+
+.alpha-list ol { list-style-type: paren-alpha; padding-left: 2rem; }
+.alpha-list li + li { margin-top: 0.4rem; }
+
+.column table {
+  margin: 1rem auto;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--text);
+  border-bottom: 1.5px solid var(--text);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.column thead th { border-bottom: 1px solid var(--text); font-weight: normal; }
+.column th,
+.column td { padding: 0.15rem 1rem; text-align: center; }
+
+.figure { margin: 1.25rem 0; text-align: center; }
+/* The figures are drawn in black on transparent, so they sit on a light panel in both themes. */
+.figure img {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin: 0 auto;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background: var(--cream);
+}
+.figure figcaption { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }

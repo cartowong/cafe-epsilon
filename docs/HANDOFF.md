@@ -1,11 +1,11 @@
 # Café Epsilon — Handoff Document
 
-**Date:** 2026-11-28
+**Date:** 2026-11-29
 **Branch:** `main`
 
 ## Current State
 
-- **Status:** The Astro site is scaffolded: the layout, the components, light and dark mode, and the theorem numbering and cross-reference plugin. No real notes are converted yet. The only note is a draft sample, so in a production build every area, Number Theory included, shows "Coming soon".
+- **Status:** The Astro site is scaffolded: the layout, the components, light and dark mode, and the theorem numbering and cross-reference plugin. **Divisibility** is converted (`src/content/notes/number-theory/01-divisibility.mdx`): numbering 1–38 follows the `.tex` source, and the figure is `public/images/number-theory/linear-diophantine.svg`. It still needs a side-by-side check against its PDF. Congruence, Fermat and Euler are still to do. The draft sample note is deleted.
 - **Images:** the asset list is `docs/ASSETS.md`, and the image prompts are `docs/ASSET_PROMPTS.md`. Done so far:
   - Logo mark (`src/assets/brand/logo-mark.svg` and `logo-mark-color.svg`)
   - Wordmark (`src/assets/brand/wordmark.svg` and `wordmark-dark.svg`): the colour mark, then "Café Epsilon" in EB Garamond Medium (SIL OFL), with the letters turned into outlined paths. The text baseline sits on the saucer line. viewBox ≈ 4.65:1.
@@ -26,7 +26,7 @@ The file goes at `src/content/notes/<area>/NN-<slug>.mdx`; the URL is `/<area>/<
 - `firstNumber` (default 1): where the shared theorem counter starts. Use it on the Euler page so its numbers match the PDF.
 - `draft: true`: the note shows only in `npm run dev`.
 
-MDX files need no imports. The components are:
+MDX files need no imports for the components (a figure needs one; see below). The components are:
 - `<Theorem kind="proposition" label="prop:closed" title="Name">…</Theorem>`. The kinds are definition, proposition, theorem, lemma, corollary, example, exercise and algorithm. All share one counter, in source order.
 - `<Ref to="prop:closed" />` renders "Proposition 3" as a link. `<Ref to="ex:flt1" bare />` renders just "3", for the solution lists. `<Ref section="computing-divisors" />` links to a heading and renders its text; the section is the heading's id (lower case, spaces → hyphens, punctuation dropped). An unknown, duplicate or colliding label fails the build.
 - **Links to another note** use `<Ref note="…">`, which takes `"divisibility"` for a note in the same area, or `"number-theory/divisibility"` for any note:
@@ -40,7 +40,13 @@ MDX files need no imports. The components are:
 - `<Solution>`, which is collapsible and closed by default.
 - `<AmcRef year={2022} contest="AMC 10A" problem={7} hint="…" />`, which links to the problem on the AoPS wiki.
 
-The sample at `src/content/notes/number-theory/00-sample.mdx` uses every component. Delete it once real notes exist.
+Conventions from the Divisibility conversion:
+- **Lettered lists** ((a), (b), …): wrap a normal Markdown numbered list in `<div class="alpha-list">`, with blank lines inside the div.
+- **Tables:** Markdown tables, styled like booktabs.
+- **Figures:** `<figure class="figure"><img src={siteUrl('images/<area>/<name>.svg')} … /><figcaption>…</figcaption></figure>`, with `import { url as siteUrl } from '../../../url';` at the top of the file. Don't call the import `url`, because MDX already exports a `url`. The image sits on a cream panel, so black-on-transparent figures also work in dark mode.
+- **Math in a heading or a Theorem `title`:** use the italic Unicode letter (𝑝, U+1D45D) instead of `$p$`. A Theorem title is plain text, and math in a heading shows up three times in the table of contents.
+- **"Answers"/"Solution." paragraphs** after an exercise or example go in `<Solution>`. Each practice problem gets its own `<Solution title="Problem N">`.
+- **AMC problems:** the Theorem block holds only the `<AmcRef>`, plus a hint in my own words when the PDF has one. The hint doesn't repeat the problem's numbers.
 
 KaTeX macros are in `src/katex-macros.mjs`. Numbering and references are handled by `src/plugins/remark-theorems.mjs` (with `note-index.mjs` for links between notes). Every internal URL goes through `url()` in `src/url.ts`, so a base path would be included if one is ever set. The site is served at the root of `cafeepsilon.org`, so there is none now.
 
@@ -85,6 +91,7 @@ Verification:
   None of these block starting the site.
 - In the hint and divider icons, the coffee bean needs a clearly S-shaped crease. With a straight crease it reads as ∅ (the empty set).
 - **Domain:** `cafeepsilon.org`, registered at Cloudflare Registrar (DNS on Cloudflare). `public/CNAME` tells GitHub Pages to use it, and `site` in `astro.config.mjs` is `https://cafeepsilon.org`.
+- **One KaTeX version:** `package.json` has `"overrides": { "katex": "$katex" }`. Without it, rehype-katex renders with its own KaTeX 0.16 while the page loads the 0.19 CSS, and overlaid symbols such as `\neq` come out as "/ =". If you upgrade KaTeX or rehype-katex, check that `npm ls katex` still shows a single version.
 - **Astro 7's default Markdown processor ignores remark and rehype plugins.** `astro.config.mjs` therefore uses `unified()` from `@astrojs/markdown-remark`. Keep this in mind when upgrading Astro.
 - **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
 - **Cross-note `<Ref>` in `npm run dev`:** a page doesn't re-render when the note it links to changes, so its numbers can be stale until the page is edited or the server restarts. Production builds are always correct. The index of notes is built by `src/plugins/note-index.mjs`, which numbers each file with the same code as the page itself.
