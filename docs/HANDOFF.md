@@ -81,4 +81,4 @@ Verification:
 - **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
 - **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
 - **Area blurbs** in `src/areas.ts` are placeholder wording.
-- No GitHub remote yet. The author creates the GitHub repo `CafeEpsilon`, sets Settings → Pages → Source to "GitHub Actions", adds the custom domain, and adds the GitHub Pages DNS records in Cloudflare (DNS only, grey cloud).
+- No GitHub remote yet. The author creates the GitHub repo `cafe-epsilon`, sets Settings → Pages → Source to "GitHub Actions", adds the custom domain, and adds the GitHub Pages DNS records in Cloudflare (DNS only, grey cloud).
