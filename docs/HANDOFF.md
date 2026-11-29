@@ -10,6 +10,10 @@
   - Logo mark (`src/assets/brand/logo-mark.svg` and `logo-mark-color.svg`)
   - Wordmark (`src/assets/brand/wordmark.svg` and `wordmark-dark.svg`): the colour mark, then "Café Epsilon" in EB Garamond Medium (SIL OFL), with the letters turned into outlined paths. The text baseline sits on the saucer line. viewBox ≈ 4.65:1.
   - SVG favicon (`public/favicon.svg`)
+  - PNG icons in `public/`, rendered from the mark with headless Chrome:
+    - `favicon.ico`: 16, 32 and 48 px, transparent, light colours only, since an ICO can't switch for dark mode
+    - `apple-touch-icon.png` (180×180), `icon-192.png` and `icon-512.png`: cream background, 12% padding, no alpha
+    - `icon-512-maskable.png`: the mark fits inside the central 60% circle
   - The 15 UI icons (`src/assets/icons/`)
 
   The mark, favicon and icons are hand-written SVGs in one style: 24×24, 1.5 px round strokes, `currentColor`. The wordmark's letter outlines were generated from the font with fontTools and HarfBuzz, which handles the kerning.
@@ -50,7 +54,6 @@ Verification:
 
 - Still to make:
   - **SVG, written by Claude:** the area icons.
-  - **PNG, made from the SVGs:** the favicon fallback (`favicon.ico`) and the app icons. They can be rendered with headless Chrome, since `rsvg-convert`, Inkscape and ImageMagick aren't installed.
   - **Painted images:** the hero banners, area illustrations, social card and 404 image, all planned for the author's local Qwen-Image model.
 
   None of these block starting the site.
