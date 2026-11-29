@@ -27,7 +27,7 @@ Keep the set small. A café study site looks better with a few well-made images 
 |---|---|---|---|
 | Hero banner, light | 2400×800 (3:1) | PNG master (or JPG for a photo) | Shown about 1200 px wide, so this covers 2× screens. Generated at 2432×832 (MiniMax H3) and centre-cropped. A smaller 3:1 master, down to about 1792×597, is also fine for this soft scene; don't upscale. |
 | Hero banner, dark | Same as light | PNG/JPG | The same scene at evening: lamp-lit, deeper browns. |
-| Mobile crop (optional) | 4:3, about 1200×900 | PNG/JPG | Only needed if the wide crop loses its subject on phones. Usually cut from the right side of the hero (about 1067×800). |
+| Mobile hero, light and dark (optional) | 1216×896 (about 4:3) | PNG/JPG | Only needed if the wide crop loses its subject on phones. Generated at this size with MiniMax H3 and used uncropped. Without it, a 4:3 crop from the right side of the wide hero (about 1067×800) also works. |
 
 Brief: a café table seen from above or at a slight angle, with a cup, a notebook showing faint geometry or number scribbles, a pencil and soft window light. Leave a **calm, empty area on the left 40%** for the "Café Epsilon / Notes for AMC & Olympiads" title. Keep it low in contrast and slightly muted, so the title stays readable. Only the home page uses it; note pages keep a small text header.
 
@@ -97,7 +97,7 @@ The coloured left borders on the theorem blocks come from the same palette: sage
 
 ```
 public/favicon.svg, favicon.ico, apple-touch-icon.png, og-image.png
-src/assets/brand/      logo-mark.svg, wordmark.svg, hero-light.png, hero-dark.png
+src/assets/brand/      logo-mark.svg, wordmark.svg, hero-light.png, hero-dark.png, hero-mobile-light.png, hero-mobile-dark.png
 src/assets/areas/      algebra.png, combinatorics.png, geometry.png, number-theory.png
 src/assets/icons/      definition.svg, theorem.svg, … (or inline them as Astro components)
 src/assets/textures/   paper-light.png, paper-dark.png

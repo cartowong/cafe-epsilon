@@ -93,12 +93,14 @@ Style: hand-drawn illustration with fine ink lines and soft gouache washes, mute
 Avoid: any readable text, logos, people, hands, pure black, neon, hard shadows, photorealism, high saturation.
 ```
 
-### 2.3 Hero, mobile crop (1200×900, optional)
+### 2.3 Hero, mobile (generate 1216×896, no crop; optional)
 
-Try a crop first: a 4:3 crop from the right-hand side of the 2.1 image (about 1067×800 from the 2400×800 banner) holds the cup and notebook, and is enough for phones. Use this prompt only if that crop doesn't work, for example because there's no room for a title above the objects.
+Use MiniMax H3 at 1216×896. That's close enough to 4:3 that the image is used as it is, and the site keeps its own ratio. Save the results as `src/assets/brand/hero-mobile-light.png` and `hero-mobile-dark.png`.
+
+If you skip this prompt, a 4:3 crop from the right-hand side of the 2.1 banner (about 1067×800) also works, as long as it leaves room for a title above the objects.
 
 ```
-A calm illustration for the mobile version of a mathematics study website called Café Epsilon. Aspect ratio 4:3, 1200×900 pixels. Match the style of the attached wide banner exactly.
+A calm illustration for the mobile version of a mathematics study website called Café Epsilon. Aspect ratio about 4:3, 1216×896 pixels. Match the style of the attached wide banner exactly.
 
 Scene: a close view of the same café table in soft morning light: a cup of latte with a faint wisp of steam, the edge of an open notebook with faint pencil sketches of a circle and a few numbers (illegible), a pencil. The objects sit in the lower half of the image; the upper 45% is quiet, soft background so a title can sit above them.
 
@@ -107,7 +109,7 @@ Style: hand-drawn ink lines with soft watercolour or gouache washes, muted and l
 Avoid: readable text, logos, people, hands, neon colours, hard shadows, photorealism, high saturation.
 ```
 
-Make a dark version of 2.3 too, if you use it, by attaching it and reusing the "evening" paragraph from 2.2.
+Make a dark version of 2.3 too, if you use it, by attaching the light one and reusing the "evening" paragraph from 2.2. Generate it at 1216×896 as well.
 
 ---
 
