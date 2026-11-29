@@ -1,0 +1,269 @@
+---
+title: Euler's Theorem
+area: number-theory
+order: 4
+firstNumber: 15
+summary: Euler's phi function, Euler's Theorem, repeating decimals, last two digits with the Chinese Remainder Theorem, and power towers.
+---
+
+This note continues the <Ref note="fermat-little-theorem">Fermat's Little Theorem note</Ref>, whose reduced residue systems and multiplicative orders it uses throughout. As before, all variables are integers unless otherwise specified, and the modulus $m$ is always a positive integer.
+
+## Euler's Phi Function
+
+<Theorem kind="definition" label="def:phi" title="Euler's Phi Function">
+For every $m \in \bbN$, $\varphi(m)$ is defined as the number of elements in any reduced residue system modulo $m$. Symbolically,
+
+$$
+\varphi(m) = \left\lvert \left\{ a \in \bbZ \colon 0 \leq a \leq m - 1 \text{ and } \gcd(a, m) = 1 \right\} \right\rvert.
+$$
+</Theorem>
+
+As noted in <Ref note="fermat-little-theorem" section="complete-and-reduced-residue-systems" /> of the Fermat's Little Theorem note, all reduced residue systems modulo $m$ have the same size, so $\varphi(m)$ is well defined. For example, $\{ 1, 3, 7, 9 \}$ is a reduced residue system modulo $10$, so $\varphi(10) = 4$. For any prime $p$, $\{ 1, 2, \ldots, p - 1 \}$ is a reduced residue system modulo $p$, so $\varphi(p) = p - 1$. Also $\varphi(1) = 1$, since $\gcd(0, 1) = 1$.
+
+<Theorem kind="proposition" label="prop:phipower">
+For any prime $p$ and positive integer $\alpha$,
+
+$$
+\varphi\left(p^\alpha\right) = p^\alpha - p^{\alpha - 1}.
+$$
+</Theorem>
+
+<Proof>
+An integer is coprime to $p^\alpha$ if and only if it is not divisible by $p$. Among the $p^\alpha$ integers $0, 1, \ldots, p^\alpha - 1$, the multiples of $p$ are $0, p, 2p, \ldots, \left(p^{\alpha - 1} - 1\right)p$, and there are $p^{\alpha - 1}$ of them. The remaining $p^\alpha - p^{\alpha - 1}$ integers are coprime to $p^\alpha$.
+</Proof>
+
+For example, $\varphi(8) = 8 - 4 = 4$ (the reduced residues are $1, 3, 5, 7$) and $\varphi(9) = 9 - 3 = 6$.
+
+<Theorem kind="proposition" label="prop:phimult">
+Euler's phi function is *multiplicative*: if $\gcd(m, n) = 1$, then $\varphi(mn) = \varphi(m) \varphi(n)$.
+</Theorem>
+
+<Proof title="Proof sketch">
+By the Chinese Remainder Theorem (<Ref note="congruence" to="thm:crt" /> of the Congruence note), each $x \in \{ 0, 1, \ldots, mn - 1 \}$ corresponds to exactly one pair $(x \bmod m,\, x \bmod n)$, and every pair occurs. Now $\gcd(x, mn) = 1$ if and only if $\gcd(x, m) = 1$ and $\gcd(x, n) = 1$ (by <Ref note="fermat-little-theorem" to="prop:closed" /> of the Fermat's Little Theorem note for one direction; any common prime factor of $x$ and $m$ or $n$ also divides $mn$ for the other). Moreover, $\gcd(x, m) = \gcd(x \bmod m, m)$, since $x$ and $x \bmod m$ differ by a multiple of $m$. Hence $x$ is coprime to $mn$ exactly when $x \bmod m$ is one of the $\varphi(m)$ reduced residues modulo $m$ and $x \bmod n$ is one of the $\varphi(n)$ reduced residues modulo $n$. There are $\varphi(m) \varphi(n)$ such pairs.
+</Proof>
+
+For example, $\varphi(10) = \varphi(2) \varphi(5) = 1 \times 4 = 4$, matching the reduced residue system $\{ 1, 3, 7, 9 \}$. Combining the two propositions above with the prime factorization gives a formula for $\varphi(n)$.
+
+<Theorem kind="proposition" label="prop:phiformula">
+Suppose $n \in \bbN$ has the prime factorization
+
+$$
+n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_k^{\alpha_k},
+$$
+
+where $p_1, p_2, \ldots, p_k$ are distinct primes and $\alpha_1, \alpha_2, \ldots, \alpha_k$ are positive integers. Then
+
+$$
+\varphi(n) = \left( p_1^{\alpha_1} - p_1^{\alpha_1 - 1} \right) \left( p_2^{\alpha_2} - p_2^{\alpha_2 - 1} \right) \cdots \left( p_k^{\alpha_k} - p_k^{\alpha_k - 1} \right).
+$$
+
+Equivalently,
+
+$$
+\varphi(n) = n \left( 1 - \frac{1}{p_1} \right) \left( 1 - \frac{1}{p_2} \right) \cdots \left( 1 - \frac{1}{p_k} \right).
+$$
+</Theorem>
+
+<Proof>
+The prime powers $p_1^{\alpha_1}, p_2^{\alpha_2}, \ldots, p_k^{\alpha_k}$ are pairwise coprime, so repeated application of <Ref to="prop:phimult" /> gives $\varphi(n) = \varphi\left(p_1^{\alpha_1}\right) \varphi\left(p_2^{\alpha_2}\right) \cdots \varphi\left(p_k^{\alpha_k}\right)$. Now apply <Ref to="prop:phipower" /> to each factor. The second form follows from $p^\alpha - p^{\alpha - 1} = p^\alpha \left( 1 - \frac{1}{p} \right)$.
+</Proof>
+
+<Theorem kind="example" label="ex:phi">
+Since $100 = 2^2 \times 5^2$,
+
+$$
+\varphi(100) = \left(2^2 - 2\right)\left(5^2 - 5\right) = 2 \times 20 = 40.
+$$
+
+Equivalently, $\varphi(100) = 100 \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{5}\right) = 40$. So exactly $40$ of the integers $1, 2, \ldots, 100$ are coprime to $100$.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:phivals">
+Compute $\varphi(12)$, $\varphi(30)$, $\varphi(81)$, and $\varphi(1000)$.
+</Theorem>
+
+<Solution title="Answer">
+$\varphi(12) = \varphi(4)\varphi(3) = 2 \times 2 = 4$; $\varphi(30) = \varphi(2)\varphi(3)\varphi(5) = 1 \times 2 \times 4 = 8$; $\varphi(81) = 81 - 27 = 54$; $\varphi(1000) = 1000 \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{5}\right) = 400$.
+</Solution>
+
+## Euler's Theorem
+
+Euler's Theorem generalizes <Ref note="fermat-little-theorem" to="thm:flt">Fermat's Little Theorem</Ref> from a prime modulus to an arbitrary modulus.
+
+<Theorem kind="theorem" label="thm:euler" title="Euler's Theorem">
+For any $a \in \bbZ$ and $m \in \bbN$ with $\gcd(a, m) = 1$, we have
+
+$$
+a^{\varphi(m)} \equiv 1 \pmod{m}.
+$$
+
+In other words, by <Ref note="fermat-little-theorem" to="prop:orddiv" /> of the Fermat's Little Theorem note, $\ord_m(a) \divides \varphi(m)$.
+</Theorem>
+
+<Proof>
+The argument is the same as for Fermat's Little Theorem, with an arbitrary reduced residue system in place of $\{ 1, 2, \ldots, p - 1 \}$. Let $T = \{ r_1, r_2, \ldots, r_k \}$ be a reduced residue system modulo $m$, where $k = \varphi(m)$. By <Ref note="fermat-little-theorem" to="lem:rearrange" /> of the Fermat's Little Theorem note,
+
+$$
+r_1 r_2 \cdots r_k \equiv a^{\varphi(m)} \, r_1 r_2 \cdots r_k \pmod{m}.
+$$
+
+By <Ref note="fermat-little-theorem" to="prop:closed" />, $\gcd(r_1 r_2 \cdots r_k, m) = 1$, so the <Ref note="congruence" to="prop:cancel">Cancellation Law</Ref> gives $a^{\varphi(m)} \equiv 1 \pmod{m}$.
+</Proof>
+
+When $m = p$ is prime, $\varphi(p) = p - 1$, and Euler's Theorem becomes Fermat's Little Theorem. When $m = 10$, $\varphi(10) = 4$, and Euler's Theorem says $a^4 \equiv 1 \pmod{10}$ for every $a$ coprime to $10$; this explains why the units digits of powers of $1$, $3$, $7$, $9$ repeat with period dividing $4$ (compare <Ref note="fermat-little-theorem" to="ex:ord10" /> of the Fermat's Little Theorem note).
+
+<Theorem kind="example" label="ex:euler">
+Find the last two digits of $3^{2026}$.
+</Theorem>
+
+<Solution>
+We work modulo $100$. Since $\gcd(3, 100) = 1$ and $\varphi(100) = 40$ by <Ref to="ex:phi" />, Euler's Theorem gives $3^{40} \equiv 1 \pmod{100}$. Since $2026 = 40 \times 50 + 26$,
+
+$$
+3^{2026} = \left(3^{40}\right)^{50} \times 3^{26} \equiv 3^{26} \pmod{100}.
+$$
+
+Now $3^5 = 243 \equiv 43$, $3^{10} \equiv 43^2 = 1849 \equiv 49$, and $3^{20} \equiv 49^2 = 2401 \equiv 1 \pmod{100}$. Therefore $3^{26} = 3^{20} \times 3^6 \equiv 729 \equiv 29 \pmod{100}$, and the last two digits are $29$.
+</Solution>
+
+**Remark.** The computation shows more: since $3^{20} \equiv 1 \pmod{100}$, while $3^{20/2} = 3^{10} \equiv 49$ and $3^{20/5} = 3^4 = 81$ are not $\equiv 1 \pmod{100}$, the remark after <Ref note="fermat-little-theorem" to="prop:orddiv" /> of the Fermat's Little Theorem note gives $\ord_{100}(3) = 20$, a proper divisor of $\varphi(100) = 40$. Euler's Theorem gives *an* exponent that works, but not necessarily the smallest one. On the AMC, it is often fastest to compute a few powers directly and look for the cycle.
+
+<Theorem kind="exercise" label="ex:euler1">
+Find the last two digits of $7^{2026}$.
+
+*Hint:* Compute $7^4$.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:euler2">
+Find the remainder when $5^{100}$ is divided by $36$.
+</Theorem>
+
+<Solution title="Answers">
+**<Ref to="ex:euler1" bare />.** By Euler's Theorem, $7^{40} \equiv 1 \pmod{100}$, but in fact $7^4 = 2401 \equiv 1 \pmod{100}$. Since also $7^2 = 49 \not\equiv 1 \pmod{100}$, we get $\ord_{100}(7) = 4$. Since $2026 = 4 \times 506 + 2$, we get $7^{2026} \equiv 7^2 = 49 \pmod{100}$. The last two digits are $49$.
+
+**<Ref to="ex:euler2" bare />.** $\varphi(36) = \varphi(4)\varphi(9) = 2 \times 6 = 12$ and $\gcd(5, 36) = 1$, so $5^{12} \equiv 1 \pmod{36}$. Since $100 = 12 \times 8 + 4$, we get $5^{100} \equiv 5^4 = 625 = 17 \times 36 + 13 \equiv 13 \pmod{36}$. The remainder is $13$.
+</Solution>
+
+## Application: Repeating Decimals
+
+The multiplicative order also explains the length of the repeating block in decimals such as
+
+$$
+\frac{1}{7} = 0.\overline{142857} = 0.142857\,142857\,142857\ldots
+$$
+
+<Theorem kind="proposition" label="prop:decimal">
+Let $n > 1$ with $\gcd(n, 10) = 1$. Then the decimal expansion of $\frac{1}{n}$ is purely periodic, and the length of its shortest repeating block is $\ord_n(10)$. In particular, this length divides $\varphi(n)$.
+</Theorem>
+
+<Proof>
+Suppose $10^k \equiv 1 \pmod{n}$ for some positive integer $k$, and write $10^k - 1 = nA$. Since $n > 1$, we have $0 < A < 10^k$, and
+
+$$
+\frac{1}{n} = \frac{A}{10^k - 1} = \frac{A}{10^k} \cdot \frac{1}{1 - 10^{-k}} = \frac{A}{10^k} + \frac{A}{10^{2k}} + \frac{A}{10^{3k}} + \cdots,
+$$
+
+so the decimal expansion of $\frac{1}{n}$ repeats the $k$ digits of $A$ (padded with leading zeros if necessary). By Euler's Theorem such a $k$ exists, so the expansion is purely periodic, and taking $k = \ord_n(10)$ gives a repeating block of length $\ord_n(10)$.
+
+Conversely, suppose the expansion repeats with a block of length $k$. Moving the decimal point $k$ places to the right, $\frac{10^k}{n}$ has the same digits after the decimal point as $\frac{1}{n}$, so $\frac{10^k - 1}{n}$ is an integer. Thus $10^k \equiv 1 \pmod{n}$, and hence $k \geq \ord_n(10)$. The last statement follows from Euler's Theorem.
+</Proof>
+
+<Theorem kind="example" label="ex:decimal">
+Since $10 \equiv 3 \pmod{7}$ and $\ord_7(3) = 6$ (<Ref note="fermat-little-theorem" to="ex:ord7" /> of the Fermat's Little Theorem note), the repeating block of $\frac{1}{7}$ has length $6$. Indeed, $10^6 - 1 = 999999 = 7 \times 142857$.
+
+For $n = 13$, we have $10^2 = 100 \equiv 9$ and $10^3 \equiv 90 \equiv -1 \pmod{13}$, so $10^6 \equiv 1 \pmod{13}$, while $10^{6/2} \not\equiv 1$ and $10^{6/3} \not\equiv 1$. Hence $\ord_{13}(10) = 6$, and indeed $\frac{1}{13} = 0.\overline{076923}$, since $999999 = 13 \times 76923$.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:decimal1">
+Find the length of the repeating block of $\frac{1}{37}$ and of $\frac{1}{41}$.
+</Theorem>
+
+<Solution title="Answer">
+Since $10^3 - 1 = 999 = 27 \times 37$ and $10 \not\equiv 1 \pmod{37}$, we get $\ord_{37}(10) = 3$, and $\frac{1}{37} = 0.\overline{027}$. Since $10^5 - 1 = 99999 = 41 \times 2439$, $5$ is prime, and $10 \not\equiv 1 \pmod{41}$, we get $\ord_{41}(10) = 5$, and $\frac{1}{41} = 0.\overline{02439}$.
+</Solution>
+
+## Last Two Digits and the Chinese Remainder Theorem
+
+Euler's Theorem requires $\gcd(a, m) = 1$, so it does not directly give the last two digits of a power of $2$ or $5$. In such cases, split $100 = 4 \times 25$ with $\gcd(4, 25) = 1$, work modulo $4$ and modulo $25$ separately, and recombine with the Chinese Remainder Theorem (<Ref note="congruence" to="thm:crt" /> of the Congruence note).
+
+<Theorem kind="example" label="ex:crt100">
+Find the last two digits of $2^{2026}$.
+</Theorem>
+
+<Solution>
+Modulo $4$: since $2^2 = 4$, we have $2^{2026} \equiv 0 \pmod{4}$. Modulo $25$: since $\gcd(2, 25) = 1$ and $\varphi(25) = 25 - 5 = 20$, Euler's Theorem gives $2^{20} \equiv 1 \pmod{25}$. Since $2026 = 20 \times 101 + 6$, we get $2^{2026} \equiv 2^6 = 64 \equiv 14 \pmod{25}$. The numbers below $100$ that are $\equiv 14 \pmod{25}$ are $14, 39, 64, 89$, and only $64$ is divisible by $4$. Therefore $2^{2026} \equiv 64 \pmod{100}$, and the last two digits are $64$.
+</Solution>
+
+Splitting $100 = 4 \times 25$ helps even when $\gcd(a, 10) = 1$. In that case $a$ is odd, so $a^2 \equiv 1 \pmod{4}$ (since $\varphi(4) = 2$), and $a^{20} \equiv 1 \pmod{25}$ by Euler's Theorem. Hence $4$ and $25$ both divide $a^{20} - 1$, and since they are coprime,
+
+$$
+a^{20} \equiv 1 \pmod{100} \qquad \text{for every } a \text{ with } \gcd(a, 10) = 1.
+$$
+
+So the exponent $20$ works in place of $\varphi(100) = 40$. This explains why $\ord_{100}(3) = 20$ and $\ord_{100}(7) = 4$ (<Ref to="ex:euler" /> and <Ref to="ex:euler1" />) both divide $20$.
+
+## Power Towers
+
+A power tower $a^{b^c}$ means $a^{\left(b^c\right)}$. To find it modulo $m$, work from the top down: if $a^k \equiv 1 \pmod{m}$, then $a^N \equiv a^{N \bmod k} \pmod{m}$, so it suffices to find the exponent $N = b^c$ modulo the smaller number $k$.
+
+<Theorem kind="example" label="ex:tower">
+Find the last two digits of $3^{3^{2026}}$.
+</Theorem>
+
+<Solution>
+Let $N = 3^{2026}$. Since $3^{20} \equiv 1 \pmod{100}$, we need $N \bmod 20$. Now $3^4 = 81 \equiv 1 \pmod{20}$ and $2026 = 4 \times 506 + 2$, so $N \equiv 3^2 = 9 \pmod{20}$. Therefore
+
+$$
+3^{3^{2026}} = 3^N \equiv 3^9 = 19683 \equiv 83 \pmod{100},
+$$
+
+and the last two digits are $83$. The moduli shrink at each level of the tower: $100$, then $20$, then $4$.
+</Solution>
+
+<Theorem kind="exercise" label="ex:tower1">
+Find the last two digits of $7^{7^7}$.
+</Theorem>
+
+<Solution title="Answer">
+Since $7^4 \equiv 1 \pmod{100}$, we need $7^7 \bmod 4$. As $7 \equiv -1 \pmod{4}$, we get $7^7 \equiv -1 \equiv 3 \pmod{4}$. Therefore $7^{7^7} \equiv 7^3 = 343 \equiv 43 \pmod{100}$, and the last two digits are $43$.
+</Solution>
+
+## Practice Problems
+
+1. For how many integers $k$ with $1 \leq k \leq 360$ is the fraction $\frac{k}{360}$ in lowest terms?
+
+   $$
+   \textup{(A)}\ 72 \qquad \textup{(B)}\ 90 \qquad \textup{(C)}\ 96 \qquad \textup{(D)}\ 120 \qquad \textup{(E)}\ 144
+   $$
+
+2. <AmcRef year={2011} contest="AMC 8" problem={22} />
+
+3. <AmcRef year={2008} contest="AMC 10A" problem={24} />
+
+4. <AmcRef year={1983} contest="AIME" problem={6} />
+
+### Solutions
+
+<Solution title="Problem 1">
+**(C) 96.** The fraction $\frac{k}{360}$ is in lowest terms exactly when $\gcd(k, 360) = 1$. Since $360 \equiv 0 \pmod{360}$, the integers $1, 2, \ldots, 360$ form a complete residue system modulo $360$, so the count is $\varphi(360)$. As $360 = 2^3 \times 3^2 \times 5$,
+
+$$
+\varphi(360) = 360 \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{5}\right) = 96.
+$$
+</Solution>
+
+<Solution title="Problem 2">
+**(D) 4.** We find the last two digits. As in <Ref to="ex:euler1" />, $7^4 = 2401 \equiv 1 \pmod{100}$. Since $2011 = 4 \times 502 + 3$, we get $7^{2011} \equiv 7^3 = 343 \equiv 43 \pmod{100}$. The tens digit is $4$.
+</Solution>
+
+<Solution title="Problem 3">
+**(D) 6.** We work modulo $10 = 2 \times 5$, using the Chinese Remainder Theorem as in <Ref to="ex:crt100" />. First, $2008^2 \equiv 8^2 = 64 \equiv 4 \pmod{10}$, and $2^{2008} \equiv 6 \pmod{10}$, since $2^{2008}$ is even and $2^{2008} = \left(2^4\right)^{502} \equiv 1 \pmod{5}$. So $k \equiv 4 + 6 \equiv 0 \pmod{10}$, and $k^2 \equiv 0 \pmod{10}$. Next, both $2008^2$ and $2^{2008}$ are divisible by $4$, so $4 \divides k$. Hence $2^k$ is even and $2^k = \left(2^4\right)^{k/4} \equiv 1 \pmod{5}$, which gives $2^k \equiv 6 \pmod{10}$. Therefore $k^2 + 2^k \equiv 0 + 6 = 6 \pmod{10}$.
+</Solution>
+
+<Solution title="Problem 4">
+**35.** Since $\gcd(6, 49) = \gcd(8, 49) = 1$ and $\varphi(49) = 49 - 7 = 42$, Euler's Theorem gives $6^{42} \equiv 8^{42} \equiv 1 \pmod{49}$. Since $83 = 2 \times 42 - 1$, we get $6^{83} \times 6 = 6^{84} \equiv 1$, i.e., $6^{83} \equiv 6^{-1} \pmod{49}$, and similarly $8^{83} \equiv 8^{-1} \pmod{49}$. Now $6 \times 8 = 48 \equiv -1 \pmod{49}$, so $6^{-1} \equiv -8$ and $8^{-1} \equiv -6 \pmod{49}$. Therefore
+
+$$
+6^{83} + 8^{83} \equiv -8 - 6 = -14 \equiv 35 \pmod{49}.
+$$
+</Solution>

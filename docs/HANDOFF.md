@@ -5,7 +5,7 @@
 
 ## Current State
 
-- **Status:** The Astro site is scaffolded: the layout, the components, light and dark mode, and the theorem numbering and cross-reference plugin. **Divisibility** is converted (`src/content/notes/number-theory/01-divisibility.mdx`): numbering 1–38 follows the `.tex` source, and the figure is `public/images/number-theory/linear-diophantine.svg`. It still needs a side-by-side check against its PDF. **Congruence** is converted (`src/content/notes/number-theory/02-congruence.mdx`): numbering 1–19 follows the `.tex` source, and every "see the Divisibility note" is a `<Ref note="divisibility" …>` to the specific result. Practice problem 4 is 2017 AMC 10B #23 (also 12B #19), so it's an `AmcRef` citation; the other four practice problems are kept in full. It also still needs a side-by-side check against its PDF. Fermat and Euler are still to do. The draft sample note is deleted.
+- **Status:** The Astro site is scaffolded: the layout, the components, light and dark mode, and the theorem numbering and cross-reference plugin. **Divisibility** is converted (`src/content/notes/number-theory/01-divisibility.mdx`): numbering 1–38 follows the `.tex` source, and the figure is `public/images/number-theory/linear-diophantine.svg`. It still needs a side-by-side check against its PDF. **Congruence** is converted (`src/content/notes/number-theory/02-congruence.mdx`): numbering 1–19 follows the `.tex` source, and every "see the Divisibility note" is a `<Ref note="divisibility" …>` to the specific result. Practice problem 4 is 2017 AMC 10B #23 (also 12B #19), so it's an `AmcRef` citation; the other four practice problems are kept in full. It also still needs a side-by-side check against its PDF. **Fermat's Little Theorem** (`03-fermat-little-theorem.mdx`, numbers 1–14) and **Euler's Theorem** (`04-euler-theorem.mdx`, `firstNumber: 15`, numbers 15–30) are converted from `euler.tex`, split as in the SPEC. The PDF's seven practice problems are split by topic and renumbered on each page: 1, 4 and 7 go to Fermat; 2, 3, 5 and 6 go to Euler. The AMC 8, AMC 10A and AIME problems are `AmcRef` citations. Both pages still need a side-by-side check against `euler.pdf`. All four Number Theory notes are now on the site.
 - **Images:** the asset list is `docs/ASSETS.md`, and the image prompts are `docs/ASSET_PROMPTS.md`. Done so far:
   - Logo mark (`src/assets/brand/logo-mark.svg` and `logo-mark-color.svg`)
   - Wordmark (`src/assets/brand/wordmark.svg` and `wordmark-dark.svg`): the colour mark, then "Café Epsilon" in EB Garamond Medium (SIL OFL), with the letters turned into outlined paths. The text baseline sits on the saucer line. viewBox ≈ 4.65:1.
@@ -71,9 +71,9 @@ src/assets/                   # brand, areas, icons, textures; optimized by astr
 
 Implementation order:
 1. ~~Scaffold Astro and the components.~~ Done.
-2. Convert the notes by hand, one at a time, comparing each page with its PDF.
-3. Split `euler.tex` into the Fermat and Euler pages.
-4. Replace every AMC/AIME problem statement with an `AmcRef` citation.
+2. ~~Convert the notes by hand, one at a time.~~ Done. Still to do: compare each page with its PDF.
+3. ~~Split `euler.tex` into the Fermat and Euler pages.~~ Done.
+4. ~~Replace every AMC/AIME problem statement with an `AmcRef` citation.~~ Done for every problem listed in the SPEC.
 5. ~~Add the deploy workflow.~~ Done: `.github/workflows/deploy.yml`, deploying on every push to `main`.
 
 Verification:
