@@ -1,7 +1,7 @@
 {
   "name": "Café Epsilon",
   "short_name": "Café ε",
-  "description": "Notes for AMC & Olympiads",
+  "description": "Notes for Math Olympiads",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

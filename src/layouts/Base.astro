@@ -14,7 +14,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = 'Notes for AMC & Olympiads' } = Astro.props;
+const { title, description = 'Notes for Math Olympiads' } = Astro.props;
 const fullTitle = title ? `${title} · Café Epsilon` : 'Café Epsilon';
 const currentArea = Astro.url.pathname.slice(url().length).split('/')[0];
 ---

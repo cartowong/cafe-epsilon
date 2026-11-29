@@ -4,7 +4,7 @@
 
 A static website of learning notes for the AMC competitions and mathematical olympiads in general.
 
-- **Site header:** "Café Epsilon", with the subtitle "Notes for AMC & Olympiads"
+- **Site header:** "Café Epsilon", with the subtitle "Notes for Math Olympiads"
 - **Look and feel:** like studying in a café: warm, calm and uncluttered
 - **Areas:** Algebra, Combinatorics, Geometry, Number Theory. Only Number Theory has content at launch; the other three show "Coming soon".
 
