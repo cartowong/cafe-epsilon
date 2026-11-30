@@ -90,7 +90,7 @@ Same composition as the attached light version: a wooden café table seen from s
 
 The time is now evening: the room is dim, lit by a small warm lamp just off the right edge, which casts a soft golden pool of light on the notebook. The rest of the scene falls into deep roasted browns.
 
-Style: hand-drawn illustration with fine ink lines and soft gouache washes, muted and low in contrast. Palette: dark espresso #2A1F18 to #3A2A20 for most of the image, caramel #B07A4A and latte #D9BFA0 for the lamplight, with a faint cool sage #7A9A86 in the shadows. The left 40% stays very dark and even, no lighter than #3A2A20.
+Style: hand-drawn illustration with fine ink lines and soft gouache washes, muted and low in contrast. Palette: dark espresso #2A1F18 to #3A2A20 for most of the image, caramel #B07A4A and latte #D9BFA0 for the warm light, with a faint cool sage #7A9A86 in the shadows. The left 40% stays very dark and even, no lighter than #3A2A20.
 
 No text anywhere in the image: no words, letters, numbers, titles, captions, labels, signatures, watermarks, website names or image sizes.
 
@@ -128,7 +128,7 @@ The time is evening: the room is dim, lit by a small warm lamp just off the uppe
 
 The wall in the upper half is a plain, smooth, flat dark brown with no texture, speckles, stains or glow. The lamplight falls only on the cup and notebook.
 
-Style: hand-drawn illustration with fine ink lines and soft gouache washes, muted and low in contrast. Palette: dark espresso #2A1F18 to #3A2A20 for most of the image, caramel #B07A4A and latte #D9BFA0 for the lamplight, with a faint cool sage #7A9A86 in the shadows. The upper 45% stays very dark and even, no lighter than #3A2A20.
+Style: hand-drawn illustration with fine ink lines and soft gouache washes, muted and low in contrast. Palette: dark espresso #2A1F18 to #3A2A20 for most of the image, caramel #B07A4A and latte #D9BFA0 for the warm light, with a faint cool sage #7A9A86 in the shadows. The upper 45% stays very dark and even, no lighter than #3A2A20.
 
 No text anywhere in the image: no words, letters, numbers, titles, captions, labels, signatures, watermarks, website names or image sizes.
 
@@ -220,6 +220,88 @@ Write clean SVG code for each file. Every icon: viewBox="0 0 48 48", stroke="cur
 4. number-theory.svg — a clock face with four tick marks and one hand, next to three coffee beans in a row.
 
 No <text> elements, no fills, no gradients, no metadata.
+```
+
+### 3.6 Area illustrations, dark (same size as the light ones)
+
+The same four scenes at evening, for dark mode, like the dark hero (2.2). Generate each at the same size as its light version (1216×768) and save it as `src/assets/areas/<area>-dark.png`.
+
+In Draw Things:
+- **Start from the light image** if you can (image-to-image, strength about 0.6–0.75). That keeps the composition the same, so the light and dark cards match. Without it, the prompt alone still describes the full scene.
+- **Put the "Avoid:" line in the negative prompt**, without the word "Avoid:", and leave it out of the main prompt.
+- **Never name an object you don't want drawn.** The model draws whatever the main prompt names, even as context, and a negative prompt can't outweigh it. Naming a lamp "just off the edge" added a lamp; calling the image "an illustration for a card" that "blends into a dark card" painted a card-shaped rectangle in the middle. So these prompts describe only the scene and its light.
+- **If the negative prompt seems to do nothing,** check the Text Guidance (CFG) setting. Some models, such as FLUX, run at a guidance of about 1, where the negative prompt has no effect.
+
+#### 3.6.1 Algebra, dark
+
+```
+A calm, hand-drawn evening scene on a café table, seen in dim, warm light. Wide format, 16:10.
+
+Subject: a small brass kitchen balance scale on a dark wooden café table, balanced level. On one pan sits a sugar cube with a lowercase italic letter "x" drawn on it in pencil; on the other pan sit three small sugar cubes. A cup of coffee stands beside it.
+
+The time is evening and the café is dim. A soft, warm, golden pool of light falls on the scale from above and fades gradually into darkness in every direction, with no visible edge. The light comes from somewhere outside the picture: no light source of any kind is shown. Everything else falls into deep roasted browns.
+
+Composition: the whole picture is one continuous scene that fills the frame from edge to edge. The dark tabletop runs off every edge of the picture. The subject sits in the middle, slightly low, with plenty of dark, empty table around it. Away from the light, the table fades into a deep, even, dark espresso #282621.
+
+Style: hand-drawn illustration with fine ink lines and soft gouache washes, like a careful notebook sketch, muted and low in contrast. Palette: dark espresso #282621 to #3A2A20 for most of the picture, caramel #B07A4A and latte #D9BFA0 for the warm light, with a faint cool sage #7A9A86 in the shadows.
+
+No text anywhere in the picture except the single pencil letter x on the sugar cube: no words, other letters, numbers, titles, captions, labels, signatures or watermarks.
+
+Avoid: any text other than the single letter x, card, frame, border, panel, inset, picture within a picture, rectangular lit area, hard-edged frame, lamp, desk lamp, lampshade, light bulb, candle, window, logos, people, hands, pure black, white or cream backgrounds, neon, hard shadows, photorealism, high saturation, clutter.
+```
+
+#### 3.6.2 Combinatorics, dark
+
+```
+A calm, hand-drawn evening scene on a café table, seen in dim, warm light. Wide format, 16:10.
+
+Subject: a neat triangular stack of small espresso cups on a dark wooden café counter, arranged like Pascal's triangle (one cup on top, then two, then three, then four). Beside it, a small plate with three different pastries in a row (a croissant, a macaron and a madeleine).
+
+The time is evening and the café is dim. A soft, warm, golden pool of light falls on the cups and pastries from above and fades gradually into darkness in every direction, with no visible edge. The light comes from somewhere outside the picture: no light source of any kind is shown. Everything else falls into deep roasted browns.
+
+Composition: the whole picture is one continuous scene that fills the frame from edge to edge. The dark tabletop runs off every edge of the picture. The subject sits in the middle, slightly low, with plenty of dark, empty table around it. Away from the light, the table fades into a deep, even, dark espresso #282621.
+
+Style: hand-drawn illustration with fine ink lines and soft gouache washes, like a careful notebook sketch, muted and low in contrast. Palette: dark espresso #282621 to #3A2A20 for most of the picture, caramel #B07A4A and latte #D9BFA0 for the warm light, with a faint cool sage #7A9A86 in the shadows.
+
+No text anywhere in the picture: no words, letters, numbers, titles, captions, labels, signatures or watermarks.
+
+Avoid: any text or numbers, card, frame, border, panel, inset, picture within a picture, rectangular lit area, hard-edged frame, lamp, desk lamp, lampshade, light bulb, candle, window, logos, people, hands, pure black, white or cream backgrounds, neon, hard shadows, photorealism, high saturation, clutter.
+```
+
+#### 3.6.3 Geometry, dark
+
+```
+A calm, hand-drawn evening scene on a café table, seen in dim, warm light. Wide format, 16:10.
+
+Subject: seen from directly above, a dark wooden café table with a sheet of paper lying on it and a drawing compass across the paper. Two overlapping faint coffee-cup rings on the paper form perfect circles, and a pencil line joins their centres and their two crossing points. A coffee cup stands near the paper.
+
+The time is evening and the café is dim. A soft, warm, golden pool of light falls on the paper and compass from above and fades gradually into darkness in every direction, with no visible edge. The light comes from somewhere outside the picture: no light source of any kind is shown. Everything else falls into deep roasted browns.
+
+Composition: the whole picture is one continuous scene that fills the frame from edge to edge. The dark tabletop runs off every edge of the picture. The subject sits in the middle, with plenty of dark, empty table around it. Away from the light, the table fades into a deep, even, dark espresso #282621.
+
+Style: hand-drawn illustration with fine ink lines and soft gouache washes, like a careful notebook sketch, muted and low in contrast. Palette: dark espresso #282621 to #3A2A20 for most of the picture, caramel #B07A4A and latte #D9BFA0 for the warm light, with a faint cool sage #7A9A86 in the shadows.
+
+No text anywhere in the picture: no words, letters, numbers, titles, captions, labels, signatures or watermarks.
+
+Avoid: any text or numbers, card, frame, border, panel, inset, picture within a picture, rectangular lit area, hard-edged frame, lamp, desk lamp, lampshade, light bulb, candle, window, logos, people, hands, pure black, white or cream backgrounds, neon, hard shadows, photorealism, high saturation, clutter.
+```
+
+#### 3.6.4 Number Theory, dark
+
+```
+A calm, hand-drawn evening scene on a café table, seen in dim, warm light. Wide format, 16:10.
+
+Subject: on a dark wooden café table, twelve roasted coffee beans laid out in a neat 3 × 4 grid, and next to them a small round clock face (with tick marks only, no numerals) lying flat. A cup of coffee stands nearby.
+
+The time is evening and the café is dim. A soft, warm, golden pool of light falls on the beans and clock from above and fades gradually into darkness in every direction, with no visible edge. The light comes from somewhere outside the picture: no light source of any kind is shown. Everything else falls into deep roasted browns.
+
+Composition: the whole picture is one continuous scene that fills the frame from edge to edge. The dark tabletop runs off every edge of the picture. The subject sits in the middle, slightly low, with plenty of dark, empty table around it. Away from the light, the table fades into a deep, even, dark espresso #282621.
+
+Style: hand-drawn illustration with fine ink lines and soft gouache washes, like a careful notebook sketch, muted and low in contrast. Palette: dark espresso #282621 to #3A2A20 for most of the picture, caramel #B07A4A and latte #D9BFA0 for the warm light, with a faint cool sage #7A9A86 in the shadows.
+
+No text anywhere in the picture: no words, letters, numbers, titles, captions, labels, signatures or watermarks.
+
+Avoid: any text or numbers, card, frame, border, panel, inset, picture within a picture, rectangular lit area, hard-edged frame, lamp, desk lamp, lampshade, light bulb, candle, window, logos, people, hands, pure black, white or cream backgrounds, neon, hard shadows, photorealism, high saturation, clutter.
 ```
 
 ---

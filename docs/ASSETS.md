@@ -98,7 +98,7 @@ The coloured left borders on the theorem blocks come from the same palette: sage
 ```
 public/favicon.svg, favicon.ico, apple-touch-icon.png, og-image.png
 src/assets/brand/      logo-mark.svg, wordmark.svg, hero-light.png, hero-dark.png, hero-mobile-light.png, hero-mobile-dark.png
-src/assets/areas/      algebra.png, combinatorics.png, geometry.png, number-theory.png
+src/assets/areas/      algebra.png, algebra-dark.png, … (light and dark per area), plus the area icons algebra.svg, …
 src/assets/icons/      definition.svg, theorem.svg, … (or inline them as Astro components)
 src/assets/textures/   paper-light.png, paper-dark.png
 ```
