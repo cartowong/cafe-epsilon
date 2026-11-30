@@ -24,6 +24,13 @@ npm install
 
 Stop the dev or preview server with Ctrl+C. Note the `run`: plain `npm build` is not one of these commands.
 
+When an AI agent such as Claude Code starts a server, Astro runs it in the background instead, so Ctrl+C can't reach it and it keeps running until it's stopped. While it runs, `npm run dev` or `npm run preview` prints its address and exits rather than starting a second one. To check for one or stop it:
+
+| Command | What it does |
+|---|---|
+| `npx astro dev status` / `npx astro preview status` | Shows whether a background server is running, and its address. |
+| `npx astro dev stop` / `npx astro preview stop` | Stops it. |
+
 ## Deploying
 
 The site is deployed to GitHub Pages by `.github/workflows/deploy.yml`, which builds it and publishes `dist/` on every push to `main`. There is nothing to upload by hand. The site is live at https://cafeepsilon.org; `docs/HANDOFF.md` describes the Pages and DNS setup.
