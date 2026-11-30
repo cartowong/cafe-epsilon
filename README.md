@@ -26,4 +26,4 @@ Stop the dev or preview server with Ctrl+C. Note the `run`: plain `npm build` is
 
 ## Deploying
 
-The site is deployed to GitHub Pages by `.github/workflows/deploy.yml`, which builds it and publishes `dist/` on every push to `main`. There is nothing to upload by hand. The workflow is currently disabled while the site is on hold; `docs/HANDOFF.md` lists the steps to go live.
+The site is deployed to GitHub Pages by `.github/workflows/deploy.yml`, which builds it and publishes `dist/` on every push to `main`. There is nothing to upload by hand. The site is live at https://cafeepsilon.org; `docs/HANDOFF.md` describes the Pages and DNS setup.

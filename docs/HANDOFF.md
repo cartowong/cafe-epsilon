@@ -98,8 +98,10 @@ Verification:
 - **Cross-note `<Ref>` in `npm run dev`:** a page doesn't re-render when the note it links to changes, so its numbers can be stale until the page is edited or the server restarts. Production builds are always correct. The index of notes is built by `src/plugins/note-index.mjs`, which numbers each file with the same code as the page itself.
 - **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
 - **Area blurbs** in `src/areas.ts` are placeholder wording.
-- **Not public yet (on hold until real notes exist):** the repo `github.com/cartowong/cafe-epsilon` is private, GitHub Pages is turned off, and the deploy workflow is disabled. Commits use `6070356+cartowong@users.noreply.github.com`. To go live:
-  1. Make the repo public (free-account Pages needs a public repo).
-  2. Turn on Pages with Source "GitHub Actions", set the custom domain `cafeepsilon.org`, and enable the "Deploy to GitHub Pages" workflow, then run it.
-  3. In Cloudflare DNS (DNS only, grey cloud): A records for `@` → 185.199.108.153, .109.153, .110.153 and .111.153; AAAA records for `@` → 2606:50c0:8000::153 to 8003::153; CNAME `www` → `cartowong.github.io`.
-  4. Once GitHub has issued the certificate, turn on Enforce HTTPS.
+- **Live at https://cafeepsilon.org** since 2026-11-29. The repo `github.com/cartowong/cafe-epsilon` is public, so everything committed is published. Commits use `6070356+cartowong@users.noreply.github.com`.
+  - **Pages:** Source is "GitHub Actions", with custom domain `cafeepsilon.org` and Enforce HTTPS on. Every push to `main` deploys.
+  - **Cloudflare DNS:** set to DNS only (grey cloud; the orange proxy blocks GitHub's certificate).
+    - A records for `@`: 185.199.108.153, .109.153, .110.153 and .111.153.
+    - AAAA records for `@`: 2606:50c0:8000::153 to 8003::153.
+    - CNAME `www` → `cartowong.github.io`.
+  - **If the HTTPS certificate is ever stuck** (no certificate an hour after DNS resolves), remove the custom domain in Settings → Pages and add it back. That triggered the certificate request at launch.
