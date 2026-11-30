@@ -90,7 +90,6 @@ Verification:
   - **Painted images:** the area illustrations, social card and 404 image. The social card can reuse a crop of the hero.
 
   None of these block starting the site.
-- In the hint and divider icons, the coffee bean needs a clearly S-shaped crease. With a straight crease it reads as ∅ (the empty set).
 - **Domain:** `cafeepsilon.org`, registered at Cloudflare Registrar (DNS on Cloudflare). `public/CNAME` tells GitHub Pages to use it, and `site` in `astro.config.mjs` is `https://cafeepsilon.org`.
 - **One KaTeX version:** `package.json` has `"overrides": { "katex": "$katex" }`. Without it, rehype-katex renders with its own KaTeX 0.16 while the page loads the 0.19 CSS, and overlaid symbols such as `\neq` come out as "/ =". If you upgrade KaTeX or rehype-katex, check that `npm ls katex` still shows a single version.
 - **Astro 7's default Markdown processor ignores remark and rehype plugins.** `astro.config.mjs` therefore uses `unified()` from `@astrojs/markdown-remark`. Keep this in mind when upgrading Astro.
