@@ -8,8 +8,14 @@ import heroLight from '../assets/brand/hero-light.png';
 import heroDark from '../assets/brand/hero-dark.png';
 import heroMobileLight from '../assets/brand/hero-mobile-light.png';
 import heroMobileDark from '../assets/brand/hero-mobile-dark.png';
+import NumberTheoryIcon from '../assets/areas/number-theory.svg';
+import AlgebraIcon from '../assets/areas/algebra.svg';
+import CombinatoricsIcon from '../assets/areas/combinatorics.svg';
+import GeometryIcon from '../assets/areas/geometry.svg';
 
-const cards = await Promise.all(areas.map(async (a) => ({ ...a, open: (await getNotes(a.slug)).length > 0 })));
+const icons = { 'number-theory': NumberTheoryIcon, algebra: AlgebraIcon, combinatorics: CombinatoricsIcon, geometry: GeometryIcon };
+
+const cards = await Promise.all(areas.map(async (a) => ({ ...a, Icon: icons[a.slug], open: (await getNotes(a.slug)).length > 0 })));
 
 // The theme is a data-theme attribute set by script, not prefers-color-scheme, so each theme gets its own
 // <picture> and CSS shows one. Both are lazy, which keeps browsers from fetching the hidden one.
@@ -36,15 +42,17 @@ const heroes = await Promise.all([hero('light', heroLight, heroMobileLight), her
   </section>
   <div class="column">
     <ul class="cards">
-      {cards.map((a) => (
+      {cards.map(({ Icon, ...a }) => (
         <li>
           {a.open ? (
             <a class="card" href={url(`${a.slug}/`)}>
+              <Icon class="area-icon" aria-hidden="true" />
               <h2>{a.name}</h2>
               <p>{a.blurb}</p>
             </a>
           ) : (
             <div class="card soon">
+              <Icon class="area-icon" aria-hidden="true" />
               <h2>{a.name}</h2>
               <p>{a.blurb}</p>
               <span class="soon-label">Coming soon</span>

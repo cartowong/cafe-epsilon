@@ -16,6 +16,8 @@
     - `icon-512-maskable.png`: the mark fits inside the central 60% circle
   - The 15 UI icons (`src/assets/icons/`)
   - Hero banners (`src/assets/brand/hero-{light,dark}.png` at 2400×800, `hero-mobile-{light,dark}.png` at 1216×896), shown on the home page. The title is HTML, placed over each image's empty area. Each theme has its own `<picture>`, with a mobile `<source>` for screens up to 40rem. Both are lazy-loaded, so only the visible one is downloaded; this was checked in the browser.
+  - Area icons (`src/assets/areas/{number-theory,algebra,combinatorics,geometry}.svg`): a clock with coffee beans, a balance with a sugar cube marked *x*, three stacked cups, and a drafting compass. They're 48×48 with 2 px strokes and sit at the top of each home page card: honey on open areas, faded stone on "Coming soon".
+  - Social card (`public/og-image.png`, 1200×630): a crop of the light hero with the wordmark and "Notes for Math Olympiads" in Literata, rendered with headless Chrome. `Base.astro` sets the `og:*` and `twitter:card` tags on every page, with absolute URLs built from `site`.
 
   The mark, favicon and icons are hand-written SVGs in one style: 24×24, 1.5 px round strokes, `currentColor`. The wordmark's letter outlines were generated from the font with fontTools and HarfBuzz, which handles the kerning.
 - **Look:** the "Window Seat" design, chosen from three drafts: oat and linen, rounded panels, matcha (definitions) and honey (results). Fonts are Literata Variable (body, with optical sizes) and Nunito Variable (headings and interface), installed with `@fontsource-variable`. EB Garamond is no longer loaded; the wordmark doesn't need it, since its letters are outlines. All styling is in `src/styles/global.css`. The note column width is one variable, `--note-width` (50rem).
@@ -85,11 +87,7 @@ Verification:
 
 ## Known Issues / Gaps
 
-- Still to make:
-  - **SVG, written by Claude:** the area icons.
-  - **Painted images:** the area illustrations, social card and 404 image. The social card can reuse a crop of the hero.
-
-  None of these block starting the site.
+- Still to make: the 404 image (painted, in an image AI; prompt in `docs/ASSET_PROMPTS.md` §6.2). Optional. The area illustrations (§3.1–3.4) aren't needed now that the cards have icons.
 - **Domain:** `cafeepsilon.org`, registered at Cloudflare Registrar (DNS on Cloudflare). `public/CNAME` tells GitHub Pages to use it, and `site` in `astro.config.mjs` is `https://cafeepsilon.org`.
 - **One KaTeX version:** `package.json` has `"overrides": { "katex": "$katex" }`. Without it, rehype-katex renders with its own KaTeX 0.16 while the page loads the 0.19 CSS, and overlaid symbols such as `\neq` come out as "/ =". If you upgrade KaTeX or rehype-katex, check that `npm ls katex` still shows a single version.
 - **Astro 7's default Markdown processor ignores remark and rehype plugins.** `astro.config.mjs` therefore uses `unified()` from `@astrojs/markdown-remark`. Keep this in mind when upgrading Astro.
