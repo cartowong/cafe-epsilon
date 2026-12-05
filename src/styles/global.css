@@ -285,6 +285,18 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgb(80 60 30 /
 }
 .card-art .art-dark, [data-theme='dark'] .card-art .art-light { display: none; }
 [data-theme='dark'] .card-art .art-dark { display: block; }
+/* 404: the empty cup, faded into the column the same way */
+.not-found { text-align: center; }
+.not-found-art { max-width: 26rem; margin: -1rem auto 0.5rem; }
+.not-found-art img {
+  /* Fades out sooner than the cards: these paintings have darker or yellower edges than the column */
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 75%);
+}
+.not-found-art .art-dark, [data-theme='dark'] .not-found-art .art-light { display: none; }
+[data-theme='dark'] .not-found-art .art-dark { display: block; }
 .card.soon .card-art { filter: grayscale(0.7); opacity: 0.6; }
 a.card h2 { color: var(--matcha); }
 .card p { margin: 0; color: var(--muted); font-size: 0.98rem; line-height: 1.6; }

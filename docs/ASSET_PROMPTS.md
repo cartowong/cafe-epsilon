@@ -409,3 +409,29 @@ Avoid: any text other than the single question mark, logos, people, neon colours
 ```
 
 The caption ("This page has been drunk.") goes in the page's HTML, not in the image.
+
+### 6.3 404 page illustration, dark (800×600, optional)
+
+The same scene at evening, for dark mode, written in the same way as the dark area illustrations (3.6). The Draw Things advice in 3.6 applies here too: start from the light image if you can (image-to-image, strength about 0.6–0.75), put the "Avoid:" line in the negative prompt, and check the Text Guidance setting if the negative prompt seems to do nothing. The 404 page shows it on the dark reading column, which is `#282621`, so the edges fade to that colour.
+
+```
+A small, gently humorous hand-drawn evening scene on a café table, seen in dim, warm light. Aspect ratio 4:3.
+
+Subject: an empty coffee cup on its saucer on a dark wooden café table, seen from a slight angle, with only a faint brown ring left at the bottom. A crumpled paper napkin and a single coffee bean lie beside it. One small question mark is drawn in pencil on the napkin.
+
+The time is evening and the café is dim. A soft, warm, golden pool of light falls on the cup and napkin from above and fades gradually into darkness in every direction, with no visible edge. The light comes from somewhere outside the picture: no light source of any kind is shown. Everything else falls into deep roasted browns.
+
+Composition: one clear subject, centred slightly low. The whole picture is one continuous scene that fills the frame from edge to edge. The dark tabletop runs off every edge of the picture, with plenty of dark, empty table around the cup. Away from the light, the table fades into a deep, even, dark espresso #282621.
+
+Style: hand-drawn illustration with fine ink lines and soft watercolour washes, like a careful notebook sketch, muted and low in contrast. Palette: dark espresso #282621 to #3A2A20 for most of the picture, caramel #B07A4A and latte #D9BFA0 for the warm light, with a faint cool sage #7A9A86 in the shadows. Match the style of the attached reference.
+
+No text anywhere in the picture except the single pencil question mark on the napkin: no words, letters, numbers, titles, captions, labels, signatures or watermarks.
+```
+
+Negative prompt:
+
+```
+any text other than the single question mark, card, frame, border, panel, inset, picture within a picture, rectangular lit area, hard-edged frame, lamp, desk lamp, lampshade, light bulb, candle, window, logos, people, hands, pure black, white or cream backgrounds, neon, hard shadows, photorealism, high saturation, clutter
+```
+
+Save the light image as `src/assets/404.png` and the dark one as `src/assets/404-dark.png`. The page shows the one for the current theme, as the home page cards do.

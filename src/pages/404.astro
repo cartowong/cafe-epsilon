@@ -1,9 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { url } from '../url';
+import cupLight from '../assets/404.png';
+import cupDark from '../assets/404-dark.png';
 ---
 <Base title="Page not found">
-  <div class="column">
+  <div class="column not-found">
+    {/* Like the home page cards, both themes are rendered and CSS shows one; both are lazy, so the hidden one isn't downloaded. */}
+    <div class="not-found-art">
+      <Image class="art-light" src={cupLight} widths={[416, 624, 832]} sizes="(max-width: 40rem) 80vw, 26rem" format="webp" alt="" loading="lazy" />
+      <Image class="art-dark" src={cupDark} widths={[416, 624, 832]} sizes="(max-width: 40rem) 80vw, 26rem" format="webp" alt="" loading="lazy" />
+    </div>
     <h1>This page has been drunk.</h1>
     <p>There is nothing left in this cup. <a href={url()}>Back to the café</a>.</p>
   </div>

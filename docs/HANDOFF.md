@@ -19,6 +19,7 @@
   - Area illustrations (`src/assets/areas/<slug>.png` and `<slug>-dark.png`, 1216×768, made in Draw Things), at the top of each home page card. As with the hero, both themes are rendered and CSS shows one; the edges fade into the card with a radial `mask-image`, so the paintings' own backgrounds don't show as a box. "Coming soon" cards show theirs greyed and faded.
   - Area icons (`src/assets/areas/<slug>.svg`, 48×48, 2 px strokes): a clock with coffee beans, a balance with a sugar cube marked *x*, three stacked cups, a drafting compass. Not used at the moment; the illustrations replaced them on the cards.
   - Social card (`public/og-image.png`, 1200×630): a crop of the light hero with the wordmark and "Notes for Math Olympiads" in Literata, rendered with headless Chrome. `Base.astro` sets the `og:*` and `twitter:card` tags on every page, with absolute URLs built from `site`.
+  - 404 illustration (`src/assets/404.png` and `404-dark.png`, 832×640; prompts in `docs/ASSET_PROMPTS.md` §6.2 and §6.3): an empty cup with a "?" napkin, above the "This page has been drunk." heading. Both themes are rendered and CSS shows one, like the cards. The radial fade is tighter than the cards' (40%→75%), because the light painting's background is yellower than the column and the dark one's edges are darker.
   - Paper texture: made in CSS, not as an image. `--grain` in `global.css` is an inline SVG `feTurbulence` tile (256 px, seamless): espresso specks at about 4% in light mode, cream specks in dark mode. It sits over the linen weave on `body` only. The reading column and cards are a flat `--surface`; the half-transparent "Coming soon" cards let a little through.
 
   The mark, favicon and icons are hand-written SVGs in one style: 24×24, 1.5 px round strokes, `currentColor`. The wordmark's letter outlines were generated from the font with fontTools and HarfBuzz, which handles the kerning.
@@ -89,7 +90,6 @@ Verification:
 
 ## Known Issues / Gaps
 
-- Still to make: the 404 image (painted, in an image AI; prompt in `docs/ASSET_PROMPTS.md` §6.2). Optional.
 - **Image prompts:** never name an object you don't want in the picture, even as context. "A lamp just off the edge" drew a lamp, and "an illustration for a card" drew a card-shaped rectangle; negative prompts didn't stop either. `docs/ASSET_PROMPTS.md` §3.6 has the working dark prompts.
 - **Domain:** `cafeepsilon.org`, registered at Cloudflare Registrar (DNS on Cloudflare). `public/CNAME` tells GitHub Pages to use it, and `site` in `astro.config.mjs` is `https://cafeepsilon.org`.
 - **One KaTeX version:** `package.json` has `"overrides": { "katex": "$katex" }`. Without it, rehype-katex renders with its own KaTeX 0.16 while the page loads the 0.19 CSS, and overlaid symbols such as `\neq` come out as "/ =". If you upgrade KaTeX or rehype-katex, check that `npm ls katex` still shows a single version.
