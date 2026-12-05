@@ -24,6 +24,9 @@
   --ring: rgb(160 110 60 / 0.13);
   --shadow: 0 1px 2px rgb(80 60 30 / 0.06), 0 10px 30px -12px rgb(80 60 30 / 0.18);
   --note-width: 50rem; /* note pages: about 85 characters a line */
+  /* Paper grain: fractal noise turned into faint espresso specks (alpha ≈ 0.35·noise − 0.13,
+     about 4% on average). stitchTiles makes the 256 px tile seamless. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.16 0 0 0 0 0.11 0.35 0 0 0 -0.13'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 
   color-scheme: light;
 }
@@ -45,6 +48,8 @@
   --pill: #36332D;
   --ring: rgb(225 174 104 / 0.1);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  /* The same grain as faint cream specks on dark roast */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.92 0 0 0 0 0.85 0.25 0 0 0 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 
   color-scheme: dark;
 }
@@ -60,13 +65,15 @@ html {
   font-optical-sizing: auto;
 }
 
-/* Linen weave */
+/* Paper grain over a linen weave. Page background only: the reading column and cards
+   are flat var(--surface), so the grain never sits behind text. */
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background:
+    var(--grain),
     repeating-linear-gradient(0deg, var(--linen) 0 1px, transparent 1px 4px),
     repeating-linear-gradient(90deg, var(--linen) 0 1px, transparent 1px 5px),
     var(--oat);
