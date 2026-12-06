@@ -95,6 +95,14 @@ If $d \divides a$ and $d \divides b$, then $d \divides \gcd(a, b)$.
 Let $g = \gcd(a, b)$. By linearity, $d$ divides every element of $a\bbZ + b\bbZ = g\bbZ$. In particular, $d \divides g$.
 </Proof>
 
+<Theorem kind="corollary" label="cor:coprimequot">
+Let $a, b \in \bbZ$ with $(a, b) \neq (0, 0)$, and write $g = \gcd(a, b) > 0$. Then $\gcd(a', b') = 1$, where $a' = \frac{a}{g}$ and $b' = \frac{b}{g}$.
+</Theorem>
+
+<Proof>
+Since $g$ divides $a$ and $b$, the numbers $a'$ and $b'$ are integers, and they are not both zero. By <Ref to="prop:lincomb" />, $g = au + bv$ for some integers $u, v$. Dividing by $g$ gives $a'u + b'v = 1$, so $1 \in a'\bbZ + b'\bbZ$. Applying <Ref to="prop:lincomb" /> to $a'$ and $b'$, we get $1 \in \gcd(a', b')\,\bbZ$, i.e., $\gcd(a', b') \divides 1$. Since $\gcd(a', b') > 0$, it equals $1$.
+</Proof>
+
 An important application of <Ref to="prop:lincomb" />: the equation $ax + by = c$ has integer solutions if and only if $\gcd(a, b) \divides c$, because the left-hand side ranges over all elements of $a\bbZ + b\bbZ = \gcd(a,b)\,\bbZ$.
 
 <Theorem kind="exercise" label="ex:intsol">
@@ -157,7 +165,7 @@ $$
 a'(x - x_0) = b'(y_0 - y).
 $$
 
-By <Ref to="prop:lincomb" />, $g = au + bv$ for some integers $u, v$; dividing by $g$ shows $1$ is a linear combination of $a'$ and $b'$, so $\gcd(a', b') = 1$. Since $b' \divides a'(x - x_0)$, Euclid's Lemma (<Ref to="prop:euclid" /> below) gives $b' \divides (x - x_0)$. Write $x - x_0 = b'k$. Substituting back, $a'b'k = b'(y_0 - y)$, and cancelling $b' \neq 0$ gives $y = y_0 - a'k$.
+By <Ref to="cor:coprimequot" />, $\gcd(a', b') = 1$. Since $b' \divides a'(x - x_0)$, Euclid's Lemma (<Ref to="prop:euclid" /> below) gives $b' \divides (x - x_0)$. Write $x - x_0 = b'k$. Substituting back, $a'b'k = b'(y_0 - y)$, and cancelling $b' \neq 0$ gives $y = y_0 - a'k$.
 </Proof>
 
 <Theorem kind="corollary" label="cor:latticeseg">

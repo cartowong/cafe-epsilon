@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { areas } from '../areas';
 import { getNotes } from '../notes';
 import { url } from '../url';
+import { updates, formatDate } from '../whats-new';
 import heroLight from '../assets/brand/hero-light.png';
 import heroDark from '../assets/brand/hero-dark.png';
 import heroMobileLight from '../assets/brand/hero-mobile-light.png';
@@ -74,5 +75,22 @@ const heroes = await Promise.all([hero('light', heroLight, heroMobileLight), her
         );
       })}
     </ul>
+    {updates.length > 0 && (
+      <section class="whats-new" aria-labelledby="whats-new-heading">
+        <h2 id="whats-new-heading">What’s New</h2>
+        <ul>
+          {updates.map((u) => (
+            <li>
+              <div class="whats-new-line">
+                {u.href ? <a href={url(u.href)}>{u.title}</a> : <span>{u.title}</span>}
+                <span class="leader" aria-hidden="true"></span>
+                <time datetime={u.date}>{formatDate(u.date)}</time>
+              </div>
+              <p set:html={u.html} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 </Base>

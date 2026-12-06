@@ -205,7 +205,7 @@ If $ka \equiv kb \pmod{m}$, then $a \equiv b \pmod{m'}$, where $m' = \frac{m}{g}
 </Theorem>
 
 <Proof>
-Since $m \geq 1$, we have $g \geq 1$. Write $k = gk'$ and $m = gm'$. By assumption, $m \divides (kb - ka) = k(b - a)$, that is, $gm' \divides gk'(b - a)$; dividing by $g$ gives $m' \divides k'(b - a)$. Since the gcd is a linear combination (<Ref note="divisibility" to="prop:lincomb" /> of the Divisibility note), $g = ku + mv$ for some integers $u, v$; dividing by $g$ gives $k'u + m'v = 1$, so $\gcd(k', m') = 1$. Euclid's Lemma (<Ref note="divisibility" to="prop:euclid" /> of the Divisibility note) then gives $m' \divides (b - a)$, i.e., $a \equiv b \pmod{m'}$.
+Since $m \geq 1$, we have $g \geq 1$. Write $k = gk'$ and $m = gm'$. By assumption, $m \divides (kb - ka) = k(b - a)$, that is, $gm' \divides gk'(b - a)$; dividing by $g$ gives $m' \divides k'(b - a)$. Since $g = \gcd(k, m)$, we have $\gcd(k', m') = 1$ (<Ref note="divisibility" to="cor:coprimequot" /> of the Divisibility note). Euclid's Lemma (<Ref note="divisibility" to="prop:euclid" /> of the Divisibility note) then gives $m' \divides (b - a)$, i.e., $a \equiv b \pmod{m'}$.
 
 If $\gcd(k, m) = 1$, then $g = 1$ and $m' = m$, which is the special case.
 </Proof>
@@ -315,6 +315,58 @@ x \equiv 8 \times 23 = 184 = 10 \times 17 + 14 \equiv 14 \pmod{17}.
 $$
 
 Check: $15 \times 14 = 210 = 23 + 187 = 23 + 11 \times 17$. Therefore the solutions are exactly the integers $x \equiv 14 \pmod{17}$.
+</Solution>
+
+The following proposition generalizes <Ref to="prop:linear" /> to the case where $\gcd(a, m)$ may be greater than $1$.
+
+<Theorem kind="proposition" label="prop:lineargcd">
+Let $a, b \in \bbZ$ and $m \in \bbN$, and write $g = \gcd(a, m)$. The congruence
+
+$$
+ax \equiv b \pmod{m}
+$$
+
+has an integer solution in $x$ if and only if $g \divides b$. When it has a solution, it is equivalent to the congruence
+
+$$
+a'x \equiv b' \pmod{m'}, \qquad \text{where } a' = \frac{a}{g},\ b' = \frac{b}{g},\ m' = \frac{m}{g},
+$$
+
+and its solutions are exactly the integers $x \equiv (a')^{-1} b' \pmod{m'}$, where $(a')^{-1}$ is the multiplicative inverse of $a'$ modulo $m'$.
+</Theorem>
+
+<Proof>
+Since $m \geq 1$, we have $g \geq 1$. Write $a = ga'$ and $m = gm'$.
+
+Suppose $ax \equiv b \pmod{m}$ for some integer $x$. Then $ax - b = my$ for some integer $y$, so $b = ax - my$. Since $g$ divides both $a$ and $m$, it divides $ax - my = b$.
+
+Conversely, suppose $g \divides b$, and write $b = gb'$. For every integer $x$,
+
+$$
+m \divides (ax - b) \iff gm' \divides g(a'x - b') \iff m' \divides (a'x - b'),
+$$
+
+so $ax \equiv b \pmod{m}$ if and only if $a'x \equiv b' \pmod{m'}$. Since $g = \gcd(a, m)$, we have $\gcd(a', m') = 1$ (<Ref note="divisibility" to="cor:coprimequot" /> of the Divisibility note). By <Ref to="prop:linear" />, the congruence $a'x \equiv b' \pmod{m'}$ has a solution, and its solutions are exactly the integers $x \equiv (a')^{-1} b' \pmod{m'}$. By the equivalence above, these are also exactly the solutions of $ax \equiv b \pmod{m}$; in particular, a solution exists.
+</Proof>
+
+<Theorem kind="example" label="ex:lineargcd">
+Solve $4x \equiv 10 \pmod{18}$.
+</Theorem>
+
+<Solution>
+Here $g = \gcd(4, 18) = 2$, and $2 \divides 10$, so by <Ref to="prop:lineargcd" /> the congruence has a solution. Dividing $a$, $b$, and $m$ by $2$, it is equivalent to
+
+$$
+2x \equiv 5 \pmod{9}.
+$$
+
+Since $2 \times 5 = 10 \equiv 1 \pmod{9}$, we have $2^{-1} \equiv 5 \pmod{9}$. Multiplying both sides by $5$,
+
+$$
+x \equiv 5 \times 5 = 25 \equiv 7 \pmod{9}.
+$$
+
+Check: $4 \times 7 = 28 = 10 + 18$. Therefore the solutions are exactly the integers $x \equiv 7 \pmod{9}$. Modulo $18$, these are the two residues $x \equiv 7$ and $x \equiv 16 \pmod{18}$; as in the remark above, the solution is not unique modulo $m = 18$.
 </Solution>
 
 ## Chinese Remainder Theorem
