@@ -198,17 +198,19 @@ $100 = (1100100)_2$ and $255 = (11111111)_2$.
 
 ## Cancellation Law and Multiplicative Inverse
 
-We remarked earlier that division is not allowed in general. The following proposition says exactly when a common factor may be cancelled.
+We remarked earlier that division is not allowed in general. The following proposition says what remains true after a common factor is cancelled.
 
 <Theorem kind="proposition" label="prop:cancel" title="Cancellation Law">
-If $ka \equiv kb \pmod{m}$ and $\gcd(k, m) = 1$, then $a \equiv b \pmod{m}$.
+If $ka \equiv kb \pmod{m}$, then $a \equiv b \pmod{m'}$, where $m' = \frac{m}{g}$ and $g = \gcd(k, m)$. In particular, if $\gcd(k, m) = 1$, then $a \equiv b \pmod{m}$.
 </Theorem>
 
 <Proof>
-By assumption, $m \divides (kb - ka) = k(b - a)$. Since $\gcd(m, k) = 1$, Euclid's Lemma (<Ref note="divisibility" to="prop:euclid" /> of the Divisibility note) gives $m \divides (b - a)$, i.e., $a \equiv b \pmod{m}$.
+Since $m \geq 1$, we have $g \geq 1$. Write $k = gk'$ and $m = gm'$. By assumption, $m \divides (kb - ka) = k(b - a)$, that is, $gm' \divides gk'(b - a)$; dividing by $g$ gives $m' \divides k'(b - a)$. Since the gcd is a linear combination (<Ref note="divisibility" to="prop:lincomb" /> of the Divisibility note), $g = ku + mv$ for some integers $u, v$; dividing by $g$ gives $k'u + m'v = 1$, so $\gcd(k', m') = 1$. Euclid's Lemma (<Ref note="divisibility" to="prop:euclid" /> of the Divisibility note) then gives $m' \divides (b - a)$, i.e., $a \equiv b \pmod{m'}$.
+
+If $\gcd(k, m) = 1$, then $g = 1$ and $m' = m$, which is the special case.
 </Proof>
 
-For example, $3 \times 7 \equiv 3 \times 2 \pmod{5}$ since $21 - 6 = 15$, and as $\gcd(3, 5) = 1$ we may cancel the $3$ to get $7 \equiv 2 \pmod{5}$. In the earlier remark, $2 \times 3 \equiv 2 \times 8 \pmod{10}$, the factor $2$ cannot be cancelled because $\gcd(2, 10) = 2 \neq 1$.
+For example, $3 \times 7 \equiv 3 \times 2 \pmod{5}$ since $21 - 6 = 15$, and as $\gcd(3, 5) = 1$ we may cancel the $3$ to get $7 \equiv 2 \pmod{5}$. In the earlier remark, $2 \times 3 \equiv 2 \times 8 \pmod{10}$, we cannot simply cancel the factor $2$ modulo $10$, because $\gcd(2, 10) = 2 \neq 1$. Instead, the Cancellation Law with $g = \gcd(2, 10) = 2$ gives $3 \equiv 8 \pmod{5}$, which is correct since $8 - 3 = 5$.
 
 <Theorem kind="definition" label="def:inverse" title="Multiplicative Inverse">
 Let $a \in \bbZ$ and $m \in \bbN$. A *multiplicative inverse* of $a$ modulo $m$ is an integer $x$ such that $ax \equiv 1 \pmod{m}$. When it exists, it is unique modulo $m$ (see <Ref to="prop:inverse" />), and we denote it by $a^{-1}$.
@@ -317,6 +319,18 @@ Check: $15 \times 14 = 210 = 23 + 187 = 23 + 11 \times 17$. Therefore the soluti
 
 ## Chinese Remainder Theorem
 
+Recall the fact (<Ref note="divisibility" to="prop:coprimediv" /> of the Divisibility note) that if $a \divides n$, $b \divides n$, and $\gcd(a, b) = 1$, then $ab \divides n$. When $a = 2$ and $b = 5$, we can state this fact and its converse in congruence notation as
+
+$$
+    n \equiv 0 \pmod{10} \iff
+    \left\{
+    \begin{aligned}
+        n &\equiv 0 \pmod{2} \\
+        n &\equiv 0 \pmod{5}
+    \end{aligned}
+    \right.
+$$
+
 Let us begin with a simple observation. Any integer $n$ modulo $m = 10$ has $10$ possible remainders $0, 1, \ldots, 9$. For each of these values, let us compute $n \bmod 2$ and $n \bmod 5$.
 
 | $n \bmod 10$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
@@ -324,7 +338,18 @@ Let us begin with a simple observation. Any integer $n$ modulo $m = 10$ has $10$
 | $n \bmod 2$ | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 |
 | $n \bmod 5$ | 0 | 1 | 2 | 3 | 4 | 0 | 1 | 2 | 3 | 4 |
 
-From the table, we see that each of the $2 \times 5 = 10$ possible pairs $(n \bmod 2,\, n \bmod 5)$ appears exactly once. Hence the values of $n \bmod 2$ and $n \bmod 5$ uniquely determine the value of $n \bmod 10$. In other words, if you know the remainder of $n$ modulo $2$ and the remainder of $n$ modulo $5$, then you also know the remainder of $n$ modulo $10$.
+From the table, we see that each of the $2 \times 5 = 10$ possible pairs $(n \bmod 2,\, n \bmod 5)$ appears exactly once. Hence the values of $n \bmod 2$ and $n \bmod 5$ uniquely determine the value of $n \bmod 10$. In other words, if you know the remainder of $n$ modulo $2$ and the remainder of $n$ modulo $5$, then you also know the remainder of $n$ modulo $10$. For example,
+
+$$
+    n \equiv 7 \pmod{10} \iff
+    \left\{
+    \begin{aligned}
+        n &\equiv 1 \pmod{2} \\
+        n &\equiv 2 \pmod{5}
+    \end{aligned}
+    \right.
+$$
+
 
 Now, let us consider a similar table below.
 
