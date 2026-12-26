@@ -2,7 +2,7 @@
 
 Learning notes for the AMC competitions and mathematical olympiads, published as a static website. A quiet corner to study in, like a café.
 
-The notes are grouped into four areas: Algebra, Combinatorics, Geometry and Number Theory. Number Theory comes first and has four topics: Divisibility, Congruence, Fermat's Little Theorem and Euler's Theorem. Geometry has its first topic, Area Method. Algebra and Combinatorics are coming soon.
+The notes are grouped into four areas: Geometry, Number Theory, Algebra and Combinatorics. Geometry has its first topic, Area Method. Number Theory has four: Divisibility, Congruence, Fermat's Little Theorem and Euler's Theorem. Algebra and Combinatorics are coming soon.
 
 Competition problems are cited and linked to the AoPS wiki, not reproduced (AMC problems © Mathematical Association of America).
 

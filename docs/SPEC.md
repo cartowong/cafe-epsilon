@@ -6,7 +6,7 @@ A static website of learning notes for the AMC competitions and mathematical oly
 
 - **Site header:** "Café Epsilon", with the subtitle "Notes for Math Olympiads"
 - **Look and feel:** like studying in a café: warm, calm and uncluttered
-- **Areas:** Algebra, Combinatorics, Geometry, Number Theory. An area with no published notes shows "Coming soon". Number Theory had content at launch; Geometry opened with Area Method.
+- **Areas:** Geometry, Number Theory, Algebra, Combinatorics, in this order on the home page and in the header (set in `src/areas.ts`). An area with no published notes shows "Coming soon". Number Theory had content at launch; Geometry opened with Area Method.
 
 ## Content
 
