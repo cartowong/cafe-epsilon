@@ -2,11 +2,13 @@
 
 Learning notes for the AMC competitions and mathematical olympiads, published as a static website. A quiet corner to study in, like a café.
 
-The notes are grouped into four areas: Algebra, Combinatorics, Geometry and Number Theory. Number Theory comes first and has four topics: Divisibility, Congruence, Fermat's Little Theorem and Euler's Theorem. The other areas are coming soon.
+The notes are grouped into four areas: Algebra, Combinatorics, Geometry and Number Theory. Number Theory comes first and has four topics: Divisibility, Congruence, Fermat's Little Theorem and Euler's Theorem. Geometry has its first topic, Area Method. Algebra and Combinatorics are coming soon.
 
 Competition problems are cited and linked to the AoPS wiki, not reproduced (AMC problems © Mathematical Association of America).
 
 See `docs/SPEC.md` for the specification and `docs/HANDOFF.md` for the current state.
+
+Geometry diagrams are made with [Euclid Sketchpad](https://cartowong.github.io/euclid-sketchpad/) and drawn on the page by [euclid-sketchpad-js](https://github.com/cartowong/euclid-sketchpad/tree/main/euclid-sketchpad-js). `docs/HANDOFF.md` ("Euclid Sketchpad diagrams") explains how to add one.
 
 ## Running the site
 

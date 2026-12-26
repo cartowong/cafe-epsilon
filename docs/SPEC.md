@@ -6,7 +6,7 @@ A static website of learning notes for the AMC competitions and mathematical oly
 
 - **Site header:** "Café Epsilon", with the subtitle "Notes for Math Olympiads"
 - **Look and feel:** like studying in a café: warm, calm and uncluttered
-- **Areas:** Algebra, Combinatorics, Geometry, Number Theory. Only Number Theory has content at launch; the other three show "Coming soon".
+- **Areas:** Algebra, Combinatorics, Geometry, Number Theory. An area with no published notes shows "Coming soon". Number Theory had content at launch; Geometry opened with Area Method.
 
 ## Content
 
@@ -27,6 +27,12 @@ The source notes live outside this repository, in the author's local LaTeX notes
 - **Practice problems and solutions:** each goes to the page whose material it uses.
 - **References that cross the split:** become links between the two pages.
 
+### Geometry topics (in order)
+
+| # | Topic | Source LaTeX note | URL |
+|---|-------|-------------------|-----|
+| 1 | Area Method | `Geometry/01_AreaMethod/areaMethod.tex` (+ `diagrams/*.json`) | `/geometry/area-method/` |
+
 ### Note content model
 
 - Theorem-like blocks: definition, proposition, theorem, lemma, corollary, example, exercise, algorithm. They share one counter per page, so numbering matches the PDFs.
@@ -42,6 +48,7 @@ AMC/AIME problem statements are © Mathematical Association of America and are *
 - Each problem appears as a citation with the full contest name, e.g. "2022 AMC 10A, Problem 7". The citation links to the problem's AoPS wiki page, following the pattern `https://artofproblemsolving.com/wiki/index.php/2022_AMC_10A_Problems/Problem_7`.
 - A citation may have a one-line hint in the author's own words.
 - Solutions must not restate the problem setup in full.
+- A problem's own figure is not redrawn either.
 - Problems the author wrote are shown in full.
 - The site footer says: "AMC problems © Mathematical Association of America; linked, not reproduced."
 
@@ -49,6 +56,7 @@ Known competition problems in the source notes:
 - **Divisibility:** 2025 AMC 10A #17 (exercise); 2001 AMC 10 #12 (example); 2022 AMC 10A #7 (example); 2023 AMC 10A #12, 2019 AMC 10A #11, 2005 AMC 12B #21, 2020 AMC 10A #15 (practice).
 - **Congruence:** 2017 AMC 10B #23 / AMC 12B #19 (practice problem 4).
 - **Euler:** 2011 AMC 8 #22; 2008 AMC 10A #24 / AMC 12A #15; 1983 AIME #6 (practice).
+- **Area Method:** 2005 AMC 10A #25, 2016 AMC 12A #12, 2006 AMC 10B #23 (exercises); 2004 AMC 10B #18, 2013 AMC 10B #16, 1980 AHSME #21, 2019 AMC 8 #24, 2018 AMC 10A #24, 1985 AIME #6 (practice).
 
 ## Design
 
@@ -61,4 +69,5 @@ Known competition problems in the source notes:
 ## Technology
 
 - **Site:** Astro static site with MDX content and KaTeX math (remark-math + rehype-katex).
+- **Geometry diagrams:** Euclid Sketchpad `.json` files, inlined in the page and drawn in the browser as static SVG pictures by euclid-sketchpad-js (the `<euclid-diagram>` element). The script loads only on pages that have a diagram. Each diagram has a text description for screen readers. Other figures are SVG images.
 - **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`, served at the custom domain `cafeepsilon.org` (root path, no base path).

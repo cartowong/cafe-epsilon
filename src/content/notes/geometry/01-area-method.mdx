@@ -1,0 +1,583 @@
+---
+title: Area Method
+area: geometry
+order: 1
+summary: Turning ratios of lengths into ratios of areas and back, with proofs of the Angle Bisector Theorem, Ceva's Theorem and Menelaus's Theorem.
+---
+
+Throughout this note, unless otherwise stated, all triangles are assumed to be *non-degenerate*, meaning that the three vertices are not collinear. A non-degenerate triangle has positive area, so we may freely divide by its area. We write $[ABC]$ for the area of $\triangle ABC$, and similarly $[ABCD]$ for the area of a quadrilateral.
+
+The idea of the area method is to translate ratios of lengths into ratios of areas, and back. Areas are convenient because they can be added, subtracted, and cancelled.
+
+## Common Height
+
+Let us begin with a simple observation. Since the area of a triangle is $\frac{1}{2} \times \text{base} \times \text{height}$, when the height is fixed, the area is proportional to the base.
+
+<Theorem kind="proposition" label="prop:height" title="Common Height">
+Suppose the points $A$, $B$, $X$, $Y$ lie on the same line $\ell$, and $P$ is any point not on $\ell$. Then
+
+$$
+\frac{[PAB]}{[PXY]} = \frac{AB}{XY}.
+$$
+
+<figure class="figure">
+  <Diagram name="geometry/area-method/common-height" bounds="-194,-94,194,104" alt="Points A, B, X, Y in order on a horizontal line, and a point P above it. Triangles PAB and PXY are shaded." />
+</figure>
+</Theorem>
+
+<Proof>
+Let $h$ be the distance from $P$ to $\ell$. Then $h > 0$, and $h$ is the height from $P$ of both triangles. Hence
+
+$$
+\frac{[PAB]}{[PXY]} = \frac{\frac{1}{2} \times AB \times h}{\frac{1}{2} \times XY \times h} = \frac{AB}{XY}.
+$$
+</Proof>
+
+The four points may appear in any order on $\ell$, and some of them may coincide. The most common case is a point $D$ on side $\overline{BC}$ of $\triangle ABC$: taking $A$ as the common apex,
+
+$$
+\frac{[ABD]}{[ACD]} = \frac{BD}{CD} \qquad \text{and} \qquad \frac{[ABD]}{[ABC]} = \frac{BD}{BC}.
+$$
+
+In particular, a median divides a triangle into two triangles of equal area.
+
+<Theorem kind="exercise" label="ex:height">
+Let $\triangle ABC$ have area $40$. Let $D$ be the point on $\overline{BC}$ such that $BD : DC = 2 : 3$, and let $E$ be the midpoint of $\overline{AD}$.
+
+<div class="alpha-list">
+
+1. Find $[ABD]$ and $[ACD]$.
+2. Find $[CDE]$.
+3. Find $[BCE]$.
+
+</div>
+
+*Hint:* For (b), use $C$ as the common apex.
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. $[ABD] = \frac{2}{5} \times 40 = 16$ and $[ACD] = \frac{3}{5} \times 40 = 24$.
+2. Since $DE = \frac{1}{2} AD$, we have $[CDE] = \frac{1}{2} [ACD] = 12$.
+3. Similarly, $[BDE] = \frac{1}{2} [ABD] = 8$, so $[BCE] = [BDE] + [CDE] = 20$.
+
+</div>
+</Solution>
+
+## Common Angle
+
+<Theorem kind="proposition" label="prop:angle" title="Common Angle">
+Let $\triangle ABC$ and $\triangle XYZ$ be two triangles such that $\angle A = \angle X$. Then
+
+$$
+\frac{[ABC]}{[XYZ]} = \frac{AB \times AC}{XY \times XZ}.
+$$
+</Theorem>
+
+<Proof>
+The result follows directly from the area formulas
+
+$$
+\left\{
+\begin{aligned}
+    [ABC] &= \frac{1}{2} \times AB \times AC \times \sin \angle A, \\
+    [XYZ] &= \frac{1}{2} \times XY \times XZ \times \sin \angle X.
+\end{aligned}
+\right.
+$$
+
+Here we present an alternative proof without trigonometry. Since length and area are invariant under translation, rotation, and reflection, we may assume without loss of generality that
+
+- $A = X$;
+- $Y$ lies on the ray $\overrightarrow{AB}$;
+- $Z$ lies on the ray $\overrightarrow{AC}$.
+
+<figure class="figure">
+  <Diagram name="geometry/area-method/common-angle" bounds="-154,-104,154,114" alt="Triangle ABC with A = X at the top. Y is on side AB and Z is on side AC. Triangle AYZ is shaded, and the segment YC is dashed." />
+</figure>
+
+We change one side at a time, going from $\triangle ABC$ to $\triangle AYC$ to $\triangle AYZ$. The first two triangles share the apex $C$ and have bases on $\overleftrightarrow{AB}$; the last two share the apex $Y$ and have bases on $\overleftrightarrow{AC}$. By <Ref to="prop:height" />,
+
+$$
+\frac{[ABC]}{[XYZ]} = \frac{[ABC]}{[AYC]} \times \frac{[AYC]}{[AYZ]} = \frac{AB}{AY} \times \frac{AC}{AZ}.
+$$
+
+This completes the proof since $A = X$.
+</Proof>
+
+<Theorem kind="exercise" label="ex:amc2005">
+<AmcRef year={2005} contest="AMC 10A" problem={25} hint="First compare the small triangle with the whole triangle." />
+</Theorem>
+
+<Solution>
+**(D).** The triangles $ADE$ and $ABC$ share the angle at $A$, so
+
+$$
+\frac{[ADE]}{[ABC]} = \frac{AD \times AE}{AB \times AC} = \frac{19 \times 14}{25 \times 42} = \frac{19}{75}.
+$$
+
+Hence $[ADE] : [BCED] = 19 : (75 - 19) = 19 : 56$. The length $BC$ is not needed.
+</Solution>
+
+The same formula holds when the two angles are supplementary instead of equal.
+
+<Theorem kind="corollary" label="cor:supp" title="Supplementary Angles">
+Let $\triangle ABC$ and $\triangle XYZ$ be two triangles such that $\angle A + \angle X = 180^\circ$. Then
+
+$$
+\frac{[ABC]}{[XYZ]} = \frac{AB \times AC}{XY \times XZ}.
+$$
+</Theorem>
+
+<Proof>
+As before, we may assume that $A = X$ and that $Z$ lies on the ray $\overrightarrow{AC}$. Since the two angles are supplementary, we may also place $Y$ on the line $\overleftrightarrow{AB}$, on the opposite side of $A$ from $B$.
+
+<figure class="figure">
+  <Diagram name="geometry/area-method/supplementary-angles" bounds="-135,-74,154,114" alt="Points Y, A = X and B in order on a horizontal line, with C above it and Z on segment AC. Triangles ABC and AYZ are shaded, and the segment YC is dashed." />
+</figure>
+
+The points $A$, $B$, $Y$ are collinear, and so are $A$, $C$, $Z$. Therefore, exactly the same computation applies:
+
+$$
+\frac{[ABC]}{[XYZ]} = \frac{[ABC]}{[AYC]} \times \frac{[AYC]}{[AYZ]} = \frac{AB}{AY} \times \frac{AC}{AZ}.
+$$
+</Proof>
+
+<Theorem kind="exercise" label="ex:extended">
+Extend the sides of $\triangle ABC$ as shown: $\overline{AB}$ beyond $B$ to $D$ with $BD = AB$, $\overline{BC}$ beyond $C$ to $E$ with $CE = BC$, and $\overline{CA}$ beyond $A$ to $F$ with $AF = CA$. Find $[DEF] : [ABC]$.
+
+<figure class="figure">
+  <Diagram name="geometry/area-method/extended-triangle" bounds="-119,-119,139,109" alt="A small shaded triangle ABC inside a large triangle DEF. D is on the extension of AB beyond B, E on the extension of BC beyond C, and F on the extension of CA beyond A." />
+</figure>
+
+*Hint:* $\angle DBE$ and $\angle ABC$ are supplementary.
+</Theorem>
+
+<Solution>
+By <Ref to="cor:supp" />,
+
+$$
+\frac{[BDE]}{[ABC]} = \frac{BD \times BE}{BA \times BC} = 1 \times 2 = 2.
+$$
+
+In the same way, $[CEF] = 2[ABC]$ and $[AFD] = 2[ABC]$. Adding $\triangle ABC$ itself, $[DEF] = (2 + 2 + 2 + 1)[ABC]$, so the ratio is $7 : 1$.
+</Solution>
+
+## Angle Bisector Theorem
+
+Combining the two propositions gives a quick proof of a well-known theorem.
+
+<Theorem kind="theorem" label="thm:bisector" title="Angle Bisector Theorem">
+Let $ABC$ be a triangle. Suppose $D$ is a point on $\overline{BC}$ such that $\overline{AD}$ bisects $\angle CAB$. Then
+
+$$
+\frac{BD}{CD} = \frac{AB}{AC}.
+$$
+
+<figure class="figure">
+  <Diagram name="geometry/area-method/angle-bisector" bounds="-144,-94,164,114" alt="Triangle ABC with D on side BC. The segment AD splits the angle at A into two equal angles, which are marked." />
+</figure>
+</Theorem>
+
+<Proof>
+We compute $\frac{[ABD]}{[ACD]}$ in two ways. The triangles $ABD$ and $ACD$ have the common apex $A$ and bases on $\overleftrightarrow{BC}$, so <Ref to="prop:height" /> gives
+
+$$
+\frac{[ABD]}{[ACD]} = \frac{BD}{CD}.
+$$
+
+On the other hand, $\angle BAD = \angle CAD$, so <Ref to="prop:angle" /> gives
+
+$$
+\frac{[ABD]}{[ACD]} = \frac{AB \times AD}{AC \times AD} = \frac{AB}{AC}.
+$$
+
+Comparing the two equations completes the proof.
+</Proof>
+
+<Theorem kind="exercise" label="ex:amc2016">
+<AmcRef year={2016} contest="AMC 12A" problem={12} hint="Use the Angle Bisector Theorem twice, in two different triangles." />
+</Theorem>
+
+<Solution>
+**(C).** In $\triangle ABC$, we have $BD : CD = AB : AC = 6 : 8 = 3 : 4$, so $BD = \frac{3}{7} \times 7 = 3$. In $\triangle ABD$, the segment $\overline{BF}$ bisects $\angle ABD$, so $AF : FD = AB : BD = 6 : 3 = 2 : 1$.
+</Solution>
+
+## Common Side
+
+<Theorem kind="proposition" label="prop:side" title="Common Side">
+Suppose two lines $\overleftrightarrow{AB}$ and $\overleftrightarrow{PQ}$ intersect at a point $X$, and neither $P$ nor $Q$ lies on $\overleftrightarrow{AB}$. Then
+
+$$
+\frac{[PAB]}{[QAB]} = \frac{PX}{QX}.
+$$
+</Theorem>
+
+The points $P$ and $Q$ may be on opposite sides of $\overleftrightarrow{AB}$ or on the same side, and $X$ may be on the segment $\overline{AB}$ or outside it.
+
+<div class="figure-grid">
+<figure class="figure">
+  <Diagram name="geometry/area-method/common-side-1" bounds="-114,-84,114,104" alt="P above and Q below the segment AB. The dashed segment PQ crosses AB at X. Triangles PAB and QAB are shaded." />
+  <figcaption>Opposite sides, $X$ on $\overline{AB}$</figcaption>
+</figure>
+<figure class="figure">
+  <Diagram name="geometry/area-method/common-side-2" bounds="-124,-84,114,104" alt="P above and Q below the line AB. The dashed segment PQ crosses the line at X, beyond B. Triangles PAB and QAB are shaded." />
+  <figcaption>Opposite sides, $X$ outside $\overline{AB}$</figcaption>
+</figure>
+<figure class="figure">
+  <Diagram name="geometry/area-method/common-side-3" bounds="-114,-24,114,134" alt="P and Q both above the segment AB, with Q inside triangle PAB. The dashed line from P through Q meets AB at X. Triangles PAB and QAB are shaded." />
+  <figcaption>Same side, $X$ on $\overline{AB}$</figcaption>
+</figure>
+<figure class="figure">
+  <Diagram name="geometry/area-method/common-side-4" bounds="-124,-24,106,134" alt="P and Q both above the line AB. The dashed line from P through Q meets the line AB at X, beyond B. Triangles PAB and QAB are shaded and overlap." />
+  <figcaption>Same side, $X$ outside $\overline{AB}$</figcaption>
+</figure>
+</div>
+
+<Proof>
+Since $A \neq B$, at least one of $A$ and $B$ is different from $X$. The statement does not change if we swap $A$ and $B$, so we may assume $A \neq X$. Then $\triangle PAX$ and $\triangle QAX$ are non-degenerate, and
+
+$$
+\begin{aligned}
+    \frac{[PAB]}{[QAB]} &= \frac{[PAB]}{[PAX]} \times \frac{[PAX]}{[QAX]} \times \frac{[QAX]}{[QAB]} \\
+                        &= \frac{AB}{AX} \times \frac{PX}{QX} \times \frac{AX}{AB} \\
+                        &= \frac{PX}{QX}.
+\end{aligned}
+$$
+
+Each step uses <Ref to="prop:height" />: the common apex is $P$ in the first ratio, $A$ in the second, and $Q$ in the third.
+</Proof>
+
+<Theorem kind="example" label="ex:worked">
+Let $ABC$ be a triangle, $D$ the midpoint of $\overline{BC}$, and $E$ the point on $\overline{CA}$ such that $AE : CE = 2 : 1$. Let $X$ be the intersection point of $\overline{AD}$ and $\overline{BE}$. Find $[ABX] : [ABC]$.
+
+<figure class="figure">
+  <Diagram name="geometry/area-method/worked-example" bounds="-154,-94,154,124" alt="Triangle ABC with D on BC and E on CA. The segments AD and BE cross at X. Triangle ABX is shaded, and the segment CX is dashed." />
+</figure>
+</Theorem>
+
+<Solution>
+Only ratios matter, so we may assume without loss of generality that $[ABC] = 1$. Let $x = [ABX]$, $y = [BCX]$, and $z = [CAX]$. Since $X$ is inside the triangle, $x + y + z = [ABC] = 1$. Next, we find $x : y$ and $x : z$.
+
+The triangles $ABX$ and $CBX$ have the common side $\overline{BX}$, and $\overleftrightarrow{BX}$ meets $\overleftrightarrow{AC}$ at $E$. By <Ref to="prop:side" />,
+
+$$
+\frac{x}{y} = \frac{[ABX]}{[CBX]} = \frac{AE}{CE} = 2.
+$$
+
+Similarly, the triangles $BAX$ and $CAX$ have the common side $\overline{AX}$, and $\overleftrightarrow{AX}$ meets $\overleftrightarrow{BC}$ at $D$, so
+
+$$
+\frac{x}{z} = \frac{[BAX]}{[CAX]} = \frac{BD}{CD} = 1.
+$$
+
+In terms of $x$, we have $y = \frac{1}{2} x$ and $z = x$. Substituting these into $x + y + z = 1$,
+
+$$
+x + \frac{1}{2} x + x = 1 \;\Rightarrow\; x = \frac{2}{5}.
+$$
+
+Therefore $[ABX] : [ABC] = 2 : 5$.
+</Solution>
+
+<Theorem kind="exercise" label="ex:amc2006">
+<AmcRef year={2006} contest="AMC 10B" problem={23} hint="Split the quadrilateral into two triangles by joining the intersection point to the top vertex." />
+</Theorem>
+
+<Solution>
+**(D).** Call the triangle $ABC$, with $A$ at the top, $B$ on the left, and $C$ on the right. Let the two lines be $\overline{CD}$ and $\overline{BE}$, with $D$ on $\overline{AB}$ and $E$ on $\overline{AC}$, and let $P$ be their intersection. The problem gives the areas of $\triangle BPD$ (the smallest one), $\triangle BPC$, and $\triangle CPE$. Let $u = [APD]$ and $v = [APE]$.
+
+We compute $\frac{AE}{CE}$ in two ways, by the common side $\overline{BP}$ and by the common height from $P$:
+
+$$
+\frac{u + 3}{7} = \frac{[ABP]}{[CBP]} = \frac{AE}{CE} = \frac{[APE]}{[CPE]} = \frac{v}{7} \;\Rightarrow\; v = u + 3.
+$$
+
+In the same way, for $\frac{AD}{BD}$ with the common side $\overline{CP}$,
+
+$$
+\frac{v + 7}{7} = \frac{[ACP]}{[BCP]} = \frac{AD}{BD} = \frac{[APD]}{[BPD]} = \frac{u}{3} \;\Rightarrow\; 3v + 21 = 7u.
+$$
+
+Substituting $v = u + 3$ gives $3u + 30 = 7u$, so $u = \frac{15}{2}$ and $v = \frac{21}{2}$. The area is $u + v = 18$.
+</Solution>
+
+## Ceva's Theorem
+
+A *cevian* of a triangle is a segment joining a vertex to a point on the opposite side. Three lines are *concurrent* if they pass through a common point. The argument in <Ref to="ex:worked" /> leads to a criterion for three cevians to be concurrent.
+
+<Theorem kind="theorem" label="thm:ceva" title="Ceva's Theorem">
+Let $D$, $E$, $F$ be points on the sides $\overline{BC}$, $\overline{CA}$, $\overline{AB}$ of $\triangle ABC$, respectively, different from the vertices. If $\overline{AD}$, $\overline{BE}$, $\overline{CF}$ are concurrent, then
+
+$$
+\frac{AF}{FB} \cdot \frac{BD}{DC} \cdot \frac{CE}{EA} = 1.
+$$
+
+<figure class="figure">
+  <Diagram name="geometry/area-method/ceva" bounds="-154,-94,154,124" alt="Triangle ABC with D on BC, E on CA and F on AB. The segments AD, BE and CF meet at P. Triangles ABP and ACP are shaded." />
+</figure>
+</Theorem>
+
+<Proof>
+Let $P$ be the common point of the three cevians. It lies inside the triangle. The triangles $ABP$ and $ACP$ (shaded) have the common side $\overline{AP}$, and $\overleftrightarrow{AP}$ meets $\overleftrightarrow{BC}$ at $D$. By <Ref to="prop:side" />,
+
+$$
+\frac{BD}{DC} = \frac{[ABP]}{[CAP]}.
+$$
+
+Similarly, using the common sides $\overline{BP}$ and $\overline{CP}$,
+
+$$
+\frac{CE}{EA} = \frac{[BCP]}{[ABP]} \qquad \text{and} \qquad \frac{AF}{FB} = \frac{[CAP]}{[BCP]}.
+$$
+
+Multiplying the three equations, all the areas cancel:
+
+$$
+\frac{AF}{FB} \cdot \frac{BD}{DC} \cdot \frac{CE}{EA} = \frac{[CAP]}{[BCP]} \cdot \frac{[ABP]}{[CAP]} \cdot \frac{[BCP]}{[ABP]} = 1.
+$$
+</Proof>
+
+To remember the product, walk around the triangle: $A \to F \to B \to D \to C \to E \to A$.
+
+**Remark.** The same proof works when $P$ is outside the triangle, with $D$, $E$, $F$ on the lines $\overleftrightarrow{BC}$, $\overleftrightarrow{CA}$, $\overleftrightarrow{AB}$, as long as $P$ is not on any of these three lines and the points $D$, $E$, $F$ exist.
+
+<Theorem kind="theorem" label="thm:cevaconv" title="Converse of Ceva's Theorem">
+Let $D$, $E$, $F$ be points on the sides $\overline{BC}$, $\overline{CA}$, $\overline{AB}$ of $\triangle ABC$, respectively, different from the vertices. If
+
+$$
+\frac{AF}{FB} \cdot \frac{BD}{DC} \cdot \frac{CE}{EA} = 1,
+$$
+
+then $\overline{AD}$, $\overline{BE}$, $\overline{CF}$ are concurrent.
+</Theorem>
+
+<Proof>
+The cevians $\overline{BE}$ and $\overline{CF}$ intersect at a point $P$ inside the triangle. Let $\overleftrightarrow{AP}$ meet $\overline{BC}$ at $D'$. We show that $D' = D$.
+
+The cevians $\overline{AD'}$, $\overline{BE}$, $\overline{CF}$ are concurrent at $P$, so <Ref to="thm:ceva">Ceva's Theorem</Ref> gives
+
+$$
+\frac{AF}{FB} \cdot \frac{BD'}{D'C} \cdot \frac{CE}{EA} = 1.
+$$
+
+Comparing this with the assumption, $\frac{BD'}{D'C} = \frac{BD}{DC}$. Call this ratio $r$. Since $D$ and $D'$ are both on the segment $\overline{BC}$, we get $BD = \frac{r}{1 + r} \times BC = BD'$, so $D = D'$. Hence $\overline{AD}$ also passes through $P$.
+</Proof>
+
+<Theorem kind="exercise" label="ex:cevause">
+Use Ceva's Theorem or its converse to answer the following.
+
+<div class="alpha-list">
+
+1. Show that the three medians of a triangle are concurrent.
+2. Show that the three (interior) angle bisectors of a triangle are concurrent.
+3. The cevians $\overline{AD}$, $\overline{BE}$, $\overline{CF}$ of $\triangle ABC$ are concurrent, with $AF : FB = 2 : 1$ and $BD : DC = 3 : 4$. Find $CE : EA$.
+
+</div>
+
+*Hint:* For (b), use the <Ref to="thm:bisector">Angle Bisector Theorem</Ref>.
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. If $D$, $E$, $F$ are the midpoints of the sides, then all three ratios are $1$, so their product is $1$, and the <Ref to="thm:cevaconv">converse of Ceva's Theorem</Ref> applies.
+2. Let $\overline{AD}$, $\overline{BE}$, $\overline{CF}$ be the angle bisectors. By the <Ref to="thm:bisector">Angle Bisector Theorem</Ref>,
+
+   $$
+   \frac{AF}{FB} \cdot \frac{BD}{DC} \cdot \frac{CE}{EA} = \frac{CA}{BC} \cdot \frac{AB}{CA} \cdot \frac{BC}{AB} = 1,
+   $$
+
+   and the converse of Ceva's Theorem applies.
+3. By <Ref to="thm:ceva">Ceva's Theorem</Ref>, $\frac{2}{1} \cdot \frac{3}{4} \cdot \frac{CE}{EA} = 1$, so $CE : EA = 2 : 3$.
+
+</div>
+</Solution>
+
+## Menelaus's Theorem
+
+Ceva's Theorem is about three lines passing through one point. Menelaus's Theorem is about three points lying on one line.
+
+<Theorem kind="theorem" label="thm:menelaus" title="Menelaus's Theorem">
+Let $ABC$ be a triangle. Suppose a line that does not pass through any vertex meets the lines $\overleftrightarrow{BC}$, $\overleftrightarrow{CA}$, $\overleftrightarrow{AB}$ at $D$, $E$, $F$, respectively. Then
+
+$$
+\frac{AF}{FB} \cdot \frac{BD}{DC} \cdot \frac{CE}{EA} = 1.
+$$
+
+<figure class="figure">
+  <Diagram name="geometry/area-method/menelaus" bounds="-154,-84,139,134" alt="Triangle ABC and a line that meets side AB at F, side CA at E, and the extension of BC beyond C at D. The segments AD and BE are dashed." />
+</figure>
+</Theorem>
+
+<Proof>
+Two side lines meet only at a vertex, and the given line passes through no vertex, so $D$, $E$, $F$ are distinct. In particular, $\overleftrightarrow{DE}$ is the given line, and none of $A$, $B$, $C$ is on it. Consider the three triangles $ADE$, $BDE$, $CDE$ with the common side $\overline{DE}$.
+
+The line $\overleftrightarrow{AB}$ meets $\overleftrightarrow{DE}$ at $F$, the line $\overleftrightarrow{BC}$ meets it at $D$, and the line $\overleftrightarrow{CA}$ meets it at $E$. By <Ref to="prop:side" />,
+
+$$
+\frac{AF}{FB} = \frac{[ADE]}{[BDE]}, \qquad
+\frac{BD}{DC} = \frac{[BDE]}{[CDE]}, \qquad
+\frac{CE}{EA} = \frac{[CDE]}{[ADE]}.
+$$
+
+Multiplying the three equations, all the areas cancel, and the product is $1$.
+</Proof>
+
+The converse requires some care. For example, if $D$, $E$, $F$ are the midpoints of the three sides, then the product is $1$, but $D$, $E$, $F$ are certainly not collinear (instead, the cevians are concurrent). To tell the two situations apart, we count how many of the points are on the sides themselves and how many are on their extensions.
+
+A line that does not pass through any vertex divides the plane into two half-planes. If all three vertices are in the same half-plane, the line meets none of the three sides. Otherwise, one vertex is separated from the other two, and the line meets exactly two sides. So a line through no vertex meets *exactly two or none* of the three sides.
+
+<Theorem kind="theorem" label="thm:menelausconv" title="Converse of Menelaus's Theorem">
+Let $D$, $E$, $F$ be points on the lines $\overleftrightarrow{BC}$, $\overleftrightarrow{CA}$, $\overleftrightarrow{AB}$, respectively, different from the vertices of $\triangle ABC$. Suppose that either exactly two or none of $D$, $E$, $F$ are on the sides of the triangle, and the rest are on the extensions. If
+
+$$
+\frac{AF}{FB} \cdot \frac{BD}{DC} \cdot \frac{CE}{EA} = 1,
+$$
+
+then $D$, $E$, $F$ are collinear.
+</Theorem>
+
+<Proof>
+At least one of the points is on an extension. By relabeling, we may assume it is $D$. Then $E$ and $F$ are either both on the sides or both on the extensions. Note that $BD \neq DC$, since the only point of $\overleftrightarrow{BC}$ equidistant from $B$ and $C$ is the midpoint of $\overline{BC}$.
+
+*Step 1: $\overleftrightarrow{EF}$ passes through no vertex.* If it passed through $A$ or $B$, then it would contain two points of $\overleftrightarrow{AB}$ and hence be equal to it, so $E$ would be on both $\overleftrightarrow{AB}$ and $\overleftrightarrow{CA}$, forcing $E = A$. The same argument with $\overleftrightarrow{CA}$ rules out $C$.
+
+*Step 2: $\overleftrightarrow{EF}$ is not parallel to $\overleftrightarrow{BC}$.* Suppose it were. Then $B$ and $C$ would have the same distance to $\overleftrightarrow{EF}$, so $[BEF] = [CEF]$. By <Ref to="prop:height" />,
+
+$$
+\frac{AF}{FB} = \frac{[AEF]}{[BEF]} = \frac{[AEF]}{[CEF]} = \frac{EA}{CE}.
+$$
+
+The assumption would then become $\frac{BD}{DC} = 1$, which is impossible.
+
+*Step 3: $D$ is on $\overleftrightarrow{EF}$.* By Step 2, $\overleftrightarrow{EF}$ meets $\overleftrightarrow{BC}$ at some point $D'$, and <Ref to="thm:menelaus">Menelaus's Theorem</Ref> gives
+
+$$
+\frac{AF}{FB} \cdot \frac{BD'}{D'C} \cdot \frac{CE}{EA} = 1, \qquad \text{so} \qquad \frac{BD'}{D'C} = \frac{BD}{DC}.
+$$
+
+Call this ratio $r$; we know that $r \neq 1$. Since $\overleftrightarrow{EF}$ meets exactly two or none of the sides, and $E$ and $F$ are both on the sides or both on the extensions, $D'$ must be on an extension of $\overline{BC}$, just like $D$. If $r > 1$, then $D$ and $D'$ are both beyond $C$, at distance $\frac{1}{r - 1} \times BC$ from $C$. If $r < 1$, then they are both beyond $B$, at distance $\frac{r}{1 - r} \times BC$ from $B$. In either case $D = D'$, so $D$ is on $\overleftrightarrow{EF}$.
+</Proof>
+
+**<Ref to="ex:worked" /> revisited.** Menelaus's Theorem is useful for finding the ratio in which a cevian is divided. In <Ref to="ex:worked" />, apply it to $\triangle ADC$ and the line through $B$, $X$, $E$, which meets $\overleftrightarrow{AD}$ at $X$, $\overleftrightarrow{DC}$ at $B$, and $\overleftrightarrow{CA}$ at $E$:
+
+$$
+\frac{AX}{XD} \cdot \frac{DB}{BC} \cdot \frac{CE}{EA} = 1 \;\Rightarrow\; \frac{AX}{XD} \cdot \frac{1}{2} \cdot \frac{1}{2} = 1 \;\Rightarrow\; \frac{AX}{XD} = 4.
+$$
+
+Hence $[ABX] = \frac{4}{5} [ABD] = \frac{4}{5} \times \frac{1}{2} [ABC] = \frac{2}{5} [ABC]$, as before.
+
+<Theorem kind="exercise" label="ex:menelaususe">
+In $\triangle ABC$, let $D$ be the point on $\overline{BC}$ with $BD : DC = 1 : 2$, and let $E$ be the point on $\overline{CA}$ with $AE : EC = 3 : 1$. Let $X$ be the intersection of $\overline{AD}$ and $\overline{BE}$.
+
+<div class="alpha-list">
+
+1. Find $AX : XD$.
+2. Find $BX : XE$.
+
+</div>
+
+*Hint:* For (a), use $\triangle ADC$ and the line $\overleftrightarrow{BE}$. Which triangle and line should you use for (b)?
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. <Ref to="thm:menelaus">Menelaus's Theorem</Ref> for $\triangle ADC$ and the line through $B$, $X$, $E$ gives $\frac{AX}{XD} \cdot \frac{DB}{BC} \cdot \frac{CE}{EA} = \frac{AX}{XD} \cdot \frac{1}{3} \cdot \frac{1}{3} = 1$, so $AX : XD = 9 : 1$.
+2. Menelaus's Theorem for $\triangle BEC$ and the line through $A$, $X$, $D$ gives $\frac{BX}{XE} \cdot \frac{EA}{AC} \cdot \frac{CD}{DB} = \frac{BX}{XE} \cdot \frac{3}{4} \cdot \frac{2}{1} = 1$, so $BX : XE = 2 : 3$.
+
+</div>
+</Solution>
+
+**Remark (Signed Ratios).** This remark is beyond the scope of the AMC. The two theorems have the same product, and only the positions of the points tell them apart. Signed segments build the positions into the formula. Fix an orientation on a line, and let $\sseg{A}{B}$ be the length $AB$ with a plus sign if $B$ is in the positive direction from $A$, and a minus sign otherwise. The ratio $\frac{\sseg{A}{F}}{\sseg{F}{B}}$ does not depend on the orientation; it is positive if $F$ is between $A$ and $B$, and negative if $F$ is on an extension of $\overline{AB}$. For points $D$, $E$, $F$ on the lines $\overleftrightarrow{BC}$, $\overleftrightarrow{CA}$, $\overleftrightarrow{AB}$, different from the vertices, the theorems and their converses become:
+
+- *(Ceva)* The lines $\overleftrightarrow{AD}$, $\overleftrightarrow{BE}$, $\overleftrightarrow{CF}$ are concurrent or all parallel if and only if
+
+  $$
+  \frac{\sseg{A}{F}}{\sseg{F}{B}} \cdot \frac{\sseg{B}{D}}{\sseg{D}{C}} \cdot \frac{\sseg{C}{E}}{\sseg{E}{A}} = 1.
+  $$
+
+- *(Menelaus)* The points $D$, $E$, $F$ are collinear if and only if
+
+  $$
+  \frac{\sseg{A}{F}}{\sseg{F}{B}} \cdot \frac{\sseg{B}{D}}{\sseg{D}{C}} \cdot \frac{\sseg{C}{E}}{\sseg{E}{A}} = -1.
+  $$
+
+## Practice Problems
+
+1. <AmcRef year={2004} contest="AMC 10B" problem={18} />
+2. <AmcRef year={2013} contest="AMC 10B" problem={16} />
+3. <AmcRef year={1980} contest="AHSME" problem={21} />
+4. <AmcRef year={2019} contest="AMC 8" problem={24} />
+5. <AmcRef year={2018} contest="AMC 10A" problem={24} />
+6. <AmcRef year={1985} contest="AIME" problem={6} /> (challenge)
+
+### Solutions
+
+<Solution title="Problem 1">
+**(E) $\frac{7}{16}$.** We remove the three corner triangles from $\triangle ACE$. The remaining lengths are $BC = 9$, $DE = 12$, and $FA = 15$. Each corner triangle shares an angle with $\triangle ACE$, so by the <Ref to="prop:angle">Common Angle proposition</Ref>,
+
+$$
+\frac{[ABF]}{[ACE]} = \frac{3 \times 15}{12 \times 20} = \frac{3}{16}, \qquad
+\frac{[CDB]}{[ACE]} = \frac{4 \times 9}{16 \times 12} = \frac{3}{16}, \qquad
+\frac{[EFD]}{[ACE]} = \frac{5 \times 12}{20 \times 16} = \frac{3}{16}.
+$$
+
+Hence $\frac{[BDF]}{[ACE]} = 1 - 3 \times \frac{3}{16} = \frac{7}{16}$. The right angle is not needed.
+</Solution>
+
+<Solution title="Problem 2">
+**(B) 13.5.** First we find $AP$ and $CP$. The triangles $CAD$ and $EAD$ have the common side $\overline{AD}$, and $\overleftrightarrow{CE}$ meets $\overleftrightarrow{AD}$ at $P$. Since $D$ and $E$ are midpoints, $[CAD] = \frac{1}{2} [ABC]$ and $[EAD] = \frac{1}{2} [BAD] = \frac{1}{4} [ABC]$. By the <Ref to="prop:side">Common Side proposition</Ref>,
+
+$$
+\frac{CP}{EP} = \frac{[CAD]}{[EAD]} = 2,
+$$
+
+so $CP = 3$. In the same way, $AP = 2PD = 4$. Since $1.5^2 + 2^2 = 2.5^2$, the angle $\angle DPE$ is $90^\circ$, so the diagonals of $AEDC$ are perpendicular and divide it into four right triangles:
+
+$$
+[AEDC] = \frac{1}{2} \left( 4 \times 1.5 + 1.5 \times 2 + 2 \times 3 + 3 \times 4 \right) = \frac{27}{2} = 13.5.
+$$
+</Solution>
+
+<Solution title="Problem 3">
+**(A) $\frac{1}{5}$.** Let $x = [BDF]$. Since $DC = 2BD$, we have $[CDF] = 2x$, so $[CBF] = 3x$. The triangles $ABF$ and $CBF$ have the common side $\overline{BF}$, and $E$ is the midpoint of $\overline{AC}$, so $[ABF] = [CBF] = 3x$. Hence $[ABD] = 3x + x = 4x$, and $[ABC] = 3[ABD] = 12x$. Now $[BCE] = \frac{1}{2} [ABC] = 6x$, so $[FDCE] = 6x - x = 5x$. The ratio is $\frac{1}{5}$. The given angle is not needed.
+</Solution>
+
+<Solution title="Problem 4">
+**(B) 30.** By common heights, $[ABD] = \frac{1}{3} \times 360 = 120$ and $[CBD] = 240$. Since $E$ is the midpoint of $\overline{BD}$, we get $[ABE] = [ADE] = 60$ and $[CBE] = [CDE] = 120$. The triangles $BAE$ and $CAE$ have the common side $\overline{AE}$, and $\overleftrightarrow{AE}$ meets $\overleftrightarrow{BC}$ at $F$, so
+
+$$
+\frac{BF}{CF} = \frac{[BAE]}{[CAE]} = \frac{60}{60 + 120} = \frac{1}{3}.
+$$
+
+Therefore $[EBF] = \frac{BF}{BC} \times [EBC] = \frac{1}{4} \times 120 = 30$.
+</Solution>
+
+<Solution title="Problem 5">
+**(D) 75.** By the <Ref to="thm:bisector">Angle Bisector Theorem</Ref> in $\triangle ABC$, $BG : GC = 50 : 10 = 5 : 1$, so $[ABG] = \frac{5}{6} \times 120 = 100$. By the <Ref to="prop:angle">Common Angle proposition</Ref>, $[ADE] = \frac{1}{2} \times \frac{1}{2} \times 120 = 30$. By the Angle Bisector Theorem in $\triangle ADE$, $DF : FE = 25 : 5 = 5 : 1$, so $[ADF] = \frac{5}{6} \times 30 = 25$. Therefore $[FDBG] = [ABG] - [ADF] = 100 - 25 = 75$.
+
+**Remark.** It is quicker to notice that $\triangle ADF \sim \triangle ABG$ with ratio $1 : 2$, so that $[FDBG] = \frac{3}{4} [ABG] = 75$.
+</Solution>
+
+<Solution title="Problem 6">
+**315.** Let $P$ be the common point, and let the lines $\overleftrightarrow{AP}$, $\overleftrightarrow{BP}$, $\overleftrightarrow{CP}$ meet the opposite sides at $D$, $E$, $F$, respectively. The problem gives $[AFP]$, $[BFP]$, $[BDP]$, and $[CEP]$. Let $x = [CDP]$ and $y = [AEP]$ be the other two areas. We compute $\frac{BD}{DC}$ in two ways, by a common height and by the common side $\overline{AP}$:
+
+$$
+\frac{35}{x} = \frac{BD}{DC} = \frac{[ABP]}{[ACP]} = \frac{70}{y + 84} \;\Rightarrow\; y + 84 = 2x.
+$$
+
+Similarly, for $\frac{AF}{FB}$ with the common side $\overline{CP}$,
+
+$$
+\frac{40}{30} = \frac{AF}{FB} = \frac{[ACP]}{[BCP]} = \frac{y + 84}{x + 35} = \frac{2x}{x + 35} \;\Rightarrow\; x = 70.
+$$
+
+Then $y = 2 \times 70 - 84 = 56$, and
+
+$$
+[ABC] = 40 + 30 + 35 + 70 + 84 + 56 = 315.
+$$
+</Solution>

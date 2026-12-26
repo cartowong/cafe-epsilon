@@ -1,11 +1,12 @@
 # Café Epsilon — Handoff Document
 
-**Date:** 2026-11-29
+**Date:** 2026-12-25
 **Branch:** `main`
 
 ## Current State
 
 - **Status:** The Astro site is scaffolded: the layout, the components, light and dark mode, and the theorem numbering and cross-reference plugin. **Divisibility** is converted (`src/content/notes/number-theory/01-divisibility.mdx`): numbering 1–39 follows the `.tex` source, and the figure is `public/images/number-theory/linear-diophantine.svg`. It still needs a side-by-side check against its PDF. **Congruence** is converted (`src/content/notes/number-theory/02-congruence.mdx`): numbering 1–21 follows the `.tex` source, and every "see the Divisibility note" is a `<Ref note="divisibility" …>` to the specific result. Practice problem 4 is 2017 AMC 10B #23 (also 12B #19), so it's an `AmcRef` citation; the other four practice problems are kept in full. It also still needs a side-by-side check against its PDF. **Fermat's Little Theorem** (`03-fermat-little-theorem.mdx`, numbers 1–14) and **Euler's Theorem** (`04-euler-theorem.mdx`, `firstNumber: 15`, numbers 15–30) are converted from `euler.tex`, split as in the SPEC. The PDF's seven practice problems are split by topic and renumbered on each page: 1, 4 and 7 go to Fermat; 2, 3, 5 and 6 go to Euler. The AMC 8, AMC 10A and AIME problems are `AmcRef` citations. Both pages still need a side-by-side check against `euler.pdf`. All four Number Theory notes are now on the site.
+- **Geometry:** **Area Method** (`src/content/notes/geometry/01-area-method.mdx`, numbers 1–17, from `Geometry/01_AreaMethod/areaMethod.tex`) is the first note, with 12 Euclid Sketchpad diagrams. All nine AMC, AHSME and AIME problems are `AmcRef` citations. The figures of 2006 AMC 10B #23 and 1985 AIME #6 are left out, and those two solutions are reworded so they don't restate the problem. Still to do: click its nine AoPS links in a browser.
 - **Images:** the asset list is `docs/ASSETS.md`, and the image prompts are `docs/ASSET_PROMPTS.md`. Done so far:
   - Logo mark (`src/assets/brand/logo-mark.svg` and `logo-mark-color.svg`)
   - Wordmark (`src/assets/brand/wordmark.svg` and `wordmark-dark.svg`): the colour mark, then "Café Epsilon" in EB Garamond Medium (SIL OFL), with the letters turned into outlined paths. The text baseline sits on the saucer line. viewBox ≈ 4.65:1.
@@ -51,9 +52,37 @@ Conventions from the Divisibility conversion:
 - **Lettered lists** ((a), (b), …): wrap a normal Markdown numbered list in `<div class="alpha-list">`, with blank lines inside the div.
 - **Tables:** Markdown tables, styled like booktabs.
 - **Figures:** `<figure class="figure"><img src={siteUrl('images/<area>/<name>.svg')} … /><figcaption>…</figcaption></figure>`, with `import { url as siteUrl } from '../../../url';` at the top of the file. Don't call the import `url`, because MDX already exports a `url`. The image sits on a cream panel, so black-on-transparent figures also work in dark mode.
+- **Euclid Sketchpad diagrams:** see "Euclid Sketchpad diagrams" below.
 - **Math in a heading or a Theorem `title`:** use the italic Unicode letter (𝑝, U+1D45D) instead of `$p$`. A Theorem title is plain text, and math in a heading shows up three times in the table of contents.
 - **"Answers"/"Solution." paragraphs** after an exercise or example go in `<Solution>`. Each practice problem gets its own `<Solution title="Problem N">`.
 - **AMC problems:** the Theorem block holds only the `<AmcRef>`, plus a hint in my own words when the PDF has one. The hint doesn't repeat the problem's numbers.
+
+### Euclid Sketchpad diagrams
+
+Geometry diagrams are drawn in the browser by euclid-sketchpad-js, as static pictures. To add one:
+
+1. Save the diagram from Euclid Sketchpad 3.x as `.json`, next to the TeX note (e.g. `Geometry/01_AreaMethod/diagrams/ceva.json`).
+2. Copy it to `src/assets/diagrams/<area>/<note>/`. The site uses this copy, so copy it again after every change to the original. Don't copy diagrams that redraw a competition problem's figure.
+3. Put it in the note. No import is needed:
+
+   ```mdx
+   <figure class="figure">
+     <Diagram name="geometry/area-method/ceva" bounds="-154,-94,154,124" alt="Triangle ABC with D on BC, …" />
+   </figure>
+   ```
+
+- **`name`:** the path under `src/assets/diagrams/`, without `.json`. An unknown name fails the build.
+- **`bounds`:** the visible frame, `minX,minY,maxX,maxY` in diagram units (the coordinates in the `.json`). Take the smallest and largest coordinates of the visible points and add about 24 on each side. This is required because the library's automatic frame ignores labels and cuts them off.
+- **`alt`:** a description for screen readers.
+- **Size:** 1.2 px per diagram unit (`SCALE` in `Diagram.astro`), smaller on narrow screens. Labels, points and lines keep their pixel size.
+- **Captions:** an optional `<figcaption>` after the `<Diagram>`.
+- **Side by side:** put the figures in `<div class="figure-grid">`: two columns, or one on a phone. Don't write "left" or "top row" in the text.
+
+How it works: `src/components/Diagram.astro` inlines the `.json` in a `<euclid-diagram>` element, reserves its space so the text doesn't jump, and loads the library only on pages with a diagram. The cream panel (`.diagram` in `global.css`) keeps the black lines readable in dark mode. The library can also make diagrams draggable (its `interactive` attribute), but `Diagram.astro` doesn't offer that yet.
+
+The library is a copy in `src/vendor/euclid-sketchpad-js/`, because it isn't on npm yet. The README there says how to update it.
+
+### Plugins and macros
 
 KaTeX macros are in `src/katex-macros.mjs`. `src/plugins/rehype-math-punctuation.mjs` runs after KaTeX and keeps inline math together with the punctuation touching it, so a line never starts with a stray "," or ".)". It moves that punctuation inside the formula's HTML (Chrome breaks after KaTeX's inline-block boxes whatever `white-space` says), with a hidden copy for screen readers. Numbering and references are handled by `src/plugins/remark-theorems.mjs` (with `note-index.mjs` for links between notes). Every internal URL goes through `url()` in `src/url.ts`, so a base path would be included if one is ever set. The site is served at the root of `cafeepsilon.org`, so there is none now.
 
@@ -66,10 +95,12 @@ astro.config.mjs              # remark-math + rehype-katex, KaTeX macros, site/b
 src/areas.ts                  # the four areas; adding an area or topic needs no code changes
 src/content.config.ts         # "notes" collection: title, area, order, summary
 src/content/notes/<area>/NN-<slug>.mdx
-src/components/               # Theorem, Proof, Solution (collapsible), AmcRef (AoPS link)
+src/components/               # Theorem, Proof, Solution (collapsible), AmcRef (AoPS link), Diagram
 src/layouts/Base.astro        # header, area navigation, footer with the MAA copyright note
 src/pages/index.astro, [area]/index.astro, [area]/[slug].astro
-public/images/<area>/         # figures used in the notes
+src/assets/diagrams/<area>/<note>/  # Euclid Sketchpad .json files, drawn by <Diagram>
+src/vendor/euclid-sketchpad-js/     # the library that draws them (a copy)
+public/images/<area>/         # other figures used in the notes
 public/                       # favicon.svg, favicon.ico, apple-touch-icon.png, og-image.png
 src/assets/                   # brand, areas, icons, textures; optimized by astro:assets (see docs/ASSETS.md)
 .github/workflows/deploy.yml  # withastro/action → GitHub Pages
@@ -98,6 +129,7 @@ Verification:
 - **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
 - **Cross-note `<Ref>` in `npm run dev`:** a page doesn't re-render when the note it links to changes, so its numbers can be stale until the page is edited or the server restarts. Production builds are always correct. The index of notes is built by `src/plugins/note-index.mjs`, which numbers each file with the same code as the page itself.
 - **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
+- **Diagrams need JavaScript:** without it, the panel is empty. euclid-sketchpad-js has been checked in Chrome only.
 - **Area blurbs** in `src/areas.ts` are placeholder wording.
 - **Live at https://cafeepsilon.org** since 2026-11-29. The repo `github.com/cartowong/cafe-epsilon` is public, so everything committed is published. Commits use `6070356+cartowong@users.noreply.github.com`.
   - **Pages:** Source is "GitHub Actions", with custom domain `cafeepsilon.org` and Enforce HTTPS on. Every push to `main` deploys.

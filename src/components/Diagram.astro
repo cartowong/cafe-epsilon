@@ -1,0 +1,36 @@
+---
+// A static Euclid Sketchpad diagram, drawn in the browser by <euclid-diagram> (src/vendor/euclid-sketchpad-js).
+//
+//   <Diagram name="geometry/area-method/ceva" bounds="-154,-94,154,124" alt="…" />
+//
+// The file is src/assets/diagrams/<name>.json, inlined into the page so there is nothing more to fetch.
+const files = import.meta.glob<string>('../assets/diagrams/**/*.json', { eager: true, query: '?raw', import: 'default' });
+
+// CSS pixels per diagram unit. Labels, points and lines keep their pixel size, whatever the scale.
+const SCALE = 1.2;
+
+interface Props {
+  name: string;
+  /** "minX,minY,maxX,maxY" in diagram units. The automatic frame ignores labels and cuts them off, so leave ~24 around the points. */
+  bounds: string;
+  alt: string;
+}
+const { name, bounds, alt } = Astro.props;
+
+const json = files[`../assets/diagrams/${name}.json`];
+if (!json) throw new Error(`Unknown diagram "${name}": there is no src/assets/diagrams/${name}.json`);
+const [minX, minY, maxX, maxY] = bounds.split(',').map(Number);
+const width = Math.round((maxX - minX) * SCALE);
+if (!(width > 0 && maxY > minY)) throw new Error(`Diagram "${name}" has bad bounds "${bounds}"`);
+
+// Reserves the space, so the text doesn't jump when the script draws the picture.
+const style = `max-width: ${width}px; aspect-ratio: ${maxX - minX} / ${maxY - minY}`;
+const inline = JSON.stringify(JSON.parse(json)).replaceAll('<', '\\u003c');
+---
+<div class="diagram">
+  <euclid-diagram width={width} bounds={bounds} alt={alt} style={style}><script is:inline type="application/json" set:html={inline} /></euclid-diagram>
+</div>
+
+<script>
+  import '../vendor/euclid-sketchpad-js/euclid-sketchpad.js';
+</script>

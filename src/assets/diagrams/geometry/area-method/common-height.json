@@ -1,0 +1,170 @@
+{
+  "appName": "EuclidSketchpad",
+  "version": "3.0.0",
+  "objects": [
+    {
+      "id": 0,
+      "type": "FreePoint",
+      "x": -170.0,
+      "y": -70.0
+    },
+    {
+      "id": 1,
+      "type": "FreePoint",
+      "x": 170.0,
+      "y": -70.0
+    },
+    {
+      "id": 2,
+      "type": "Line",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        2
+      ],
+      "t": 0.09
+    },
+    {
+      "id": 4,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        2
+      ],
+      "t": 0.35
+    },
+    {
+      "id": 5,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        2
+      ],
+      "t": 0.55
+    },
+    {
+      "id": 6,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        2
+      ],
+      "t": 0.92
+    },
+    {
+      "id": 7,
+      "type": "FreePoint",
+      "x": -20.0,
+      "y": 80.0
+    },
+    {
+      "id": 8,
+      "type": "Segment",
+      "parentIds": [
+        7,
+        3
+      ]
+    },
+    {
+      "id": 9,
+      "type": "Segment",
+      "parentIds": [
+        7,
+        4
+      ]
+    },
+    {
+      "id": 10,
+      "type": "Segment",
+      "parentIds": [
+        7,
+        5
+      ]
+    },
+    {
+      "id": 11,
+      "type": "Segment",
+      "parentIds": [
+        7,
+        6
+      ]
+    },
+    {
+      "id": 12,
+      "type": "Region",
+      "pointIds": [
+        7,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "id": 13,
+      "type": "Region",
+      "pointIds": [
+        7,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "metadata": {
+    "0": {
+      "visible": false
+    },
+    "1": {
+      "visible": false
+    },
+    "2": {},
+    "3": {
+      "label": "A",
+      "labelVisible": true,
+      "labelOffsetX": -4.1,
+      "labelOffsetY": -10.5
+    },
+    "4": {
+      "label": "B",
+      "labelVisible": true,
+      "labelOffsetX": -4.1,
+      "labelOffsetY": -10.5
+    },
+    "5": {
+      "label": "X",
+      "labelVisible": true,
+      "labelOffsetX": -4.1,
+      "labelOffsetY": -10.5
+    },
+    "6": {
+      "label": "Y",
+      "labelVisible": true,
+      "labelOffsetX": -4.1,
+      "labelOffsetY": -10.5
+    },
+    "7": {
+      "label": "P",
+      "labelVisible": true,
+      "labelOffsetX": -4.1,
+      "labelOffsetY": 17.5
+    },
+    "8": {},
+    "9": {},
+    "10": {},
+    "11": {},
+    "12": {
+      "color": "yellow"
+    },
+    "13": {
+      "color": "purple"
+    }
+  },
+  "viewport": {
+    "scale": 1.0,
+    "translateX": 0.0,
+    "translateY": 0.0
+  }
+}

@@ -6,4 +6,5 @@ export const katexMacros = {
   '\\vp': '\\nu_p',
   '\\lcm': '\\operatorname{lcm}',
   '\\ord': '\\operatorname{ord}',
+  '\\sseg': '\\vec{#1 #2}', // signed length from #1 to #2
 };

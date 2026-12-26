@@ -16,6 +16,16 @@ const link = (path: string, text: string) => `<a href="${url(path)}">${text}</a>
 
 export const updates: Update[] = [
   {
+    date: '2026-12-25',
+    title: 'Area Method',
+    href: 'geometry/area-method/',
+    html:
+      'The first Geometry note: turning ratios of lengths into ratios of areas and back. It proves the ' +
+      `${link('geometry/area-method/#angle-bisector-theorem', 'Angle Bisector Theorem')}, ` +
+      `${link('geometry/area-method/#cevas-theorem', 'Ceva’s Theorem')} and ` +
+      `${link('geometry/area-method/#menelauss-theorem', 'Menelaus’s Theorem')}.`,
+  },
+  {
     date: '2026-12-06',
     title: 'Divisibility',
     href: 'number-theory/divisibility/',

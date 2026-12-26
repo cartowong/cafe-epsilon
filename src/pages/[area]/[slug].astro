@@ -5,6 +5,7 @@ import Theorem from '../../components/Theorem.astro';
 import Proof from '../../components/Proof.astro';
 import Solution from '../../components/Solution.astro';
 import AmcRef from '../../components/AmcRef.astro';
+import Diagram from '../../components/Diagram.astro';
 import TocIcon from '../../assets/icons/toc.svg';
 import ArrowLeft from '../../assets/icons/arrow-left.svg';
 import ArrowRight from '../../assets/icons/arrow-right.svg';
@@ -46,7 +47,7 @@ const href = (n: Note) => url(`${n.data.area}/${noteSlug(n)}/`);
           <ul>{toc.map((h) => <li class={`depth-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
         </details>
       )}
-      <Content components={{ Theorem, Proof, Solution, AmcRef }} />
+      <Content components={{ Theorem, Proof, Solution, AmcRef, Diagram }} />
       <nav class="pager" aria-label="Topics">
         {prev && <a class="prev" href={href(prev)}><ArrowLeft class="icon" aria-hidden="true" />{prev.data.title}</a>}
         {next && <a class="next" href={href(next)}>{next.data.title}<ArrowRight class="icon" aria-hidden="true" /></a>}
