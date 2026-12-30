@@ -1,0 +1,672 @@
+{
+    "appName": "EuclidSketchpad",
+    "version": "3.0.0",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": -40.0,
+            "y": 110.0
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": -120.0,
+            "y": -60.0
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "x": 120.0,
+            "y": -60.0
+        },
+        {
+            "id": 3,
+            "type": "Segment",
+            "parentIds": [
+                1,
+                2
+            ]
+        },
+        {
+            "id": 4,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 5,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 6,
+            "type": "Line",
+            "parentIds": [
+                1,
+                2
+            ]
+        },
+        {
+            "id": 7,
+            "type": "Line",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 8,
+            "type": "Line",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 9,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                0,
+                6
+            ]
+        },
+        {
+            "id": 10,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                1,
+                7
+            ]
+        },
+        {
+            "id": 11,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                2,
+                8
+            ]
+        },
+        {
+            "id": 12,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                9,
+                6
+            ]
+        },
+        {
+            "id": 13,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                10,
+                7
+            ]
+        },
+        {
+            "id": 14,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                11,
+                8
+            ]
+        },
+        {
+            "id": 15,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                9,
+                10
+            ]
+        },
+        {
+            "id": 19,
+            "type": "Segment",
+            "parentIds": [
+                12,
+                2
+            ]
+        },
+        {
+            "id": 20,
+            "type": "FreePointOnSegment",
+            "parentIds": [
+                19
+            ],
+            "t": 0.05
+        },
+        {
+            "id": 21,
+            "type": "Circle",
+            "parentIds": [
+                12,
+                20
+            ]
+        },
+        {
+            "id": 22,
+            "type": "Ray",
+            "parentIds": [
+                12,
+                0
+            ]
+        },
+        {
+            "id": 23,
+            "type": "LinearCircleIntersection",
+            "parentIds": [
+                22,
+                21
+            ],
+            "sign": 1
+        },
+        {
+            "id": 24,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                20,
+                19
+            ]
+        },
+        {
+            "id": 25,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                23,
+                22
+            ]
+        },
+        {
+            "id": 26,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                24,
+                25
+            ]
+        },
+        {
+            "id": 27,
+            "type": "Segment",
+            "parentIds": [
+                20,
+                26
+            ]
+        },
+        {
+            "id": 28,
+            "type": "Segment",
+            "parentIds": [
+                26,
+                23
+            ]
+        },
+        {
+            "id": 29,
+            "type": "Segment",
+            "parentIds": [
+                13,
+                0
+            ]
+        },
+        {
+            "id": 30,
+            "type": "FreePointOnSegment",
+            "parentIds": [
+                29
+            ],
+            "t": 0.116
+        },
+        {
+            "id": 31,
+            "type": "Circle",
+            "parentIds": [
+                13,
+                30
+            ]
+        },
+        {
+            "id": 32,
+            "type": "Ray",
+            "parentIds": [
+                13,
+                1
+            ]
+        },
+        {
+            "id": 33,
+            "type": "LinearCircleIntersection",
+            "parentIds": [
+                32,
+                31
+            ],
+            "sign": 1
+        },
+        {
+            "id": 34,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                30,
+                29
+            ]
+        },
+        {
+            "id": 35,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                33,
+                32
+            ]
+        },
+        {
+            "id": 36,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                34,
+                35
+            ]
+        },
+        {
+            "id": 37,
+            "type": "Segment",
+            "parentIds": [
+                30,
+                36
+            ]
+        },
+        {
+            "id": 38,
+            "type": "Segment",
+            "parentIds": [
+                36,
+                33
+            ]
+        },
+        {
+            "id": 39,
+            "type": "Segment",
+            "parentIds": [
+                14,
+                0
+            ]
+        },
+        {
+            "id": 40,
+            "type": "FreePointOnSegment",
+            "parentIds": [
+                39
+            ],
+            "t": 0.0934
+        },
+        {
+            "id": 41,
+            "type": "Circle",
+            "parentIds": [
+                14,
+                40
+            ]
+        },
+        {
+            "id": 42,
+            "type": "Ray",
+            "parentIds": [
+                14,
+                2
+            ]
+        },
+        {
+            "id": 43,
+            "type": "LinearCircleIntersection",
+            "parentIds": [
+                42,
+                41
+            ],
+            "sign": 1
+        },
+        {
+            "id": 44,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                40,
+                39
+            ]
+        },
+        {
+            "id": 45,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                43,
+                42
+            ]
+        },
+        {
+            "id": 46,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                44,
+                45
+            ]
+        },
+        {
+            "id": 47,
+            "type": "Segment",
+            "parentIds": [
+                40,
+                46
+            ]
+        },
+        {
+            "id": 48,
+            "type": "Segment",
+            "parentIds": [
+                46,
+                43
+            ]
+        },
+        {
+            "id": 49,
+            "type": "Midpoint",
+            "parentIds": [
+                1,
+                2
+            ]
+        },
+        {
+            "id": 50,
+            "type": "Midpoint",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 51,
+            "type": "Midpoint",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 52,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                12
+            ]
+        },
+        {
+            "id": 53,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                15
+            ]
+        },
+        {
+            "id": 54,
+            "type": "Segment",
+            "parentIds": [
+                1,
+                13
+            ]
+        },
+        {
+            "id": 55,
+            "type": "Segment",
+            "parentIds": [
+                1,
+                15
+            ]
+        },
+        {
+            "id": 56,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                14
+            ]
+        },
+        {
+            "id": 57,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                15
+            ]
+        },
+        {
+            "id": 58,
+            "type": "Segment",
+            "parentIds": [
+                49,
+                12
+            ]
+        },
+        {
+            "id": 59,
+            "type": "Segment",
+            "parentIds": [
+                50,
+                13
+            ]
+        },
+        {
+            "id": 60,
+            "type": "Segment",
+            "parentIds": [
+                51,
+                14
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {
+            "label": "A",
+            "labelVisible": true,
+            "labelOffsetX": -4.1,
+            "labelOffsetY": 16.5
+        },
+        "1": {
+            "label": "B",
+            "labelVisible": true,
+            "labelOffsetX": -17.1,
+            "labelOffsetY": 0.5
+        },
+        "2": {
+            "label": "C",
+            "labelVisible": true,
+            "labelOffsetX": 8.9,
+            "labelOffsetY": 0.5
+        },
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {
+            "visible": false
+        },
+        "7": {
+            "visible": false
+        },
+        "8": {
+            "visible": false
+        },
+        "9": {
+            "visible": false
+        },
+        "10": {
+            "visible": false
+        },
+        "11": {
+            "visible": false
+        },
+        "12": {
+            "label": "X",
+            "labelVisible": true,
+            "labelOffsetX": -4.1,
+            "labelOffsetY": -10.5
+        },
+        "13": {
+            "label": "Y",
+            "labelVisible": true,
+            "labelOffsetX": 5.9,
+            "labelOffsetY": 13.5
+        },
+        "14": {
+            "label": "Z",
+            "labelVisible": true,
+            "labelOffsetX": -17.1,
+            "labelOffsetY": 8.5
+        },
+        "15": {
+            "label": "H",
+            "labelVisible": true,
+            "labelOffsetX": 10.9,
+            "labelOffsetY": 6.5
+        },
+        "19": {
+            "visible": false
+        },
+        "20": {
+            "visible": false
+        },
+        "21": {
+            "visible": false
+        },
+        "22": {
+            "visible": false
+        },
+        "23": {
+            "visible": false
+        },
+        "24": {
+            "visible": false
+        },
+        "25": {
+            "visible": false
+        },
+        "26": {
+            "visible": false
+        },
+        "27": {
+            "strokeThickness": "thin"
+        },
+        "28": {
+            "strokeThickness": "thin"
+        },
+        "29": {
+            "visible": false
+        },
+        "30": {
+            "visible": false
+        },
+        "31": {
+            "visible": false
+        },
+        "32": {
+            "visible": false
+        },
+        "33": {
+            "visible": false
+        },
+        "34": {
+            "visible": false
+        },
+        "35": {
+            "visible": false
+        },
+        "36": {
+            "visible": false
+        },
+        "37": {
+            "strokeThickness": "thin"
+        },
+        "38": {
+            "strokeThickness": "thin"
+        },
+        "39": {
+            "visible": false
+        },
+        "40": {
+            "visible": false
+        },
+        "41": {
+            "visible": false
+        },
+        "42": {
+            "visible": false
+        },
+        "43": {
+            "visible": false
+        },
+        "44": {
+            "visible": false
+        },
+        "45": {
+            "visible": false
+        },
+        "46": {
+            "visible": false
+        },
+        "47": {
+            "strokeThickness": "thin"
+        },
+        "48": {
+            "strokeThickness": "thin"
+        },
+        "49": {
+            "visible": false
+        },
+        "50": {
+            "visible": false
+        },
+        "51": {
+            "visible": false
+        },
+        "52": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "53": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "54": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "55": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "56": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "57": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "58": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "59": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "60": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        }
+    },
+    "viewport": {
+        "scale": 1.0,
+        "translateX": 0.0,
+        "translateY": 0.0
+    }
+}

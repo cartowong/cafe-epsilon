@@ -1,0 +1,708 @@
+---
+title: Four Centers of a Triangle
+area: geometry
+order: 2
+summary: The circumcenter, centroid, incenter and orthocenter of a triangle, the standard area formulas, the Euler line and the nine-point circle.
+---
+
+Throughout this note, unless otherwise stated, $ABC$ is a *non-degenerate* triangle: its three vertices are not collinear. We study four special points of the triangle (the circumcenter, the centroid, the incenter, and the orthocenter) and the relations among them.
+
+## Notation
+
+| Symbol | Meaning |
+|:---:|:---|
+| $a$, $b$, $c$ | the side lengths $BC$, $CA$, $AB$, respectively |
+| $s$ | the semi-perimeter, $s = \frac{1}{2}(a + b + c)$ |
+| $[ABC]$ | the area of $\triangle ABC$ |
+| $O$, $R$ | the circumcenter and the circumradius (radius of the circumcircle) |
+| $G$ | the centroid |
+| $I$, $r$ | the incenter and the inradius (radius of the incircle) |
+| $H$ | the orthocenter |
+| $r_a$, $r_b$, $r_c$ | the exradii (radii of the excircles opposite $A$, $B$, $C$) |
+
+We also write $A$, $B$, $C$ for the angles of the triangle at these vertices when there is no confusion, as in $\sin A$. The *excircle* opposite $A$ is the circle tangent to the side $\overline{BC}$ and to the extensions of the other two sides; its center is denoted by $I_a$.
+
+The following symbols will be defined when they are needed: $h_a$, $m_a$, $t_a$ are the lengths of the altitude, the median, and the internal angle bisector from $A$, and $N$ is the nine-point center.
+
+<figure class="figure">
+  <Diagram name="geometry/four-centers/notation" bounds="-150,-308,155,145" alt="Triangle ABC with side lengths a, b, c, its circumcircle with center O and radius R, and its incircle with center I and radius r. Below BC, the dashed excircle opposite A, with center I sub a and radius r sub a, touches BC and the extensions of AB and AC." />
+</figure>
+
+## Circumcenter
+
+The *perpendicular bisector* of a segment is the line perpendicular to the segment through its midpoint. It consists of exactly the points equidistant from the two endpoints.
+
+<Theorem kind="definition" label="def:circumcenter" title="Circumcenter">
+The *circumcenter* $O$ of $\triangle ABC$ is the point equidistant from $A$, $B$, and $C$.
+</Theorem>
+
+The next theorem shows that there is exactly one such point.
+
+<Theorem kind="theorem" label="thm:circumcenter" title="Circumcenter">
+The perpendicular bisectors of the three sides of a triangle are concurrent. Their common point is the circumcenter $O$. The circle centered at $O$ through $A$, $B$, $C$ is called the *circumcircle*, and its radius is $R$.
+
+<figure class="figure">
+  <Diagram interactive name="geometry/four-centers/circumcenter" bounds="-180,-170,180,150" alt="Triangle ABC with the perpendicular bisectors of its three sides, drawn as dashed lines. They meet at O, the center of the circle through A, B and C." />
+</figure>
+</Theorem>
+
+<Proof>
+Since $\overleftrightarrow{AB}$ and $\overleftrightarrow{AC}$ are not parallel, the perpendicular bisectors of $\overline{AB}$ and $\overline{AC}$ are not parallel either, so they meet at exactly one point $O$. Then $OA = OB$ and $OA = OC$. Hence $OB = OC$, so $O$ is also on the perpendicular bisector of $\overline{BC}$.
+
+Conversely, any point equidistant from $A$, $B$, $C$ is on all three perpendicular bisectors, so it must be $O$.
+</Proof>
+
+**Where is $O$?** The proof works for every triangle, but the position of $O$ depends on the largest angle.
+
+- If $\triangle ABC$ is acute, then $O$ is inside the triangle.
+- If $\angle A = 90^\circ$, then $O$ is the midpoint of the hypotenuse $\overline{BC}$.
+- If $\angle A > 90^\circ$, then $O$ is outside the triangle, on the opposite side of $\overleftrightarrow{BC}$ from $A$.
+
+To see this, note that the inscribed angle $\angle A$ is half of the arc $BC$ not containing $A$. This arc is less than, equal to, or greater than a semicircle when $\angle A$ is acute, right, or obtuse, respectively. Correspondingly, $O$ is on the same side of $\overleftrightarrow{BC}$ as $A$, on $\overleftrightarrow{BC}$, or on the opposite side. If all three angles are acute, then $O$ is on the inner side of all three side lines, so it is inside the triangle.
+
+<div class="figure-grid">
+<figure class="figure">
+  <Diagram interactive name="geometry/four-centers/circumcenter-acute" bounds="-140,-135,140,145" alt="An acute triangle ABC in its circumcircle. The circumcenter O is inside the triangle, joined by dashed segments to the midpoints of the sides." />
+  <figcaption>Acute: $O$ is inside</figcaption>
+</figure>
+<figure class="figure">
+  <Diagram interactive name="geometry/four-centers/circumcenter-obtuse" bounds="-140,-195,140,85" alt="A triangle ABC with an obtuse angle at A, in its circumcircle. The circumcenter O is outside the triangle, on the other side of BC from A, joined by dashed segments to the midpoints of the sides." />
+  <figcaption>Obtuse: $O$ is outside</figcaption>
+</figure>
+</div>
+
+<Theorem kind="exercise" label="ex:sines" title="Law of Sines">
+<div class="alpha-list">
+
+1. Show that $a = 2R \sin A$. By symmetry,
+
+   $$
+   \frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R.
+   $$
+
+2. Find the circumradius of the triangle with $AB = 13$, $BC = 14$, $CA = 15$.
+
+</div>
+
+*Hint:* For (a), draw the diameter through $B$. For (b), the altitude from $A$ divides the triangle into two right triangles with integer sides.
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. If $\angle A = 90^\circ$, then $\overline{BC}$ is a diameter, and $a = 2R = 2R \sin A$. Otherwise, let $\overline{BA'}$ be the diameter through $B$. Then $A' \neq C$ and $\angle BCA' = 90^\circ$, so $a = BA' \sin \angle BA'C = 2R \sin \angle BA'C$. The angle $\angle BA'C$ is equal to $\angle A$ if $A$ and $A'$ are on the same side of $\overleftrightarrow{BC}$, and to $180^\circ - \angle A$ if they are on opposite sides. In either case, its sine is $\sin A$.
+2. The altitude from $A$ has length $12$ and divides $\overline{BC}$ into $5 + 9$, since $5^2 + 12^2 = 13^2$ and $9^2 + 12^2 = 15^2$. Hence $\sin B = \frac{12}{13}$, and $R = \frac{b}{2 \sin B} = \frac{15 \times 13}{2 \times 12} = \frac{65}{8}$.
+
+</div>
+</Solution>
+
+## Centroid
+
+<Theorem kind="definition" label="def:median" title="Median">
+A *median* of a triangle is a segment from a vertex to the midpoint of the opposite side.
+</Theorem>
+
+From now on, $D$, $E$, $F$ denote the midpoints of $\overline{BC}$, $\overline{CA}$, $\overline{AB}$, respectively.
+
+<Theorem kind="theorem" label="thm:centroid" title="Centroid">
+The three medians of a triangle are concurrent. Their common point $G$, called the *centroid*, divides each median in the ratio $2 : 1$ from the vertex:
+
+$$
+AG : GD = BG : GE = CG : GF = 2 : 1.
+$$
+
+<figure class="figure">
+  <Diagram interactive name="geometry/four-centers/centroid" bounds="-175,-110,175,150" alt="Triangle ABC with the midpoints D of BC, E of CA and F of AB. The medians AD, BE and CF meet at G. On AD, the segment AG is red and GD is purple; AG is twice as long as GD." />
+</figure>
+</Theorem>
+
+<Proof>
+Let $G$ be the intersection of the medians $\overline{AD}$ and $\overline{BE}$. Since $D$ and $E$ are the midpoints of $\overline{CB}$ and $\overline{CA}$, we have $\overleftrightarrow{DE} \parallel \overleftrightarrow{AB}$ and $DE = \frac{1}{2} AB$. The parallel lines give equal alternate angles, so $\triangle GAB \sim \triangle GDE$ with ratio $2 : 1$. Therefore
+
+$$
+AG : GD = BG : GE = 2 : 1.
+$$
+
+The same argument applied to $\overline{AD}$ and $\overline{CF}$ shows that $\overline{CF}$ meets $\overline{AD}$ at a point which also divides $\overline{AD}$ in the ratio $2 : 1$ from $A$. There is only one such point, namely $G$. Hence $\overline{CF}$ passes through $G$, and $CG : GF = 2 : 1$.
+</Proof>
+
+**The centroid as an average.** In coordinates (or vectors), $D = \frac{1}{2}(B + C)$, and $G$ is two thirds of the way from $A$ to $D$. Hence
+
+$$
+G = \frac{1}{3} A + \frac{2}{3} D = \frac{A + B + C}{3}.
+$$
+
+In other words, each coordinate of $G$ is the average of the corresponding coordinates of the vertices.
+
+<Theorem kind="exercise" label="ex:centroidarea">
+Let $G$ be the centroid of $\triangle ABC$.
+
+<div class="alpha-list">
+
+1. Show that $[GBC] = [GCA] = [GAB] = \frac{1}{3}[ABC]$.
+2. Suppose the medians $\overline{AD}$ and $\overline{BE}$ are perpendicular, with $AD = 9$ and $BE = 12$. Find $AB$ and $[ABC]$.
+
+</div>
+
+*Hint:* For (a), compare the heights of $\triangle GBC$ and $\triangle ABC$ from $G$ and $A$.
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. Since $GD = \frac{1}{3} AD$, the distance from $G$ to $\overleftrightarrow{BC}$ is one third of the distance from $A$. The two triangles have the same base $\overline{BC}$, so $[GBC] = \frac{1}{3}[ABC]$. The other two are similar.
+2. We have $AG = \frac{2}{3} \times 9 = 6$ and $BG = \frac{2}{3} \times 12 = 8$. Since $\angle AGB = 90^\circ$, we get $AB = 10$ and $[GAB] = \frac{1}{2} \times 6 \times 8 = 24$. By (a), $[ABC] = 3 \times 24 = 72$.
+
+</div>
+</Solution>
+
+<Theorem kind="exercise" label="ex:median" title="Median Length">
+Let $m_a = AD$ be the length of the median from $A$. Show that
+
+$$
+m_a = \frac{1}{2} \sqrt{2b^2 + 2c^2 - a^2}.
+$$
+
+*Hint:* Extend $\overline{AD}$ to double its length and use the parallelogram law: in a parallelogram, the sum of the squares of the two diagonals is equal to the sum of the squares of the four sides.
+</Theorem>
+
+<Solution>
+Let $A'$ be the point such that $D$ is the midpoint of $\overline{AA'}$. The diagonals of $ABA'C$ bisect each other at $D$, so it is a parallelogram with sides $b$, $c$ and diagonals $a$, $2m_a$. The parallelogram law gives $a^2 + (2m_a)^2 = 2b^2 + 2c^2$. Now solve for $m_a$.
+</Solution>
+
+<Theorem kind="exercise" label="ex:leibniz" title="Leibniz Relation">
+Show that for any point $P$ in the plane,
+
+$$
+PA^2 + PB^2 + PC^2 = 3PG^2 + \frac{1}{3}(a^2 + b^2 + c^2).
+$$
+
+Deduce that the centroid is the point with the smallest sum of squared distances to the three vertices.
+
+*Hint:* Use coordinates with $G$ at the origin, so that the coordinates of $A$, $B$, $C$ add up to zero.
+</Theorem>
+
+<Solution>
+Place $G$ at the origin and treat points as vectors, so that $A + B + C = 0$. Then
+
+$$
+\begin{aligned}
+    PA^2 + PB^2 + PC^2 &= 3\left\lvert P \right\rvert^2 - 2P \cdot (A + B + C) + \left\lvert A \right\rvert^2 + \left\lvert B \right\rvert^2 + \left\lvert C \right\rvert^2 \\
+                       &= 3PG^2 + GA^2 + GB^2 + GC^2.
+\end{aligned}
+$$
+
+It remains to find $GA^2 + GB^2 + GC^2$. Take $P = A$, $P = B$, $P = C$ in this equation and add the results. With $S = GA^2 + GB^2 + GC^2$, the left side is $2(a^2 + b^2 + c^2)$ and the right side is $3S + 3S = 6S$, so $S = \frac{1}{3}(a^2 + b^2 + c^2)$. The sum is smallest when $PG = 0$, that is, when $P = G$.
+</Solution>
+
+<Theorem kind="exercise" label="ex:og">
+Show that $OG^2 = R^2 - \frac{1}{9}(a^2 + b^2 + c^2)$.
+
+*Hint:* Choose a suitable point $P$ in the <Ref to="ex:leibniz">Leibniz relation</Ref>.
+</Theorem>
+
+<Solution>
+Take $P = O$. The left side of the <Ref to="ex:leibniz">Leibniz relation</Ref> is $3R^2$, so $3R^2 = 3OG^2 + \frac{1}{3}(a^2 + b^2 + c^2)$. Now divide by $3$.
+</Solution>
+
+## Incenter
+
+<Theorem kind="definition" label="def:incenter" title="Incenter">
+The *incenter* $I$ of $\triangle ABC$ is the point inside the triangle equidistant from the three sides. The *incircle* is the circle centered at $I$ tangent to the three sides, and its radius is $r$.
+</Theorem>
+
+Recall that a point inside an angle is on the angle bisector if and only if it is equidistant from the two sides of the angle.
+
+<Theorem kind="theorem" label="thm:incenter" title="Incenter">
+The three (internal) angle bisectors of a triangle are concurrent. Their common point is the incenter $I$.
+
+<figure class="figure">
+  <Diagram interactive name="geometry/four-centers/incenter" bounds="-175,-110,175,150" alt="Triangle ABC with its three angle bisectors, drawn as dashed segments, meeting at I. The incircle is centered at I and touches BC at T; the radius IT is labelled r." />
+</figure>
+</Theorem>
+
+<Proof>
+The bisectors of $\angle A$ and $\angle B$ meet at a point $I$ inside the triangle. Since $I$ is on the bisector of $\angle A$, it is equidistant from $\overleftrightarrow{AB}$ and $\overleftrightarrow{CA}$. Since $I$ is on the bisector of $\angle B$, it is equidistant from $\overleftrightarrow{AB}$ and $\overleftrightarrow{BC}$. Hence $I$ is equidistant from $\overleftrightarrow{CA}$ and $\overleftrightarrow{BC}$. Since $I$ is inside $\angle C$, it is on the bisector of $\angle C$.
+
+Conversely, a point inside the triangle equidistant from the three sides is on all three bisectors, so it must be $I$.
+</Proof>
+
+In the same way, the bisector of $\angle A$ and the bisectors of the exterior angles at $B$ and $C$ meet at the center $I_a$ of the excircle opposite $A$. The points of tangency are at simple distances from the vertices.
+
+<Theorem kind="proposition" label="prop:tangent" title="Tangent Lengths">
+<div class="alpha-list">
+
+1. The tangent segments from $A$, $B$, $C$ to the incircle have lengths $s - a$, $s - b$, $s - c$, respectively.
+2. The tangent segments from $A$, $B$, $C$ to the excircle opposite $A$ have lengths $s$, $s - c$, $s - b$, respectively.
+
+</div>
+</Theorem>
+
+<Proof>
+We use the fact that the two tangent segments from a point to a circle have equal lengths.
+
+(a) Let $x$, $y$, $z$ be the lengths of the tangent segments from $A$, $B$, $C$. Then $y + z = a$, $z + x = b$, and $x + y = c$. Adding the three equations, $x + y + z = s$. Subtracting each equation from this gives $x = s - a$, $y = s - b$, $z = s - c$.
+
+(b) Let $x$, $y$, $z$ be the lengths of the tangent segments from $A$, $B$, $C$ to the excircle. The points of tangency on $\overleftrightarrow{AB}$ and $\overleftrightarrow{CA}$ are beyond $B$ and $C$, so $x = c + y$ and $x = b + z$. The point of tangency on $\overline{BC}$ gives $y + z = a$. Adding the first two equations, $2x = b + c + a$, so $x = s$. Then $y = s - c$ and $z = s - b$.
+</Proof>
+
+<Theorem kind="exercise" label="ex:bisector" title="Angle Bisector Length">
+Let $t_a$ be the length of the internal angle bisector from $A$ (from $A$ to the point where it meets $\overline{BC}$).
+
+<div class="alpha-list">
+
+1. Show that $t_a = \frac{2bc}{b + c} \cos \frac{A}{2}$.
+2. Show that $\cos \frac{A}{2} = \sqrt{\frac{s(s - a)}{bc}}$.
+3. Deduce that $t_a = \frac{2}{b + c} \sqrt{bc\,s(s - a)}$.
+
+</div>
+
+*Hint:* For (a), the bisector divides the triangle into two triangles; add their areas. For (b), use the law of cosines and $\cos A = 2\cos^2 \frac{A}{2} - 1$.
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. Adding the areas of the two parts,
+
+   $$
+   \frac{1}{2} c\,t_a \sin \frac{A}{2} + \frac{1}{2} b\,t_a \sin \frac{A}{2} = \frac{1}{2} bc \sin A = bc \sin \frac{A}{2} \cos \frac{A}{2}.
+   $$
+
+   Divide by $\frac{1}{2}(b + c) \sin \frac{A}{2}$.
+2. By the law of cosines,
+
+   $$
+   \begin{aligned}
+       2\cos^2 \frac{A}{2} = 1 + \cos A &= \frac{2bc + b^2 + c^2 - a^2}{2bc} = \frac{(b + c)^2 - a^2}{2bc} \\
+                                        &= \frac{(b + c + a)(b + c - a)}{2bc} = \frac{2s(s - a)}{bc}.
+   \end{aligned}
+   $$
+
+   Since $\frac{A}{2}$ is acute, its cosine is positive, and we may take the square root.
+3. Substitute (b) into (a).
+
+</div>
+</Solution>
+
+## Area of a Triangle
+
+This section collects the standard formulas for $[ABC]$. We begin with the trigonometric formulas, which are used in the other proofs.
+
+<Theorem kind="proposition" label="prop:trig" title="Trigonometric Area Formulas">
+<div class="alpha-list">
+
+1. $\displaystyle [ABC] = \frac{1}{2} ab \sin C = \frac{1}{2} bc \sin A = \frac{1}{2} ca \sin B$.
+2. $\displaystyle [ABC] = \frac{abc}{4R}$.
+3. $\displaystyle [ABC] = 2R^2 \sin A \sin B \sin C$.
+
+</div>
+</Theorem>
+
+<Proof>
+(a) Take $\overline{BC}$ as the base. The height from $A$ is $b \sin C$ (if $\angle C$ is obtuse, it is $b \sin (180^\circ - C)$, which is the same). Hence $[ABC] = \frac{1}{2} ab \sin C$. The other two are similar.
+
+(b) By the law of sines (<Ref to="ex:sines" />), $\sin C = \frac{c}{2R}$. Substitute this into (a).
+
+(c) Substitute $a = 2R \sin A$, $b = 2R \sin B$, $c = 2R \sin C$ into (b).
+</Proof>
+
+<Theorem kind="theorem" label="thm:heron" title="Heron's Formula">
+$$
+[ABC] = \sqrt{s(s - a)(s - b)(s - c)}.
+$$
+</Theorem>
+
+<Proof>
+We have $4[ABC] = 2ab \sin C$, and by the law of cosines, $2ab \cos C = a^2 + b^2 - c^2$. Since $\sin^2 C + \cos^2 C = 1$,
+
+$$
+\begin{aligned}
+    16[ABC]^2 &= (2ab)^2 - (a^2 + b^2 - c^2)^2 \\
+              &= (2ab + a^2 + b^2 - c^2)(2ab - a^2 - b^2 + c^2) \\
+              &= \left( (a + b)^2 - c^2 \right) \left( c^2 - (a - b)^2 \right) \\
+              &= (a + b + c)(a + b - c)(c + a - b)(c - a + b) \\
+              &= 2s \times 2(s - c) \times 2(s - b) \times 2(s - a).
+\end{aligned}
+$$
+
+Divide by $16$ and take the square root.
+</Proof>
+
+<Theorem kind="proposition" label="prop:inradius" title="Area and Inradius">
+$[ABC] = rs$.
+</Theorem>
+
+<Proof>
+Since $I$ is inside the triangle, connecting it to the three vertices divides $\triangle ABC$ into $\triangle IBC$, $\triangle ICA$, and $\triangle IAB$. Their bases are $a$, $b$, $c$, and their heights from $I$ are all $r$. Hence
+
+$$
+[ABC] = \frac{1}{2} ar + \frac{1}{2} br + \frac{1}{2} cr = rs.
+$$
+</Proof>
+
+<Theorem kind="proposition" label="prop:exradius" title="Area and Exradii">
+$[ABC] = r_a(s - a) = r_b(s - b) = r_c(s - c)$.
+</Theorem>
+
+<Proof>
+By symmetry, it is enough to prove the first equality. The center $I_a$ is inside $\angle A$, on the opposite side of $\overleftrightarrow{BC}$ from $A$. So the quadrilateral $ABI_aC$ can be divided in two ways: by $\overline{AI_a}$ into $\triangle I_aAB$ and $\triangle I_aCA$, or by $\overline{BC}$ into $\triangle ABC$ and $\triangle I_aBC$. The heights from $I_a$ to the three side lines are all $r_a$. Hence
+
+$$
+[ABC] = [I_aAB] + [I_aCA] - [I_aBC] = \frac{1}{2} r_a (c + b - a) = r_a(s - a),
+$$
+
+since $b + c - a = 2s - 2a$.
+</Proof>
+
+<Theorem kind="example" label="ex:131415">
+For the triangle with sides $13$, $14$, $15$, we have $s = 21$, and <Ref to="thm:heron">Heron's formula</Ref> gives
+
+$$
+[ABC] = \sqrt{21 \times 8 \times 7 \times 6} = 84.
+$$
+
+Hence $r = \frac{84}{21} = 4$ and $R = \frac{13 \times 14 \times 15}{4 \times 84} = \frac{65}{8}$, in agreement with <Ref to="ex:sines" />. The exradii are $\frac{84}{8} = \frac{21}{2}$, $\frac{84}{7} = 12$, and $\frac{84}{6} = 14$.
+</Theorem>
+
+<Theorem kind="exercise" label="ex:altitude">
+Let $h_a$ be the length of the altitude from $A$. Show that
+
+$$
+h_a = \frac{2}{a} \sqrt{s(s - a)(s - b)(s - c)}.
+$$
+
+*Hint:* Write $[ABC]$ in terms of $a$ and $h_a$.
+</Theorem>
+
+<Solution>
+Since $[ABC] = \frac{1}{2} a h_a$, we have $h_a = \frac{2}{a} [ABC]$. Now use <Ref to="thm:heron">Heron's formula</Ref>.
+</Solution>
+
+<Theorem kind="exercise" label="ex:exradii">
+Show that
+
+$$
+\frac{1}{r} = \frac{1}{r_a} + \frac{1}{r_b} + \frac{1}{r_c}.
+$$
+
+*Hint:* Write each reciprocal in terms of $[ABC]$.
+</Theorem>
+
+<Solution>
+By Propositions <Ref to="prop:inradius" bare /> and <Ref to="prop:exradius" bare />,
+
+$$
+\frac{1}{r_a} + \frac{1}{r_b} + \frac{1}{r_c} = \frac{(s - a) + (s - b) + (s - c)}{[ABC]} = \frac{3s - 2s}{[ABC]} = \frac{s}{[ABC]} = \frac{1}{r}.
+$$
+</Solution>
+
+<Theorem kind="exercise" label="ex:doubleangle">
+Show that $[ABC] = \frac{1}{2} R^2 (\sin 2A + \sin 2B + \sin 2C)$.
+
+*Hint:* Show that $\sin 2A + \sin 2B + \sin 2C = 4 \sin A \sin B \sin C$. For an acute triangle, can you also see the formula directly by connecting $O$ to the vertices?
+</Theorem>
+
+<Solution>
+Since $A + B = 180^\circ - C$, we have $\sin (A + B) = \sin C$ and $\cos C = -\cos (A + B)$. Hence
+
+$$
+\begin{aligned}
+    \sin 2A + \sin 2B + \sin 2C &= 2 \sin (A + B) \cos (A - B) + 2 \sin C \cos C \\
+                                &= 2 \sin C \left( \cos (A - B) - \cos (A + B) \right) \\
+                                &= 4 \sin A \sin B \sin C.
+\end{aligned}
+$$
+
+Now use $[ABC] = 2R^2 \sin A \sin B \sin C$ (<Ref to="prop:trig" />). For an acute triangle, $O$ is inside and $\angle BOC = 2A$, so $[OBC] = \frac{1}{2} R^2 \sin 2A$. Adding the three such areas gives the formula.
+</Solution>
+
+<Theorem kind="exercise" label="ex:rtrig">
+<div class="alpha-list">
+
+1. Show that $\sin \frac{A}{2} = \sqrt{\frac{(s - b)(s - c)}{bc}}$.
+2. Deduce that $r = 4R \sin \frac{A}{2} \sin \frac{B}{2} \sin \frac{C}{2}$.
+
+</div>
+
+*Hint:* For (a), imitate the proof of the formula for $\cos \frac{A}{2}$ in <Ref to="ex:bisector" />.
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. By the law of cosines,
+
+   $$
+   2 \sin^2 \frac{A}{2} = 1 - \cos A = \frac{a^2 - (b - c)^2}{2bc} = \frac{(a - b + c)(a + b - c)}{2bc} = \frac{2(s - b)(s - c)}{bc}.
+   $$
+
+2. Multiply the three formulas of this type. By <Ref to="thm:heron">Heron's formula</Ref>,
+
+   $$
+   \sin \frac{A}{2} \sin \frac{B}{2} \sin \frac{C}{2} = \frac{(s - a)(s - b)(s - c)}{abc} = \frac{[ABC]^2}{s \times abc}.
+   $$
+
+   Substituting $[ABC] = rs$ for one factor and $[ABC] = \frac{abc}{4R}$ for the other, the right side is $\frac{r}{4R}$.
+
+</div>
+</Solution>
+
+## Orthocenter
+
+<Theorem kind="definition" label="def:altitude" title="Altitude">
+An *altitude* of a triangle is the segment from a vertex perpendicular to the line containing the opposite side. Its endpoint on that line is called the *foot* of the altitude.
+</Theorem>
+
+From now on, $X$, $Y$, $Z$ denote the feet of the altitudes from $A$, $B$, $C$, respectively.
+
+<Theorem kind="theorem" label="thm:orthocenter" title="Orthocenter">
+The lines containing the three altitudes of a triangle are concurrent. Their common point $H$ is called the *orthocenter*.
+
+<figure class="figure">
+  <Diagram interactive name="geometry/four-centers/orthocenter-acute-drag" bounds="-170,-105,170,150" alt="An acute triangle ABC with its three altitudes AX, BY and CZ, drawn as dashed segments. They meet at H, inside the triangle. The right angles at X, Y and Z are marked." />
+</figure>
+</Theorem>
+
+<Proof>
+Through each vertex of $\triangle ABC$, draw the line parallel to the opposite side. These three lines form a larger triangle $A'B'C'$, where $A'$ is opposite $A$, and so on; that is, $A$ is on $\overleftrightarrow{B'C'}$, $B$ is on $\overleftrightarrow{C'A'}$, and $C$ is on $\overleftrightarrow{A'B'}$.
+
+The quadrilaterals $AB'CB$ and $ACBC'$ are parallelograms, since their opposite sides are parallel. Hence $AB' = BC = AC'$, so $A$ is the midpoint of $\overline{B'C'}$. The altitude from $A$ is perpendicular to $\overleftrightarrow{BC}$, and therefore to $\overleftrightarrow{B'C'}$. So the line containing it is the perpendicular bisector of $\overline{B'C'}$.
+
+In the same way, the other two altitudes are on the perpendicular bisectors of $\overline{C'A'}$ and $\overline{A'B'}$. By <Ref to="thm:circumcenter" /> for $\triangle A'B'C'$, the three lines are concurrent.
+</Proof>
+
+If the triangle is acute, then $H$ is inside. If $\angle A = 90^\circ$, then $\overline{BA}$ and $\overline{CA}$ are themselves altitudes, so $H = A$. If $\angle A > 90^\circ$, then $Y$ and $Z$ are on the extensions of the sides, and $H$ is outside the triangle.
+
+<figure class="figure">
+  <Diagram interactive name="geometry/four-centers/orthocenter-obtuse-drag" bounds="-170,-105,170,180" alt="A triangle ABC with an obtuse angle at A. The feet Y and Z of the altitudes from B and C are on the extensions of CA and BA beyond A. The dashed lines containing the three altitudes meet at H, outside the triangle and above A." />
+</figure>
+
+<Theorem kind="proposition" label="prop:reflection" title="Reflections of the Orthocenter">
+The reflection of $H$ over each side line is on the circumcircle. Equivalently, the reflection of the circumcircle over each side line passes through $H$.
+</Theorem>
+
+<Proof>
+By symmetry, consider the side line $\overleftrightarrow{BC}$. If $H$ is $B$ or $C$, then it is its own reflection, and it is on the circumcircle. Otherwise, let $\overleftrightarrow{AX}$ meet the circumcircle at $A$ and $K$ (with $K = A$ if the line is tangent). Use coordinates with $X$ at the origin and $\overleftrightarrow{BC}$ as the horizontal axis:
+
+$$
+A = (0, p), \quad B = (u, 0), \quad C = (v, 0), \quad H = (0, h), \quad K = (0, k).
+$$
+
+Since $\overleftrightarrow{BH} \perp \overleftrightarrow{AC}$, the slopes satisfy $\frac{h}{-u} \times \frac{p}{-v} = -1$, so $hp = -uv$. The circumcircle has an equation of the form $x^2 + y^2 + \alpha x + \beta y + \gamma = 0$. Setting $y = 0$ gives a quadratic with roots $u$, $v$, so $\gamma = uv$. Setting $x = 0$ gives a quadratic with roots $p$, $k$, so $\gamma = pk$. Hence $pk = uv = -hp$, and $k = -h$. So $K$ is the reflection of $H$ over $\overleftrightarrow{BC}$.
+</Proof>
+
+<Theorem kind="exercise" label="ex:orthocenter">
+Let $H$ be the orthocenter of an acute triangle $ABC$.
+
+<div class="alpha-list">
+
+1. Show that $\angle BHC = 180^\circ - \angle A$.
+2. What is the orthocenter of $\triangle HBC$?
+
+</div>
+
+*Hint:* For (a), look at the quadrilateral $AZHY$.
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. In the quadrilateral $AZHY$, the angles at $Z$ and $Y$ are $90^\circ$, so $\angle ZHY = 180^\circ - \angle A$. The angles $\angle BHC$ and $\angle ZHY$ are vertical angles, so they are equal.
+2. It is $A$. Indeed, $\overleftrightarrow{AB} \perp \overleftrightarrow{HC}$ and $\overleftrightarrow{AC} \perp \overleftrightarrow{HB}$, so $\overleftrightarrow{AB}$ and $\overleftrightarrow{AC}$ contain two altitudes of $\triangle HBC$, and they meet at $A$.
+
+</div>
+</Solution>
+
+## The Euler Line
+
+<Theorem kind="theorem" label="thm:euler" title="Euler Line">
+In any non-equilateral triangle, the circumcenter $O$, the centroid $G$, and the orthocenter $H$ are three distinct points on a line, with $G$ between $O$ and $H$ and
+
+$$
+GH = 2\,GO.
+$$
+
+The line is called the *Euler line* of the triangle.
+
+<figure class="figure">
+  <Diagram interactive name="geometry/four-centers/euler-line" bounds="-175,-110,175,155" alt="Triangle ABC with its orthocenter H, centroid G and circumcenter O on a dashed line, in this order. The segment GH is red and GO is purple; GH is twice as long as GO." />
+</figure>
+</Theorem>
+
+<Proof>
+Let $\varphi$ be the homothety centered at $G$ with ratio $-\frac{1}{2}$. It sends each point $P$ to the point $P'$ on the opposite side of $G$ such that $GP' = \frac{1}{2} GP$. By <Ref to="thm:centroid" />, $\varphi$ sends $A$, $B$, $C$ to the midpoints $D$, $E$, $F$.
+
+A homothety sends every line to a parallel line, so it preserves perpendicularity. Consider the line through $A$ perpendicular to $\overleftrightarrow{BC}$, which contains the altitude from $A$. Its image is the line through $D$ perpendicular to $\overleftrightarrow{BC}$, which is the perpendicular bisector of $\overline{BC}$. The same is true for $B$ and $C$. Hence $\varphi$ sends the common point $H$ of the three altitudes to the common point $O$ of the three perpendicular bisectors.
+
+By the definition of $\varphi$, this means that $G$ is on the segment $\overline{HO}$ and $GO = \frac{1}{2} GH$. It remains to show that the points are distinct. If two of them coincide, then the relation $GO = \frac{1}{2} GH$ forces all three to coincide. But if $O = G$, then the median $\overleftrightarrow{AD}$ passes through $O$ and $D$, so it is the perpendicular bisector of $\overline{BC}$, and $AB = AC$. Similarly $BC = BA$, so the triangle is equilateral.
+</Proof>
+
+In an equilateral triangle, the points $O$, $G$, $H$ (and $I$) coincide, so the Euler line is not defined. For other triangles, the incenter $I$ is usually *not* on the Euler line.
+
+<Theorem kind="exercise" label="ex:eulerline">
+Let $A = (5, 12)$, $B = (0, 0)$, $C = (14, 0)$. This is the triangle with sides $13$, $14$, $15$.
+
+<div class="alpha-list">
+
+1. Find the coordinates of $O$, $G$, and $H$.
+2. Verify that the three points are collinear and that $GH = 2\,GO$.
+3. Find the coordinates of $I$. Is it on the Euler line?
+
+</div>
+
+*Hint:* For (c), use $r = 4$ and <Ref to="prop:tangent" />.
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. The centroid is the average of the vertices: $G = \left( \frac{19}{3}, 4 \right)$. The circumcenter is on the perpendicular bisector $x = 7$ of $\overline{BC}$. Writing $O = (7, y)$, the condition $OA = OB$ becomes $2^2 + (12 - y)^2 = 7^2 + y^2$, so $y = \frac{33}{8}$ and $O = \left( 7, \frac{33}{8} \right)$. The altitude from $A$ is on the line $x = 5$. The line $\overleftrightarrow{AC}$ has slope $-\frac{4}{3}$, so the altitude from $B$ is on the line $y = \frac{3}{4} x$. Hence $H = \left( 5, \frac{15}{4} \right)$.
+2. From $O$ to $G$, the coordinates change by $\left( -\frac{2}{3}, -\frac{1}{8} \right)$; from $G$ to $H$, they change by $\left( -\frac{4}{3}, -\frac{1}{4} \right)$, which is exactly twice as much.
+3. The tangent segment from $B$ to the incircle has length $s - b = 21 - 15 = 6$, so $I = (6, 4)$. It is not on the Euler line: the only point of the Euler line at height $4$ is $G$.
+
+</div>
+</Solution>
+
+<Theorem kind="exercise" label="ex:oi" title="Euler's Theorem in Geometry">
+Show that
+
+$$
+OI^2 = R^2 - 2Rr.
+$$
+
+Deduce that $R \geq 2r$.
+
+*Hint:* Let $\overleftrightarrow{AI}$ meet the circumcircle again at $M$. First show that $MB = MI$. Then compute the power of the point $I$, that is, $IA \times IM = R^2 - OI^2$.
+</Theorem>
+
+<Solution>
+Since $\angle BAM = \angle MAC = \frac{A}{2}$, we have $\angle MBC = \angle MAC = \frac{A}{2}$. So $\angle MBI = \angle MBC + \angle CBI = \frac{A}{2} + \frac{B}{2}$. As an exterior angle of $\triangle ABI$, also $\angle MIB = \frac{A}{2} + \frac{B}{2}$. Hence $MB = MI$. (In the same way $MC = MI$.)
+
+By the <Ref to="ex:sines">law of sines</Ref> in $\triangle ABM$, which has the same circumcircle, $MI = MB = 2R \sin \frac{A}{2}$. The distance from $I$ to $\overleftrightarrow{AB}$ is $r$, so $IA = \frac{r}{\sin \frac{A}{2}}$. Therefore
+
+$$
+R^2 - OI^2 = IA \times IM = \frac{r}{\sin \frac{A}{2}} \times 2R \sin \frac{A}{2} = 2Rr.
+$$
+
+Since $OI^2 \geq 0$, we get $R^2 \geq 2Rr$, so $R \geq 2r$.
+</Solution>
+
+## The Nine-Point Circle
+
+<Theorem kind="theorem" label="thm:ninepoint" title="Nine-Point Circle">
+Let $N$ be the midpoint of $\overline{OH}$. The following nine points are on the circle centered at $N$ with radius $\frac{1}{2} R$:
+
+<div class="alpha-list">
+
+1. the midpoints $D$, $E$, $F$ of the three sides;
+2. the midpoints $U$, $V$, $W$ of $\overline{AH}$, $\overline{BH}$, $\overline{CH}$ (the *Euler points*);
+3. the feet $X$, $Y$, $Z$ of the three altitudes.
+
+</div>
+
+This circle is called the *nine-point circle*, and $N$ is called the *nine-point center*.
+
+<figure class="figure">
+  <Diagram interactive name="geometry/four-centers/nine-point-circle-drag" bounds="-175,-110,175,180" alt="Triangle ABC with its altitudes, drawn as dashed segments, meeting at H. A circle centered at N passes through the midpoints D, E, F of the sides (red), the feet X, Y, Z of the altitudes (green), and the midpoints U, V, W of AH, BH, CH (purple)." />
+</figure>
+</Theorem>
+
+<Proof>
+Use vectors with $O$ at the origin, so that $\lvert A \rvert = \lvert B \rvert = \lvert C \rvert = R$. By <Ref to="thm:euler" />, $H = 3G = A + B + C$ (in an equilateral triangle, both sides are $0$). Hence
+
+$$
+N = \frac{1}{2} H = \frac{A + B + C}{2}.
+$$
+
+By symmetry, it is enough to consider the points $D$, $U$, $X$.
+
+(a) Since $D = \frac{1}{2}(B + C)$, we have $D - N = -\frac{1}{2} A$. So $ND = \frac{1}{2} R$.
+
+(b) Since $U = \frac{1}{2}(A + H)$, we have $U - N = \frac{1}{2} A$. So $NU = \frac{1}{2} R$. Moreover, $U - N = -(D - N)$, so $\overline{UD}$ is a diameter of the circle.
+
+(c) The points $U$ and $X$ are on the line containing the altitude from $A$, and $D$ and $X$ are on $\overleftrightarrow{BC}$. These two lines are perpendicular at $X$. So either $X$ is one of $U$ and $D$, or $\angle UXD = 90^\circ$. In either case, $X$ is on the circle with diameter $\overline{UD}$.
+</Proof>
+
+The nine points are not always distinct. For example, if $\angle A = 90^\circ$, then $H$, $U$, $Y$, $Z$ are all equal to $A$.
+
+**Another point of view.** The homothety $\varphi$ in the proof of <Ref to="thm:euler" /> sends $A$, $B$, $C$ to $D$, $E$, $F$, so it sends the circumcircle to the circle through $D$, $E$, $F$, which is the nine-point circle. This explains why the radius is $\frac{1}{2} R$. The center $O$ is sent to $N$, so $N$ is also on the Euler line, with $GN = \frac{1}{2} GO$. The four points appear in the order $O$, $G$, $N$, $H$, with
+
+$$
+OG : GN : NH = 2 : 1 : 3.
+$$
+
+**Remark (Feuerbach's Theorem).** The nine-point circle is tangent to the incircle and to the three excircles. (In an equilateral triangle, it coincides with the incircle.) The proof is beyond the scope of this note.
+
+<Theorem kind="exercise" label="ex:ninepoint">
+Consider again the triangle $A = (5, 12)$, $B = (0, 0)$, $C = (14, 0)$ of <Ref to="ex:eulerline" />.
+
+<div class="alpha-list">
+
+1. Find the nine-point center $N$ and the radius of the nine-point circle.
+2. Verify that the midpoint of $\overline{BC}$ and the foot of the altitude from $A$ are on this circle.
+3. Verify Feuerbach's Theorem for the incircle: show that $NI = \frac{1}{2} R - r$.
+
+</div>
+</Theorem>
+
+<Solution>
+<div class="alpha-list">
+
+1. The midpoint of $O = \left( 7, \frac{33}{8} \right)$ and $H = \left( 5, \frac{15}{4} \right)$ is $N = \left( 6, \frac{63}{16} \right)$. The radius is $\frac{1}{2} R = \frac{65}{16}$.
+2. The two points are $D = (7, 0)$ and $X = (5, 0)$. Both are at distance $\sqrt{1^2 + \left( \frac{63}{16} \right)^2} = \frac{\sqrt{16^2 + 63^2}}{16} = \frac{65}{16}$ from $N$.
+3. Since $I = (6, 4)$, we have $NI = 4 - \frac{63}{16} = \frac{1}{16}$, and $\frac{1}{2} R - r = \frac{65}{16} - 4 = \frac{1}{16}$. So the incircle is internally tangent to the nine-point circle.
+
+</div>
+</Solution>
+
+<Theorem kind="exercise" label="ex:eulerpoints">
+Show that $\triangle UVW \cong \triangle DEF$, and that $AH = 2\,OD$.
+
+*Hint:* Use the vectors in the proof of <Ref to="thm:ninepoint" />.
+</Theorem>
+
+<Solution>
+By the proof of the <Ref to="thm:ninepoint">theorem</Ref>, $\overline{UD}$ is a diameter of the nine-point circle, and similarly so are $\overline{VE}$ and $\overline{WF}$. So the $180^\circ$ rotation about $N$ sends $U$, $V$, $W$ to $D$, $E$, $F$, and the two triangles are congruent. With $O$ at the origin, $H - A = B + C = 2D$, so $AH = 2\,OD$.
+</Solution>
+
+## Practice Problems
+
+1. <AmcRef year={2004} contest="AMC 10B" problem={22} />
+2. <AmcRef year={2020} contest="AMC 10A" problem={12} />
+3. <AmcRef year={2012} contest="AMC 12A" problem={18} />
+4. <AmcRef year={2019} contest="AMC 10A" problem={21} />
+5. <AmcRef year={2018} contest="AMC 12B" problem={13} />
+6. In an acute triangle $ABC$ with orthocenter $H$, we have $\angle A = 60^\circ$ and $BC = 6$. Find $AH$.
+
+### Solutions
+
+<Solution title="Problem 1">
+**(D) $\frac{\sqrt{65}}{2}$.** Since $5^2 + 12^2 = 13^2$, this is a right triangle, so $R = \frac{13}{2}$. Its area is $30$ and $s = 15$, so $r = 2$. By <Ref to="ex:oi" />, $OI^2 = R^2 - 2Rr = \frac{169}{4} - 26 = \frac{65}{4}$.
+</Solution>
+
+<Solution title="Problem 2">
+**(C) 96.** Let $G$ be the centroid. Then $MG = CG = \frac{2}{3} \times 12 = 8$. Since the medians are perpendicular, $[GMC] = \frac{1}{2} \times 8 \times 8 = 32$. By <Ref to="ex:centroidarea" />, $[AMC] = 3 \times 32 = 96$.
+</Solution>
+
+<Solution title="Problem 3">
+**(A) 15.** We have $s = 39$ and $s - a = 14$, $s - b = 13$, $s - c = 12$. By <Ref to="prop:tangent" />, the tangent segment from $B$ to the incircle has length $s - b = 13$. Comparing $[ABC] = rs$ with <Ref to="thm:heron">Heron's formula</Ref>,
+
+$$
+r^2 = \frac{(s - a)(s - b)(s - c)}{s} = \frac{14 \times 13 \times 12}{39} = 56.
+$$
+
+The radius to the point of tangency is perpendicular to the side, so $BI = \sqrt{13^2 + 56} = \sqrt{225} = 15$.
+</Solution>
+
+<Solution title="Problem 4">
+**(D) $2\sqrt{5}$.** The plane of the triangle cuts the sphere in a circle tangent to the three sides, which is the incircle. The altitude to the side $24$ is $\sqrt{15^2 - 12^2} = 9$, so the area is $\frac{1}{2} \times 24 \times 9 = 108$. With $s = 27$, we get $r = 4$. The distance from $O$ to the plane is $\sqrt{6^2 - 4^2} = 2\sqrt{5}$.
+</Solution>
+
+<Solution title="Problem 5">
+**(C) 200.** The centroid of $\triangle ABP$ is on the segment from $P$ to the midpoint of $\overline{AB}$, two thirds of the way from $P$. The same is true for the other three triangles. So the homothety centered at $P$ with ratio $\frac{2}{3}$ sends the quadrilateral formed by the midpoints of the sides of the square to the required quadrilateral. The midpoints form a square of area $\frac{1}{2} \times 30^2 = 450$, so the answer is $\frac{4}{9} \times 450 = 200$. The lengths $AP$ and $BP$ are not needed.
+</Solution>
+
+<Solution title="Problem 6">
+**$2\sqrt{3}$.** By <Ref to="ex:eulerpoints" />, $AH = 2\,OD$, where $D$ is the midpoint of $\overline{BC}$. Since the triangle is acute, $\angle BOC = 2 \angle A = 120^\circ$, so $\angle BOD = 60^\circ$. In the right triangle $BOD$, we have $BD = 3$, so $OD = \frac{3}{\sqrt{3}} = \sqrt{3}$ and $AH = 2\sqrt{3}$.
+</Solution>

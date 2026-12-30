@@ -1,0 +1,196 @@
+{
+  "appName": "EuclidSketchpad",
+  "version": "3.0.0",
+  "objects": [
+    {
+      "id": 0,
+      "type": "FreePoint",
+      "x": -40.0,
+      "y": 110.0
+    },
+    {
+      "id": 1,
+      "type": "FreePoint",
+      "x": -130.0,
+      "y": -70.0
+    },
+    {
+      "id": 2,
+      "type": "FreePoint",
+      "x": 130.0,
+      "y": -70.0
+    },
+    {
+      "id": 3,
+      "type": "Segment",
+      "parentIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "type": "Segment",
+      "parentIds": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Segment",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "type": "Midpoint",
+      "parentIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 7,
+      "type": "Midpoint",
+      "parentIds": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": 8,
+      "type": "Midpoint",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 9,
+      "type": "Line",
+      "parentIds": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": 10,
+      "type": "Line",
+      "parentIds": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": 11,
+      "type": "LinearLinearIntersection",
+      "parentIds": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": 12,
+      "type": "Segment",
+      "parentIds": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": 13,
+      "type": "Segment",
+      "parentIds": [
+        11,
+        6
+      ]
+    },
+    {
+      "id": 14,
+      "type": "Segment",
+      "parentIds": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": 15,
+      "type": "Segment",
+      "parentIds": [
+        2,
+        8
+      ]
+    }
+  ],
+  "metadata": {
+    "0": {
+      "label": "A",
+      "labelVisible": true,
+      "labelOffsetX": -4.1,
+      "labelOffsetY": 16.5
+    },
+    "1": {
+      "label": "B",
+      "labelVisible": true,
+      "labelOffsetX": -17.1,
+      "labelOffsetY": 0.5
+    },
+    "2": {
+      "label": "C",
+      "labelVisible": true,
+      "labelOffsetX": 8.9,
+      "labelOffsetY": 0.5
+    },
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {
+      "label": "D",
+      "labelVisible": true,
+      "labelOffsetX": -4.1,
+      "labelOffsetY": -10.5
+    },
+    "7": {
+      "label": "E",
+      "labelVisible": true,
+      "labelOffsetX": 7.9,
+      "labelOffsetY": 10.5
+    },
+    "8": {
+      "label": "F",
+      "labelVisible": true,
+      "labelOffsetX": -16.1,
+      "labelOffsetY": 10.5
+    },
+    "9": {
+      "visible": false
+    },
+    "10": {
+      "visible": false
+    },
+    "11": {
+      "label": "G",
+      "labelVisible": true,
+      "labelOffsetX": 13.9,
+      "labelOffsetY": 3.5
+    },
+    "12": {
+      "color": "red",
+      "strokeThickness": "thick"
+    },
+    "13": {
+      "color": "purple",
+      "strokeThickness": "thick"
+    },
+    "14": {},
+    "15": {}
+  },
+  "viewport": {
+    "scale": 1.0,
+    "translateX": 0.0,
+    "translateY": 0.0
+  }
+}

@@ -1,12 +1,13 @@
 # Café Epsilon — Handoff Document
 
-**Date:** 2026-12-25
+**Date:** 2026-12-29
 **Branch:** `main`
 
 ## Current State
 
 - **Status:** The Astro site is scaffolded: the layout, the components, light and dark mode, and the theorem numbering and cross-reference plugin. **Divisibility** is converted (`src/content/notes/number-theory/01-divisibility.mdx`): numbering 1–39 follows the `.tex` source, and the figure is `public/images/number-theory/linear-diophantine.svg`. It still needs a side-by-side check against its PDF. **Congruence** is converted (`src/content/notes/number-theory/02-congruence.mdx`): numbering 1–21 follows the `.tex` source, and every "see the Divisibility note" is a `<Ref note="divisibility" …>` to the specific result. Practice problem 4 is 2017 AMC 10B #23 (also 12B #19), so it's an `AmcRef` citation; the other four practice problems are kept in full. It also still needs a side-by-side check against its PDF. **Fermat's Little Theorem** (`03-fermat-little-theorem.mdx`, numbers 1–14) and **Euler's Theorem** (`04-euler-theorem.mdx`, `firstNumber: 15`, numbers 15–30) are converted from `euler.tex`, split as in the SPEC. The PDF's seven practice problems are split by topic and renumbered on each page: 1, 4 and 7 go to Fermat; 2, 3, 5 and 6 go to Euler. The AMC 8, AMC 10A and AIME problems are `AmcRef` citations. Both pages still need a side-by-side check against `euler.pdf`. All four Number Theory notes are now on the site.
 - **Geometry:** **Area Method** (`src/content/notes/geometry/01-area-method.mdx`, numbers 1–17, from `Geometry/01_AreaMethod/areaMethod.tex`) is the first note, with 12 Euclid Sketchpad diagrams. All nine AMC, AHSME and AIME problems are `AmcRef` citations. The figures of 2006 AMC 10B #23 and 1985 AIME #6 are left out, and those two solutions are reworded so they don't restate the problem. Still to do: click its nine AoPS links in a browser.
+- **Geometry:** **Four Centers of a Triangle** (`src/content/notes/geometry/02-four-centers.mdx`, numbers 1–32, from `Geometry/02_FourCenters/fourCenters.tex`) has 10 diagrams. All are interactive except the Notation one. Practice problems 1–5 are `AmcRef` citations; problem 6 is the author's own and is shown in full. Still to do: a side-by-side check against its PDF, and click its five AoPS links in a browser.
 - **Images:** the asset list is `docs/ASSETS.md`, and the image prompts are `docs/ASSET_PROMPTS.md`. Done so far:
   - Logo mark (`src/assets/brand/logo-mark.svg` and `logo-mark-color.svg`)
   - Wordmark (`src/assets/brand/wordmark.svg` and `wordmark-dark.svg`): the colour mark, then "Café Epsilon" in EB Garamond Medium (SIL OFL), with the letters turned into outlined paths. The text baseline sits on the saucer line. viewBox ≈ 4.65:1.
@@ -59,7 +60,7 @@ Conventions from the Divisibility conversion:
 
 ### Euclid Sketchpad diagrams
 
-Geometry diagrams are drawn in the browser by euclid-sketchpad-js, as static pictures. To add one:
+Geometry diagrams are drawn in the browser by euclid-sketchpad-js, as static pictures or interactive ones. To add one:
 
 1. Save the diagram from Euclid Sketchpad 3.x as `.json`, next to the TeX note (e.g. `Geometry/01_AreaMethod/diagrams/ceva.json`).
 2. Copy it to `src/assets/diagrams/<area>/<note>/`. The site uses this copy, so copy it again after every change to the original. Don't copy diagrams that redraw a competition problem's figure.
@@ -75,10 +76,12 @@ Geometry diagrams are drawn in the browser by euclid-sketchpad-js, as static pic
 - **`bounds`:** the visible frame, `minX,minY,maxX,maxY` in diagram units (the coordinates in the `.json`). Take the smallest and largest coordinates of the visible points and add about 24 on each side. This is required because the library's automatic frame ignores labels and cuts them off.
 - **`alt`:** a description for screen readers.
 - **Size:** 1.2 px per diagram unit (`SCALE` in `Diagram.astro`), smaller on narrow screens. Labels, points and lines keep their pixel size.
+- **`interactive`:** add this attribute to let readers drag the visible free points (`<Diagram interactive name=… />`). A line under the picture names those points ("Drag A, B or C.") and has a Reset button. Leave more room in `bounds`, because points can't be dragged out of the frame. Check obtuse and right triangles too, not just the saved position.
+- **`-drag` files:** `four-centers/orthocenter-acute-drag.json`, `orthocenter-obtuse-drag.json` and `nine-point-circle-drag.json` exist only on the site. They look the same as the originals in the TeX folder, but have extra dashed segments (each vertex to H, each side to the foot on its extension), and the feet in the nine-point one are on the side *lines*. The originals lose lines and points when a drag makes the triangle obtuse. If an original changes, make the same change in its `-drag` file. In any `.json`, parents need smaller ids than their children.
 - **Captions:** an optional `<figcaption>` after the `<Diagram>`.
 - **Side by side:** put the figures in `<div class="figure-grid">`: two columns, or one on a phone. Don't write "left" or "top row" in the text.
 
-How it works: `src/components/Diagram.astro` inlines the `.json` in a `<euclid-diagram>` element, reserves its space so the text doesn't jump, and loads the library only on pages with a diagram. The cream panel (`.diagram` in `global.css`) keeps the black lines readable in dark mode. The library can also make diagrams draggable (its `interactive` attribute), but `Diagram.astro` doesn't offer that yet.
+How it works: `src/components/Diagram.astro` inlines the `.json` in a `<euclid-diagram>` element, reserves its space so the text doesn't jump, and loads the library only on pages with a diagram. The cream panel (`.diagram` in `global.css`) keeps the black lines readable in dark mode.
 
 The library is a copy in `src/vendor/euclid-sketchpad-js/`, because it isn't on npm yet. The README there says how to update it.
 
@@ -129,6 +132,7 @@ Verification:
 - **AoPS links not checked:** AoPS returns HTTP 403 to `curl`, so "every AoPS link returns 200" has to be checked in a browser.
 - **Cross-note `<Ref>` in `npm run dev`:** a page doesn't re-render when the note it links to changes, so its numbers can be stale until the page is edited or the server restarts. Production builds are always correct. The index of notes is built by `src/plugins/note-index.mjs`, which numbers each file with the same code as the page itself.
 - **AmcRef hints are plain text,** so they can't contain math. If a hint needs math, change the hint to children.
+- **Dragging needs a mouse, touch or pen:** the library has no keyboard control for the points. The Reset button works from the keyboard.
 - **Diagrams need JavaScript:** without it, the panel is empty. euclid-sketchpad-js has been checked in Chrome only.
 - **Area blurbs** in `src/areas.ts` are placeholder wording.
 - **Live at https://cafeepsilon.org** since 2026-11-29. The repo `github.com/cartowong/cafe-epsilon` is public, so everything committed is published. Commits use `6070356+cartowong@users.noreply.github.com`.

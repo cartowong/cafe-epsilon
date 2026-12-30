@@ -1,0 +1,264 @@
+{
+  "appName": "EuclidSketchpad",
+  "version": "3.0.0",
+  "objects": [
+    {
+      "id": 0,
+      "type": "FreePoint",
+      "x": -85.0,
+      "y": 115.0
+    },
+    {
+      "id": 1,
+      "type": "FreePoint",
+      "x": -130.0,
+      "y": -70.0
+    },
+    {
+      "id": 2,
+      "type": "FreePoint",
+      "x": 130.0,
+      "y": -70.0
+    },
+    {
+      "id": 3,
+      "type": "Segment",
+      "parentIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "type": "Segment",
+      "parentIds": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Segment",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "type": "Midpoint",
+      "parentIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 7,
+      "type": "Midpoint",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 8,
+      "type": "Midpoint",
+      "parentIds": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": 9,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        6,
+        3
+      ]
+    },
+    {
+      "id": 10,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        8,
+        4
+      ]
+    },
+    {
+      "id": 11,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        7,
+        5
+      ]
+    },
+    {
+      "id": 12,
+      "type": "LinearLinearIntersection",
+      "parentIds": [
+        9,
+        11
+      ]
+    },
+    {
+      "id": 13,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 14,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 15,
+      "type": "LinearLinearIntersection",
+      "parentIds": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": 16,
+      "type": "Line",
+      "parentIds": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": 17,
+      "type": "Line",
+      "parentIds": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": 18,
+      "type": "LinearLinearIntersection",
+      "parentIds": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": 19,
+      "type": "Line",
+      "parentIds": [
+        12,
+        15
+      ]
+    },
+    {
+      "id": 20,
+      "type": "Segment",
+      "parentIds": [
+        18,
+        12
+      ]
+    },
+    {
+      "id": 21,
+      "type": "Segment",
+      "parentIds": [
+        15,
+        18
+      ]
+    }
+  ],
+  "metadata": {
+    "0": {
+      "label": "A",
+      "labelVisible": true,
+      "labelOffsetX": -4.1,
+      "labelOffsetY": 16.5
+    },
+    "1": {
+      "label": "B",
+      "labelVisible": true,
+      "labelOffsetX": -17.1,
+      "labelOffsetY": 0.5
+    },
+    "2": {
+      "label": "C",
+      "labelVisible": true,
+      "labelOffsetX": 8.9,
+      "labelOffsetY": 0.5
+    },
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {
+      "visible": false
+    },
+    "7": {
+      "visible": false
+    },
+    "8": {
+      "visible": false
+    },
+    "9": {
+      "visible": false
+    },
+    "10": {
+      "visible": false
+    },
+    "11": {
+      "visible": false
+    },
+    "12": {
+      "label": "O",
+      "labelVisible": true,
+      "labelOffsetX": -1.1,
+      "labelOffsetY": 16.5
+    },
+    "13": {
+      "visible": false
+    },
+    "14": {
+      "visible": false
+    },
+    "15": {
+      "label": "H",
+      "labelVisible": true,
+      "labelOffsetX": -1.1,
+      "labelOffsetY": 16.5
+    },
+    "16": {
+      "visible": false
+    },
+    "17": {
+      "visible": false
+    },
+    "18": {
+      "label": "G",
+      "labelVisible": true,
+      "labelOffsetX": -1.1,
+      "labelOffsetY": 16.5
+    },
+    "19": {
+      "strokeStyle": "dashed",
+      "strokeThickness": "thin"
+    },
+    "20": {
+      "color": "purple",
+      "strokeThickness": "thick"
+    },
+    "21": {
+      "color": "red",
+      "strokeThickness": "thick"
+    }
+  },
+  "viewport": {
+    "scale": 1.0,
+    "translateX": 0.0,
+    "translateY": 0.0
+  }
+}

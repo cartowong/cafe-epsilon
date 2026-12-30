@@ -32,6 +32,7 @@ The source notes live outside this repository, in the author's local LaTeX notes
 | # | Topic | Source LaTeX note | URL |
 |---|-------|-------------------|-----|
 | 1 | Area Method | `Geometry/01_AreaMethod/areaMethod.tex` (+ `diagrams/*.json`) | `/geometry/area-method/` |
+| 2 | Four Centers of a Triangle | `Geometry/02_FourCenters/fourCenters.tex` (+ `diagrams/*.json`) | `/geometry/four-centers/` |
 
 ### Note content model
 
@@ -57,6 +58,7 @@ Known competition problems in the source notes:
 - **Congruence:** 2017 AMC 10B #23 / AMC 12B #19 (practice problem 4).
 - **Euler:** 2011 AMC 8 #22; 2008 AMC 10A #24 / AMC 12A #15; 1983 AIME #6 (practice).
 - **Area Method:** 2005 AMC 10A #25, 2016 AMC 12A #12, 2006 AMC 10B #23 (exercises); 2004 AMC 10B #18, 2013 AMC 10B #16, 1980 AHSME #21, 2019 AMC 8 #24, 2018 AMC 10A #24, 1985 AIME #6 (practice).
+- **Four Centers:** 2004 AMC 10B #22, 2020 AMC 10A #12, 2012 AMC 12A #18, 2019 AMC 10A #21, 2018 AMC 12B #13 (practice).
 
 ## Design
 
@@ -69,5 +71,5 @@ Known competition problems in the source notes:
 ## Technology
 
 - **Site:** Astro static site with MDX content and KaTeX math (remark-math + rehype-katex).
-- **Geometry diagrams:** Euclid Sketchpad `.json` files, inlined in the page and drawn in the browser as static SVG pictures by euclid-sketchpad-js (the `<euclid-diagram>` element). The script loads only on pages that have a diagram. Each diagram has a text description for screen readers. Other figures are SVG images.
+- **Geometry diagrams:** Euclid Sketchpad `.json` files, inlined in the page and drawn in the browser as SVG by euclid-sketchpad-js (the `<euclid-diagram>` element). A diagram is a static picture unless it is marked `interactive`; then readers can drag its free points, and a Reset button puts them back. The script loads only on pages that have a diagram. Each diagram has a text description for screen readers. Other figures are SVG images.
 - **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`, served at the custom domain `cafeepsilon.org` (root path, no base path).

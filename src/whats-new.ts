@@ -16,6 +16,16 @@ const link = (path: string, text: string) => `<a href="${url(path)}">${text}</a>
 
 export const updates: Update[] = [
   {
+    date: '2026-12-29',
+    title: 'Four Centers of a Triangle',
+    href: 'geometry/four-centers/',
+    html:
+      `The ${link('geometry/four-centers/#circumcenter', 'circumcenter')}, ${link('geometry/four-centers/#centroid', 'centroid')}, ` +
+      `${link('geometry/four-centers/#incenter', 'incenter')} and ${link('geometry/four-centers/#orthocenter', 'orthocenter')}, ` +
+      `with the ${link('geometry/four-centers/#the-euler-line', 'Euler line')} and the ${link('geometry/four-centers/#the-nine-point-circle', 'nine-point circle')}. ` +
+      'The diagrams are interactive: drag a vertex and watch the centers move.',
+  },
+  {
     date: '2026-12-25',
     title: 'Area Method',
     href: 'geometry/area-method/',

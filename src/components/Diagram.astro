@@ -1,7 +1,9 @@
 ---
-// A static Euclid Sketchpad diagram, drawn in the browser by <euclid-diagram> (src/vendor/euclid-sketchpad-js).
+// A Euclid Sketchpad diagram, drawn in the browser by <euclid-diagram> (src/vendor/euclid-sketchpad-js).
 //
 //   <Diagram name="geometry/area-method/ceva" bounds="-154,-94,154,124" alt="…" />
+//
+// With `interactive`, readers can drag the visible free points, and a line under the picture says so, with a Reset button.
 //
 // The file is src/assets/diagrams/<name>.json, inlined into the page so there is nothing more to fetch.
 const files = import.meta.glob<string>('../assets/diagrams/**/*.json', { eager: true, query: '?raw', import: 'default' });
@@ -14,8 +16,9 @@ interface Props {
   /** "minX,minY,maxX,maxY" in diagram units. The automatic frame ignores labels and cuts them off, so leave ~24 around the points. */
   bounds: string;
   alt: string;
+  interactive?: boolean;
 }
-const { name, bounds, alt } = Astro.props;
+const { name, bounds, alt, interactive = false } = Astro.props;
 
 const json = files[`../assets/diagrams/${name}.json`];
 if (!json) throw new Error(`Unknown diagram "${name}": there is no src/assets/diagrams/${name}.json`);
@@ -23,14 +26,39 @@ const [minX, minY, maxX, maxY] = bounds.split(',').map(Number);
 const width = Math.round((maxX - minX) * SCALE);
 if (!(width > 0 && maxY > minY)) throw new Error(`Diagram "${name}" has bad bounds "${bounds}"`);
 
+// "A, B or C": the labels of the points the reader can drag.
+const { objects, metadata } = JSON.parse(json);
+const draggable: string[] = interactive
+  ? objects
+      .filter((o: any) => o.type.startsWith('FreePoint') && metadata[o.id]?.visible !== false)
+      .map((o: any) => metadata[o.id]?.label)
+      .filter(Boolean)
+  : [];
+if (interactive && !draggable.length) throw new Error(`Diagram "${name}" is interactive but has no labelled free point to drag`);
+const points = new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(draggable);
+const resetLabel = `Reset the ${name.split('/').pop()!.replace(/-drag$/, '').replaceAll('-', ' ')} diagram`;
+
 // Reserves the space, so the text doesn't jump when the script draws the picture.
 const style = `max-width: ${width}px; aspect-ratio: ${maxX - minX} / ${maxY - minY}`;
 const inline = JSON.stringify(JSON.parse(json)).replaceAll('<', '\\u003c');
+
+// `interactive={false}` would be written as interactive="false", which the library reads as true; undefined leaves it out.
 ---
 <div class="diagram">
-  <euclid-diagram width={width} bounds={bounds} alt={alt} style={style}><script is:inline type="application/json" set:html={inline} /></euclid-diagram>
+  <euclid-diagram width={width} bounds={bounds} alt={alt} interactive={interactive || undefined} style={style}><script is:inline type="application/json" set:html={inline} /></euclid-diagram>
+  {interactive && (
+    <p class="diagram-controls">
+      <span>Drag {points}.</span>
+      <button type="button" aria-label={resetLabel}>Reset</button>
+    </p>
+  )}
 </div>
 
 <script>
   import '../vendor/euclid-sketchpad-js/euclid-sketchpad.js';
+
+  for (const button of document.querySelectorAll('.diagram-controls button')) {
+    const diagram = button.closest('.diagram')!.querySelector('euclid-diagram') as HTMLElement & { reset(): void };
+    button.addEventListener('click', () => diagram.reset());
+  }
 </script>

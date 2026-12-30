@@ -1,0 +1,457 @@
+{
+    "appName": "EuclidSketchpad",
+    "version": "3.0.0",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": -50.0,
+            "y": 140.0
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": -130.0,
+            "y": -70.0
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "x": 130.0,
+            "y": -70.0
+        },
+        {
+            "id": 3,
+            "type": "Segment",
+            "parentIds": [
+                1,
+                2
+            ]
+        },
+        {
+            "id": 4,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 5,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 6,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                0,
+                3
+            ]
+        },
+        {
+            "id": 7,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                1,
+                4
+            ]
+        },
+        {
+            "id": 8,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                2,
+                5
+            ]
+        },
+        {
+            "id": 9,
+            "type": "Line",
+            "parentIds": [
+                1,
+                2
+            ]
+        },
+        {
+            "id": 10,
+            "type": "Line",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 11,
+            "type": "Line",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 12,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                6,
+                9
+            ]
+        },
+        {
+            "id": 13,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                7,
+                10
+            ]
+        },
+        {
+            "id": 14,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                8,
+                11
+            ]
+        },
+        {
+            "id": 15,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                6,
+                7
+            ]
+        },
+        {
+            "id": 16,
+            "type": "Midpoint",
+            "parentIds": [
+                1,
+                2
+            ]
+        },
+        {
+            "id": 17,
+            "type": "Midpoint",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 18,
+            "type": "Midpoint",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 19,
+            "type": "Midpoint",
+            "parentIds": [
+                0,
+                15
+            ]
+        },
+        {
+            "id": 20,
+            "type": "Midpoint",
+            "parentIds": [
+                1,
+                15
+            ]
+        },
+        {
+            "id": 21,
+            "type": "Midpoint",
+            "parentIds": [
+                2,
+                15
+            ]
+        },
+        {
+            "id": 22,
+            "type": "Midpoint",
+            "parentIds": [
+                19,
+                16
+            ]
+        },
+        {
+            "id": 23,
+            "type": "Circle",
+            "parentIds": [
+                22,
+                16
+            ]
+        },
+        {
+            "id": 24,
+            "type": "Midpoint",
+            "parentIds": [
+                1,
+                2
+            ]
+        },
+        {
+            "id": 25,
+            "type": "Midpoint",
+            "parentIds": [
+                2,
+                0
+            ]
+        },
+        {
+            "id": 26,
+            "type": "Midpoint",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 27,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                12
+            ]
+        },
+        {
+            "id": 28,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                15
+            ]
+        },
+        {
+            "id": 29,
+            "type": "Segment",
+            "parentIds": [
+                1,
+                13
+            ]
+        },
+        {
+            "id": 30,
+            "type": "Segment",
+            "parentIds": [
+                1,
+                15
+            ]
+        },
+        {
+            "id": 31,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                14
+            ]
+        },
+        {
+            "id": 32,
+            "type": "Segment",
+            "parentIds": [
+                2,
+                15
+            ]
+        },
+        {
+            "id": 33,
+            "type": "Segment",
+            "parentIds": [
+                24,
+                12
+            ]
+        },
+        {
+            "id": 34,
+            "type": "Segment",
+            "parentIds": [
+                25,
+                13
+            ]
+        },
+        {
+            "id": 35,
+            "type": "Segment",
+            "parentIds": [
+                26,
+                14
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {
+            "label": "A",
+            "labelVisible": true,
+            "labelOffsetX": -4.1,
+            "labelOffsetY": 16.5
+        },
+        "1": {
+            "label": "B",
+            "labelVisible": true,
+            "labelOffsetX": -17.1,
+            "labelOffsetY": 0.5
+        },
+        "2": {
+            "label": "C",
+            "labelVisible": true,
+            "labelOffsetX": 8.9,
+            "labelOffsetY": 0.5
+        },
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {
+            "visible": false
+        },
+        "7": {
+            "visible": false
+        },
+        "8": {
+            "visible": false
+        },
+        "9": {
+            "visible": false
+        },
+        "10": {
+            "visible": false
+        },
+        "11": {
+            "visible": false
+        },
+        "12": {
+            "label": "X",
+            "labelVisible": true,
+            "labelOffsetX": -10.1,
+            "labelOffsetY": -10.5,
+            "color": "green"
+        },
+        "13": {
+            "label": "Y",
+            "labelVisible": true,
+            "labelOffsetX": 7.9,
+            "labelOffsetY": 11.5,
+            "color": "green"
+        },
+        "14": {
+            "label": "Z",
+            "labelVisible": true,
+            "labelOffsetX": -17.1,
+            "labelOffsetY": 6.5,
+            "color": "green"
+        },
+        "15": {
+            "label": "H",
+            "labelVisible": true,
+            "labelOffsetX": 9.9,
+            "labelOffsetY": 6.5,
+            "color": "black"
+        },
+        "16": {
+            "label": "D",
+            "labelVisible": true,
+            "labelOffsetX": 1.9,
+            "labelOffsetY": -10.5,
+            "color": "red"
+        },
+        "17": {
+            "label": "E",
+            "labelVisible": true,
+            "labelOffsetX": 8.9,
+            "labelOffsetY": 9.5,
+            "color": "red"
+        },
+        "18": {
+            "label": "F",
+            "labelVisible": true,
+            "labelOffsetX": -17.1,
+            "labelOffsetY": 8.5,
+            "color": "red"
+        },
+        "19": {
+            "label": "U",
+            "labelVisible": true,
+            "labelOffsetX": -13.1,
+            "labelOffsetY": 15.5,
+            "color": "purple"
+        },
+        "20": {
+            "label": "V",
+            "labelVisible": true,
+            "labelOffsetX": -18.1,
+            "labelOffsetY": 6.5,
+            "color": "purple"
+        },
+        "21": {
+            "label": "W",
+            "labelVisible": true,
+            "labelOffsetX": 8.9,
+            "labelOffsetY": 12.5,
+            "color": "purple"
+        },
+        "22": {
+            "label": "N",
+            "labelVisible": true,
+            "labelOffsetX": 7.9,
+            "labelOffsetY": 6.5,
+            "color": "black"
+        },
+        "23": {},
+        "24": {
+            "visible": false
+        },
+        "25": {
+            "visible": false
+        },
+        "26": {
+            "visible": false
+        },
+        "27": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "28": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "29": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "30": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "31": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "32": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "33": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "34": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        },
+        "35": {
+            "strokeStyle": "dashed",
+            "strokeThickness": "thin"
+        }
+    },
+    "viewport": {
+        "scale": 1.0,
+        "translateX": 0.0,
+        "translateY": 0.0
+    }
+}

@@ -554,6 +554,30 @@ details[open] > summary .chevron { transform: rotate(180deg); }
 }
 .diagram euclid-diagram { display: block; width: 100%; margin: 0 auto; }
 .figure > .diagram { max-width: 32rem; margin: 0 auto; }
+/* Fixed colours, because the panel is cream in dark mode too. */
+.diagram-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+  font-family: 'Nunito Variable', system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: #5F584E;
+}
+.diagram-controls button {
+  min-block-size: 1.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid #C9BEAB;
+  border-radius: 999px;
+  background: #FFFDF8;
+  color: #33302B;
+  font: inherit;
+  cursor: pointer;
+}
+.diagram-controls button:hover { border-color: #5F584E; }
+.diagram-controls button:focus-visible { outline: 2px solid #3F6E8C; outline-offset: 2px; }
+@media (pointer: coarse) { .diagram-controls button { min-block-size: 2.75rem; } }
 .figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
 .figure-grid .figure { margin: 0; }
 @media (max-width: 40rem) { .figure-grid { grid-template-columns: 1fr; } }
