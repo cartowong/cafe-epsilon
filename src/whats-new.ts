@@ -16,6 +16,15 @@ const link = (path: string, text: string) => `<a href="${url(path)}">${text}</a>
 
 export const updates: Update[] = [
   {
+    date: '2026-12-30',
+    title: 'Area Method',
+    href: 'geometry/area-method/',
+    html:
+      `A new ${link('geometry/area-method/#cor-interp', 'corollary')} in ${link('geometry/area-method/#common-side', 'Common Side')}: ` +
+      'when <i>Q</i> moves along a segment <i>PR</i>, the area of triangle <i>QAB</i> is a weighted average of the areas of <i>PAB</i> and <i>RAB</i>. ' +
+      `Drag <i>Q</i> in the diagram to see it, then try the ${link('geometry/area-method/#ex-square', 'unit square example')}.`,
+  },
+  {
     date: '2026-12-29',
     title: 'Four Centers of a Triangle',
     href: 'geometry/four-centers/',
