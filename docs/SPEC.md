@@ -14,12 +14,12 @@ A static website of learning notes for the AMC competitions and mathematical oly
 
 | # | Topic | Source LaTeX note | URL |
 |---|-------|-------------------|-----|
-| 1 | Divisibility | `01_Divisibility/divisibility.tex` (+ figure `resources/linearDiophantine.svg`) | `/number-theory/divisibility/` |
-| 2 | Congruence | `02_Congruence/congruence.tex` | `/number-theory/congruence/` |
-| 3 | Fermat's Little Theorem | `03_Euler/euler.tex`, first part | `/number-theory/fermat-little-theorem/` |
-| 4 | Euler's Theorem | `03_Euler/euler.tex`, second part | `/number-theory/euler-theorem/` |
+| 1 | Divisibility | `NumberTheory/01_Divisibility/divisibility.tex` (+ figure `resources/linearDiophantine.svg`) | `/number-theory/divisibility/` |
+| 2 | Congruence | `NumberTheory/02_Congruence/congruence.tex` | `/number-theory/congruence/` |
+| 3 | Fermat's Little Theorem | `NumberTheory/03_Euler/euler.tex`, first part | `/number-theory/fermat-little-theorem/` |
+| 4 | Euler's Theorem | `NumberTheory/03_Euler/euler.tex`, second part | `/number-theory/euler-theorem/` |
 
-The source notes live outside this repository, in the author's local LaTeX notes folder (`Olympiad/NumberTheory/AMC/`). The PDFs compiled from them are the reference for checking each converted page.
+The source notes live outside this repository, in the sibling project `../CafeEpsilonNotes`; the source paths in these tables are relative to it. The PDFs compiled from them are the reference for checking each converted page.
 
 **Splitting `euler.tex`:**
 - **Fermat's Little Theorem page:** Complete and Reduced Residue Systems, Multiplicative Order, Fermat's Little Theorem.
