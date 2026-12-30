@@ -249,6 +249,75 @@ $$
 Each step uses <Ref to="prop:height" />: the common apex is $P$ in the first ratio, $A$ in the second, and $Q$ in the third.
 </Proof>
 
+<Theorem kind="corollary" label="cor:interp">
+Suppose $P$, $Q$, $R$ are distinct collinear points, in that order, which lie on the same side of a line $\overleftrightarrow{AB}$. Then
+
+$$
+[QAB] = (1 - t) \cdot [PAB] + t \cdot [RAB], \qquad \text{where } t = \frac{PQ}{PR}.
+$$
+
+<figure class="figure">
+  <Diagram interactive name="geometry/area-method/common-side-interpolation" bounds="-160,-60,170,160" alt="Segment AB, and a segment PR above it with a point Q on it. Triangle QAB is shaded." />
+</figure>
+</Theorem>
+
+<Proof>
+If $\overleftrightarrow{PR} \parallel \overleftrightarrow{AB}$, then $P$, $Q$, $R$ have the same distance to $\overleftrightarrow{AB}$. Hence $[PAB] = [QAB] = [RAB]$, and the equation holds.
+
+Otherwise, let $X$ be the intersection point of the lines $\overleftrightarrow{AB}$ and $\overleftrightarrow{PR}$. By <Ref to="prop:side" />,
+
+$$
+[PAB] : [QAB] : [RAB] = PX : QX : RX.
+$$
+
+Therefore, it suffices to show that $QX = (1 - t) \cdot PX + t \cdot RX$. Since $P$, $Q$, $R$ are on the same side of $\overleftrightarrow{AB}$, the point $X$ is not on the segment $\overline{PR}$. We may assume that $X$ is on the side of $R$, so that $P$, $Q$, $R$, $X$ lie on the line in that order; otherwise, we swap $P$ and $R$, which replaces $t$ by $1 - t$ and does not change the statement. Then
+
+$$
+\begin{aligned}
+    QX &= PX - PQ \\
+       &= PX - t \cdot PR \\
+       &= PX - t \cdot \left( PX - RX \right) \\
+       &= (1 - t) \cdot PX + t \cdot RX.
+\end{aligned}
+$$
+</Proof>
+
+<Theorem kind="example" label="ex:square">
+Let $ABCD$ be a unit square. Let $E$ be the point on side $\overline{AD}$ such that $AE : ED = 1 : 2$, and let $F$ be the point on side $\overline{CD}$ such that $CF : FD = 3 : 1$. Find $[BEF]$.
+
+<figure class="figure">
+  <Diagram name="geometry/area-method/unit-square" bounds="-124,-124,124,124" alt="Square ABCD with A at the bottom left and B at the bottom right. E is on side AD, closer to A, and F is on side CD, closer to D. Triangle BEF is shaded." />
+</figure>
+</Theorem>
+
+<Solution>
+We move one vertex at a time to a vertex of the square, keeping the other two vertices fixed.
+
+First, we move $E$ along $\overline{AD}$. The points $A$, $E$, $D$ are collinear in that order and lie on the same side of $\overleftrightarrow{BF}$, and $\frac{AE}{AD} = \frac{1}{3}$. By <Ref to="cor:interp" />,
+
+$$
+[BEF] = \frac{2}{3} \cdot [BAF] + \frac{1}{3} \cdot [BDF].
+$$
+
+Next, we move $F$ along $\overline{CD}$ to $C$ in each of the two triangles. Since $\overleftrightarrow{CD} \parallel \overleftrightarrow{AB}$, the points $F$ and $C$ have the same distance to $\overleftrightarrow{AB}$, so
+
+$$
+[BAF] = [BAC] = \frac{1}{2}.
+$$
+
+Since $\frac{DF}{DC} = \frac{1}{4}$, <Ref to="prop:height" /> with the common apex $B$ gives
+
+$$
+[BDF] = \frac{1}{4} \cdot [BDC] = \frac{1}{4} \cdot \frac{1}{2} = \frac{1}{8}.
+$$
+
+Therefore
+
+$$
+[BEF] = \frac{2}{3} \cdot \frac{1}{2} + \frac{1}{3} \cdot \frac{1}{8} = \frac{3}{8}.
+$$
+</Solution>
+
 <Theorem kind="example" label="ex:worked">
 Let $ABC$ be a triangle, $D$ the midpoint of $\overline{BC}$, and $E$ the point on $\overline{CA}$ such that $AE : CE = 2 : 1$. Let $X$ be the intersection point of $\overline{AD}$ and $\overline{BE}$. Find $[ABX] : [ABC]$.
 
